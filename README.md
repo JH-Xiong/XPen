@@ -41,3 +41,13 @@ dotnet build src/PurplePen/PurplePen_CS10.csproj -c Release -f net10.0-windows
 ## 开源许可与致谢 / License & Credits
 
 XPen 基于 Peter Golde 发起的开源项目 **Purple Pen**（BSD 3-Clause License）衍生开发，完整保留并遵守原项目的开源许可协议，详见 [LICENSE](LICENSE)。
+
+---
+
+## ☕ 赞助与支持 / Sponsor
+
+XPen 完全免费开源；如果你喜欢这个项目并希望支持它的后续维护与功能开发，欢迎通过微信赞赏支持作者（赞赏仅用于支持 XPen 后续维护与中文本地化开发，原版 Purple Pen 请支持原作者）：
+
+<p align="center">
+  <img src="docs/sponsor-wechat.png" alt="支持 XPen 开源开发（微信赞赏码）" width="240" />
+</p>
