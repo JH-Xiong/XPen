@@ -1,0 +1,2617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XPen 使用手册 — 定向越野赛事线路设计软件</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8IS0tIElTT00gMjAxNyBDb3Vyc2UgUHVycGxlIEdyYWRpZW50IChDMzUgTTg1IFkwIEswKSAtLT4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idjEtYmctZ3JhZCIgeDE9IjQ4IiB5MT0iMzYiIHgyPSI0NjQiIHkyPSI0NzYiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0M4M0JBOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjQ4JSIgc3RvcC1jb2xvcj0iI0E2MjY4QiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM2QjExNUIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CgogICAgPCEtLSBTb2Z0IGFtYmllbnQgaGlnaGxpZ2h0IG9uIHRvcC1sZWZ0IG9mIHNxdWlyY2xlIC0tPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJ2MS1iZy1nbG93IiBjeD0iMTUwIiBjeT0iMTIwIiByPSIzNDAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0YyOENFMCIgc3RvcC1vcGFjaXR5PSIwLjI4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzZCMTE1QiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgoKICAgIDwhLS0gQ2xpcCBjb250b3VyIGxpbmVzIGluc2lkZSBzcXVpcmNsZSAtLT4KICAgIDxjbGlwUGF0aCBpZD0idjEtc3F1aXJjbGUtY2xpcCI+CiAgICAgIDxyZWN0IHg9IjI0IiB5PSIyNCIgd2lkdGg9IjQ2NCIgaGVpZ2h0PSI0NjQiIHJ4PSIxMDgiLz4KICAgIDwvY2xpcFBhdGg+CgogICAgPCEtLSBDbGlwIG5pYiBzbGl0IGNsZWFubHkgaW5zaWRlIHRoZSBmbGFyZWQgbmliIHNpbGhvdWV0dGUgLS0+CiAgICA8Y2xpcFBhdGggaWQ9InYxLW5pYi1jbGlwIj4KICAgICAgPHBhdGggZD0iTSAtMjIsNTQgTCAyMiw1NCBDIDI1LDY2IDMwLDgyIDM2LDEwMiBDIDI4LDEzMiAxMiwxNjQgMCwxOTAgQyAtMTIsMTY0IC0yOCwxMzIgLTM2LDEwMiBDIC0zMCw4MiAtMjUsNjYgLTIyLDU0IFoiLz4KICAgIDwvY2xpcFBhdGg+CgogICAgPCEtLSBTdWJ0bGUgZHJvcCBzaGFkb3cgZm9yIHBlbiBjcm9zc2luZyBvdmVyIHRoZSBjb3Vyc2UgbGVnIC0tPgogICAgPGZpbHRlciBpZD0idjEtcGVuLXNoYWRvdyIgeD0iLTMwJSIgeT0iLTMwJSIgd2lkdGg9IjE2MCUiIGhlaWdodD0iMTYwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI4IiBzdGREZXZpYXRpb249IjEwIiBmbG9vZC1jb2xvcj0iIzNCMDQzMiIgZmxvb2Qtb3BhY2l0eT0iMC4zNiIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgoKICA8IS0tIEJhc2UgU3F1aXJjbGUgLS0+CiAgPHJlY3QgeD0iMjQiIHk9IjI0IiB3aWR0aD0iNDY0IiBoZWlnaHQ9IjQ2NCIgcng9IjEwOCIgZmlsbD0idXJsKCN2MS1iZy1ncmFkKSIvPgogIDxyZWN0IHg9IjI0IiB5PSIyNCIgd2lkdGg9IjQ2NCIgaGVpZ2h0PSI0NjQiIHJ4PSIxMDgiIGZpbGw9InVybCgjdjEtYmctZ2xvdykiLz4KCiAgPCEtLSBOZXN0ZWQgT3JpZW50ZWVyaW5nIFRvcG9ncmFwaGljIENvbnRvdXIgTG9vcHMgKEluZGV4ICsgSW50ZXJtZWRpYXRlIHdlaWdodHMpIC0tPgogIDxnIGNsaXAtcGF0aD0idXJsKCN2MS1zcXVpcmNsZS1jbGlwKSIgc3Ryb2tlPSIjRkFEMEYzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPCEtLSBVcHBlci1yaWdodCBoaWxsdG9wIG5lc3RlZCBjb250b3VycyAoSW5kZXggKyBJbnRlcm1lZGlhdGUpIC0tPgogICAgPGVsbGlwc2UgY3g9IjQzNiIgY3k9Ijc4IiByeD0iNDQiIHJ5PSIzMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTI0IDQzNiA3OCkiIHN0cm9rZS1vcGFjaXR5PSIwLjI0IiBzdHJva2Utd2lkdGg9IjMuNSIvPgogICAgPGVsbGlwc2UgY3g9IjQzNCIgY3k9IjgwIiByeD0iODQiIHJ5PSI1NiIgdHJhbnNmb3JtPSJyb3RhdGUoLTI0IDQzNCA4MCkiIHN0cm9rZS1vcGFjaXR5PSIwLjMyIiBzdHJva2Utd2lkdGg9IjYiLz4KICAgIDxwYXRoIGQ9Ik0gMjQ4IDE2IEMgMjcyIDc4LCAzMjYgMTI2LCAzOTIgMTQ2IEMgNDM2IDE2MCwgNDc0IDE3NiwgNTA0IDIwNiIgc3Ryb2tlLW9wYWNpdHk9IjAuMjIiIHN0cm9rZS13aWR0aD0iMy41Ii8+CiAgICA8cGF0aCBkPSJNIDIwMiAxNCBDIDIyOCA5MiwgMjk0IDE1MiwgMzc2IDE3OCBDIDQzMCAxOTUsIDQ3NCAyMTgsIDUwNCAyNTYiIHN0cm9rZS1vcGFjaXR5PSIwLjIyIiBzdHJva2Utd2lkdGg9IjMuNSIvPgoKICAgIDwhLS0gTGVmdC1taWRkbGUgY29udG91ciBzcHVyIC8ga25vbGwgLS0+CiAgICA8cGF0aCBkPSJNIDEwIDIwNiBDIDY4IDIwMiwgMTE0IDIzNCwgMTEyIDI3MiBDIDExMCAzMTAsIDYyIDMzNiwgMTAgMzM4IiBzdHJva2Utb3BhY2l0eT0iMC4zMiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICA8cGF0aCBkPSJNIDEwIDIzNiBDIDUwIDIzNCwgNzggMjU0LCA3NiAyNzQgQyA3NCAyOTQsIDQ4IDMxMCwgMTAgMzEyIiBzdHJva2Utb3BhY2l0eT0iMC4yMiIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KCiAgICA8IS0tIEJvdHRvbS1jZW50ZXIgcmlkZ2UgY29udG91cnMgLS0+CiAgICA8cGF0aCBkPSJNIDE1NCA0OTggQyAxNzQgNDQwLCAyMTQgNDA4LCAyNTYgNDEwIEMgMjk2IDQxMiwgMzMwIDQ0NCwgMzUyIDQ5OCIgc3Ryb2tlLW9wYWNpdHk9IjAuMzIiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgPHBhdGggZD0iTSAxOTIgNDk4IEMgMjA2IDQ2MiwgMjMwIDQ0MiwgMjU2IDQ0NCBDIDI4MiA0NDYsIDMwNCA0NjQsIDMxOCA0OTgiIHN0cm9rZS1vcGFjaXR5PSIwLjIyIiBzdHJva2Utd2lkdGg9IjMuNSIvPgogIDwvZz4KCiAgPCEtLSBTdWJ0bGUgSW5uZXIgSGlnaGxpZ2h0IEJvcmRlciAtLT4KICA8cmVjdCB4PSIyNS41IiB5PSIyNS41IiB3aWR0aD0iNDYxIiBoZWlnaHQ9IjQ2MSIgcng9IjEwNi41IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIwLjI0IiBzdHJva2Utd2lkdGg9IjMiLz4KCiAgPCEtLSAiXCIgRGlhZ29uYWw6IE9yaWVudGVlcmluZyBDb3Vyc2UgTGVnIChTdGFydCBUcmlhbmdsZSAtPiBMZWcgLT4gRmluaXNoIENvbmNlbnRyaWMgRG91YmxlIENpcmNsZSkgLS0+CiAgPGcgaWQ9InYxLWNvdXJzZS1sZWciPgogICAgPCEtLSBJU09NIFN0YXJ0IFRyaWFuZ2xlIGNlbnRlcmVkIG5lYXIgKDE0MiwgMTQyKSwgYXBleCBwb2ludGluZyB0b3dhcmQgY2VudGVyIC0tPgogICAgPHBvbHlnb24KICAgICAgcG9pbnRzPSIxNzMuMSwxNzMuMSA5OS41LDE1My4zIDE1My4zLDk5LjUiCiAgICAgIGZpbGw9Im5vbmUiCiAgICAgIHN0cm9rZT0iI0ZGRkZGRiIKICAgICAgc3Ryb2tlLXdpZHRoPSIxNiIKICAgICAgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIKICAgIC8+CgogICAgPCEtLSBTcGxpdCBDb3Vyc2UgTGVnIHdpdGggYnJlYXRoaW5nIHJvb20gYXJvdW5kIHBlbiAmIGNsZWFuIGpvaW4gdG8gRmluaXNoIG91dGVyIHJpbmcgLS0+CiAgICA8bGluZSB4MT0iMTc2IiB5MT0iMTc2IiB4Mj0iMjEyIiB5Mj0iMjEyIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGxpbmUgeDE9IjMwMCIgeTE9IjMwMCIgeDI9IjMzMSIgeTI9IjMzMSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KCiAgICA8IS0tIElTT00gRmluaXNoIENvbmNlbnRyaWMgRG91YmxlIENpcmNsZSBhdCAoMzY4LCAzNjgpIC0tPgogICAgPGNpcmNsZSBjeD0iMzY4IiBjeT0iMzY4IiByPSI0NyIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEzIi8+CiAgICA8Y2lyY2xlIGN4PSIzNjgiIGN5PSIzNjgiIHI9IjI0IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMTIiLz4KICA8L2c+CgogIDwhLS0gIi8iIERpYWdvbmFsOiBCb2xkLCBTbWFsbC1TaXplLUxlZ2libGUgRm91bnRhaW4gUGVuIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NiwgMjU2KSByb3RhdGUoNDUpIiBmaWx0ZXI9InVybCgjdjEtcGVuLXNoYWRvdykiPgogICAgPCEtLSBUd28tdG9uZSBQZW4gQmFycmVsICg2MHB4IHdpZGUsIGNsZWFuIGZsYXQgZW5kIGF0IHk9NDApIC0tPgogICAgPHBhdGggZD0iTSAwLC0xNzggTCAtMiwtMTc4IEMgLTE3LjUsLTE3OCAtMzAsLTE2NS41IC0zMCwtMTUwIEwgLTMwLDQwIEwgMCw0MCBaIiBmaWxsPSIjRkZGRkZGIi8+CiAgICA8cGF0aCBkPSJNIDAsLTE3OCBMIDIsLTE3OCBDIDE3LjUsLTE3OCAzMCwtMTY1LjUgMzAsLTE1MCBMIDMwLDQwIEwgMCw0MCBaIiBmaWxsPSIjRTlDNkU1Ii8+CgogICAgPCEtLSBIaWdoLUNvbnRyYXN0IENhcCBBY2NlbnQgQmFuZCAtLT4KICAgIDxyZWN0IHg9Ii0zMCIgeT0iLTEyOCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjExIiBmaWxsPSIjOEQxOTc2IiBmaWxsLW9wYWNpdHk9IjAuNTgiLz4KCiAgICA8IS0tIENsYXNzaWMgRmxhcmVkIEZvdW50YWluIFBlbiBOaWIgKHNlcGFyYXRlZCBieSBib2xkIDE0cHggY29sbGFyIGdhcCB5PTQwLi41NCkgLS0+CiAgICA8cGF0aCBkPSJNIC0yMiw1NCBMIDAsNTQgTCAwLDE5MCBDIC0xMiwxNjQgLTI4LDEzMiAtMzYsMTAyIEMgLTMwLDgyIC0yNSw2NiAtMjIsNTQgWiIgZmlsbD0iI0ZGRkZGRiIvPgogICAgPHBhdGggZD0iTSAwLDU0IEwgMjIsNTQgQyAyNSw2NiAzMCw4MiAzNiwxMDIgQyAyOCwxMzIgMTIsMTY0IDAsMTkwIFoiIGZpbGw9IiNFNkJGRTIiLz4KCiAgICA8IS0tIEJvbGQgQnJlYXRoZXIgSG9sZSAmIENsaXBwZWQgTmliIFNsaXQgaW4gRGVlcCBJU09NIFB1cnBsZSAtLT4KICAgIDxnIGNsaXAtcGF0aD0idXJsKCN2MS1uaWItY2xpcCkiPgogICAgICA8bGluZSB4MT0iMCIgeTE9IjE5MCIgeDI9IjAiIHkyPSIxMTIiIHN0cm9rZT0iIzdBMTQ2NiIgc3Ryb2tlLXdpZHRoPSI4LjUiLz4KICAgICAgPGNpcmNsZSBjeD0iMCIgY3k9IjExMiIgcj0iMTMuNSIgZmlsbD0iIzdBMTQ2NiIvPgogICAgPC9nPgogIDwvZz4KPC9zdmc+Cg==" />
+  <style>
+    :root {
+      --pen: #B04191;
+      --pen-dark: #8A1D75;
+      --pen-soft: #F7EEF4;
+      --ink: #1F1A22;
+      --muted: #6B6270;
+      --line: #E3DCE6;
+      --surface: #FBFAFC;
+      --bg: #F5F2F7;
+      --card: #FFFFFF;
+      --info-bg: #F0F6FD;
+      --info-border: #BAD4EE;
+      --info-ink: #163C66;
+      --warn-bg: #FFF8EB;
+      --warn-border: #F2D08A;
+      --warn-ink: #6D4800;
+      --ok-bg: #EEF8F1;
+      --ok-border: #B7DFC3;
+      --ok-ink: #185A2D;
+      --sidebar-w: 304px;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(31, 26, 34, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.72;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    a {
+      color: var(--pen-dark);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: "Cascadia Mono", "Consolas", "Courier New", monospace;
+      font-size: 0.88em;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1px 5px;
+      color: var(--pen-dark);
+    }
+
+    kbd {
+      display: inline-block;
+      font-family: "Cascadia Mono", "Consolas", sans-serif;
+      font-size: 0.84em;
+      line-height: 1.3;
+      padding: 2px 6px;
+      margin: 0 2px;
+      color: var(--ink);
+      background: #FFFFFF;
+      border: 1px solid #CFC6D4;
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      box-shadow: 0 1px 0 rgba(31, 26, 34, 0.06);
+      vertical-align: baseline;
+    }
+
+    /* Layout */
+    .app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--card);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      transition: transform 0.22s ease;
+    }
+
+    .brand {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--surface) 100%);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 17.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .brand-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .version-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--pen-dark);
+      background: var(--pen-soft);
+      border: 1px solid #E5C7DD;
+      border-radius: 999px;
+    }
+
+    /* Language Switcher */
+    .lang-switch {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-top: 10px;
+      padding: 3px;
+      background: #F1ECF4;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+      white-space: nowrap;
+    }
+
+    .lang-btn:hover {
+      color: var(--pen-dark);
+    }
+
+    .lang-btn.active {
+      background: #FFFFFF;
+      color: var(--pen-dark);
+      box-shadow: 0 1px 3px rgba(31, 26, 34, 0.12);
+    }
+
+    .mobile-lang {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .mobile-lang .lang-btn {
+      padding: 4px 7px;
+      font-size: 11.5px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .mobile-lang .lang-btn.active {
+      background: var(--pen-soft);
+      border-color: #E5C7DD;
+    }
+
+    /* Search */
+    .search-box {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 32px 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: #FFFFFF;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--pen);
+      box-shadow: 0 0 0 3px rgba(176, 65, 145, 0.14);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1;
+      padding: 4px 6px;
+      border-radius: 4px;
+      display: none;
+    }
+
+    .search-clear:hover {
+      background: var(--pen-soft);
+      color: var(--pen-dark);
+    }
+
+    .search-meta {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-results {
+      display: none;
+      max-height: 240px;
+      overflow-y: auto;
+      margin-top: 8px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #FFFFFF;
+    }
+
+    .search-results.open {
+      display: block;
+    }
+
+    .search-result-item {
+      display: block;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    .search-result-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-result-item:hover {
+      background: var(--pen-soft);
+      text-decoration: none;
+    }
+
+    .search-result-title {
+      font-weight: 600;
+      color: var(--pen-dark);
+      display: block;
+    }
+
+    .search-result-snippet {
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    mark.hl {
+      background: #F9D9F0;
+      color: var(--ink);
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Nav TOC */
+    .toc {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 10px 24px;
+    }
+
+    .toc-lang {
+      display: none;
+    }
+
+    .toc-lang.active {
+      display: block;
+    }
+
+    .toc-group {
+      margin-bottom: 6px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 13.4px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: background 0.14s, color 0.14s;
+    }
+
+    .toc-link:hover {
+      background: var(--pen-soft);
+      color: var(--pen-dark);
+      text-decoration: none;
+    }
+
+    .toc-link.active {
+      background: var(--pen-soft);
+      color: var(--pen-dark);
+    }
+
+    .toc-sub {
+      list-style: none;
+      margin: 2px 0 6px;
+      padding: 0 0 0 16px;
+      border-left: 1px solid var(--line);
+      margin-left: 14px;
+    }
+
+    .toc-sub a {
+      display: block;
+      padding: 3.5px 9px;
+      border-radius: 5px;
+      font-size: 12.6px;
+      color: var(--muted);
+    }
+
+    .toc-sub a:hover {
+      color: var(--pen-dark);
+      background: var(--surface);
+      text-decoration: none;
+    }
+
+    .toc-sub a.active {
+      color: var(--pen-dark);
+      font-weight: 600;
+      background: var(--pen-soft);
+    }
+
+    .toc-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--pen);
+      color: #FFFFFF;
+      margin-left: auto;
+    }
+
+    /* Mobile topbar */
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--line);
+      padding: 9px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mobile-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .mobile-logo {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .mobile-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .menu-toggle {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Main content */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      padding: 28px 34px 64px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .lang-pane {
+      display: none;
+    }
+
+    .lang-pane.active {
+      display: block;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, var(--pen-soft) 100%);
+      border: 1px solid #E5C7DD;
+      border-radius: 14px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 27px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .hero p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: #FFFFFF;
+      border: 1px solid #E5C7DD;
+      color: var(--pen-dark);
+    }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 18px;
+      transition: box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    section.card.topic-flash {
+      border-color: var(--pen);
+      box-shadow: 0 0 0 4px rgba(176, 65, 145, 0.18);
+    }
+
+    h2.sec-title {
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--pen-soft);
+      font-size: 20px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 7px;
+      background: var(--pen);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 16.5px;
+      color: var(--pen-dark);
+      scroll-margin-top: 18px;
+      padding-left: 10px;
+      border-left: 3px solid var(--pen);
+    }
+
+    h3.topic-flash {
+      background: var(--pen-soft);
+      border-radius: 0 6px 6px 0;
+      padding-top: 3px;
+      padding-bottom: 3px;
+    }
+
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.8px;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 8px 0 12px;
+    }
+
+    ul, ol {
+      margin: 6px 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 4px 0;
+    }
+
+    .menu-path {
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 1px 7px;
+      white-space: nowrap;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 8px;
+      padding: 12px 15px;
+      margin: 14px 0;
+      border: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .callout.info {
+      background: var(--info-bg);
+      border-color: var(--info-border);
+      color: var(--info-ink);
+    }
+
+    .callout.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-ink);
+    }
+
+    .callout.xpen {
+      background: var(--pen-soft);
+      border-color: #E5C7DD;
+      color: #591649;
+    }
+
+    .callout.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-ink);
+    }
+
+    /* Feature Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 12px 0 16px;
+    }
+
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 13px 15px;
+    }
+
+    .mini-card h4 {
+      margin: 0 0 6px;
+      color: var(--pen-dark);
+    }
+
+    .mini-card p {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: #FFFFFF;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface);
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: #FCF9FD;
+    }
+
+    /* Steps */
+    .steps {
+      list-style: none;
+      padding-left: 0;
+      counter-reset: step-counter;
+    }
+
+    .steps > li {
+      counter-increment: step-counter;
+      position: relative;
+      padding: 10px 14px 10px 46px;
+      margin-bottom: 9px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .steps > li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 12px;
+      top: 11px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--pen);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .faq-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      background: var(--surface);
+    }
+
+    .faq-q {
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .faq-a {
+      margin: 0;
+      font-size: 14.2px;
+      color: #362F3A;
+    }
+
+    footer.doc-footer {
+      margin-top: 28px;
+      padding: 18px 22px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+      }
+      .mobile-bar {
+        display: flex;
+      }
+      .main {
+        margin-left: 0;
+        padding: 18px 16px 48px;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .sidebar, .mobile-bar {
+        display: none !important;
+      }
+      .main {
+        margin-left: 0;
+        padding: 0;
+      }
+      body {
+        background: #FFFFFF;
+      }
+      section.card, .hero {
+        box-shadow: none;
+        break-inside: avoid-page;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-bar">
+    <div class="mobile-brand">
+      <img class="mobile-logo" alt="XPen Logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8IS0tIElTT00gMjAxNyBDb3Vyc2UgUHVycGxlIEdyYWRpZW50IChDMzUgTTg1IFkwIEswKSAtLT4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idjEtYmctZ3JhZCIgeDE9IjQ4IiB5MT0iMzYiIHgyPSI0NjQiIHkyPSI0NzYiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0M4M0JBOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjQ4JSIgc3RvcC1jb2xvcj0iI0E2MjY4QiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM2QjExNUIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CgogICAgPCEtLSBTb2Z0IGFtYmllbnQgaGlnaGxpZ2h0IG9uIHRvcC1sZWZ0IG9mIHNxdWlyY2xlIC0tPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJ2MS1iZy1nbG93IiBjeD0iMTUwIiBjeT0iMTIwIiByPSIzNDAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0YyOENFMCIgc3RvcC1vcGFjaXR5PSIwLjI4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzZCMTE1QiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgoKICAgIDwhLS0gQ2xpcCBjb250b3VyIGxpbmVzIGluc2lkZSBzcXVpcmNsZSAtLT4KICAgIDxjbGlwUGF0aCBpZD0idjEtc3F1aXJjbGUtY2xpcCI+CiAgICAgIDxyZWN0IHg9IjI0IiB5PSIyNCIgd2lkdGg9IjQ2NCIgaGVpZ2h0PSI0NjQiIHJ4PSIxMDgiLz4KICAgIDwvY2xpcFBhdGg+CgogICAgPCEtLSBDbGlwIG5pYiBzbGl0IGNsZWFubHkgaW5zaWRlIHRoZSBmbGFyZWQgbmliIHNpbGhvdWV0dGUgLS0+CiAgICA8Y2xpcFBhdGggaWQ9InYxLW5pYi1jbGlwIj4KICAgICAgPHBhdGggZD0iTSAtMjIsNTQgTCAyMiw1NCBDIDI1LDY2IDMwLDgyIDM2LDEwMiBDIDI4LDEzMiAxMiwxNjQgMCwxOTAgQyAtMTIsMTY0IC0yOCwxMzIgLTM2LDEwMiBDIC0zMCw4MiAtMjUsNjYgLTIyLDU0IFoiLz4KICAgIDwvY2xpcFBhdGg+CgogICAgPCEtLSBTdWJ0bGUgZHJvcCBzaGFkb3cgZm9yIHBlbiBjcm9zc2luZyBvdmVyIHRoZSBjb3Vyc2UgbGVnIC0tPgogICAgPGZpbHRlciBpZD0idjEtcGVuLXNoYWRvdyIgeD0iLTMwJSIgeT0iLTMwJSIgd2lkdGg9IjE2MCUiIGhlaWdodD0iMTYwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI4IiBzdGREZXZpYXRpb249IjEwIiBmbG9vZC1jb2xvcj0iIzNCMDQzMiIgZmxvb2Qtb3BhY2l0eT0iMC4zNiIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgoKICA8IS0tIEJhc2UgU3F1aXJjbGUgLS0+CiAgPHJlY3QgeD0iMjQiIHk9IjI0IiB3aWR0aD0iNDY0IiBoZWlnaHQ9IjQ2NCIgcng9IjEwOCIgZmlsbD0idXJsKCN2MS1iZy1ncmFkKSIvPgogIDxyZWN0IHg9IjI0IiB5PSIyNCIgd2lkdGg9IjQ2NCIgaGVpZ2h0PSI0NjQiIHJ4PSIxMDgiIGZpbGw9InVybCgjdjEtYmctZ2xvdykiLz4KCiAgPCEtLSBOZXN0ZWQgT3JpZW50ZWVyaW5nIFRvcG9ncmFwaGljIENvbnRvdXIgTG9vcHMgKEluZGV4ICsgSW50ZXJtZWRpYXRlIHdlaWdodHMpIC0tPgogIDxnIGNsaXAtcGF0aD0idXJsKCN2MS1zcXVpcmNsZS1jbGlwKSIgc3Ryb2tlPSIjRkFEMEYzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPCEtLSBVcHBlci1yaWdodCBoaWxsdG9wIG5lc3RlZCBjb250b3VycyAoSW5kZXggKyBJbnRlcm1lZGlhdGUpIC0tPgogICAgPGVsbGlwc2UgY3g9IjQzNiIgY3k9Ijc4IiByeD0iNDQiIHJ5PSIzMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTI0IDQzNiA3OCkiIHN0cm9rZS1vcGFjaXR5PSIwLjI0IiBzdHJva2Utd2lkdGg9IjMuNSIvPgogICAgPGVsbGlwc2UgY3g9IjQzNCIgY3k9IjgwIiByeD0iODQiIHJ5PSI1NiIgdHJhbnNmb3JtPSJyb3RhdGUoLTI0IDQzNCA4MCkiIHN0cm9rZS1vcGFjaXR5PSIwLjMyIiBzdHJva2Utd2lkdGg9IjYiLz4KICAgIDxwYXRoIGQ9Ik0gMjQ4IDE2IEMgMjcyIDc4LCAzMjYgMTI2LCAzOTIgMTQ2IEMgNDM2IDE2MCwgNDc0IDE3NiwgNTA0IDIwNiIgc3Ryb2tlLW9wYWNpdHk9IjAuMjIiIHN0cm9rZS13aWR0aD0iMy41Ii8+CiAgICA8cGF0aCBkPSJNIDIwMiAxNCBDIDIyOCA5MiwgMjk0IDE1MiwgMzc2IDE3OCBDIDQzMCAxOTUsIDQ3NCAyMTgsIDUwNCAyNTYiIHN0cm9rZS1vcGFjaXR5PSIwLjIyIiBzdHJva2Utd2lkdGg9IjMuNSIvPgoKICAgIDwhLS0gTGVmdC1taWRkbGUgY29udG91ciBzcHVyIC8ga25vbGwgLS0+CiAgICA8cGF0aCBkPSJNIDEwIDIwNiBDIDY4IDIwMiwgMTE0IDIzNCwgMTEyIDI3MiBDIDExMCAzMTAsIDYyIDMzNiwgMTAgMzM4IiBzdHJva2Utb3BhY2l0eT0iMC4zMiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICA8cGF0aCBkPSJNIDEwIDIzNiBDIDUwIDIzNCwgNzggMjU0LCA3NiAyNzQgQyA3NCAyOTQsIDQ4IDMxMCwgMTAgMzEyIiBzdHJva2Utb3BhY2l0eT0iMC4yMiIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KCiAgICA8IS0tIEJvdHRvbS1jZW50ZXIgcmlkZ2UgY29udG91cnMgLS0+CiAgICA8cGF0aCBkPSJNIDE1NCA0OTggQyAxNzQgNDQwLCAyMTQgNDA4LCAyNTYgNDEwIEMgMjk2IDQxMiwgMzMwIDQ0NCwgMzUyIDQ5OCIgc3Ryb2tlLW9wYWNpdHk9IjAuMzIiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgPHBhdGggZD0iTSAxOTIgNDk4IEMgMjA2IDQ2MiwgMjMwIDQ0MiwgMjU2IDQ0NCBDIDI4MiA0NDYsIDMwNCA0NjQsIDMxOCA0OTgiIHN0cm9rZS1vcGFjaXR5PSIwLjIyIiBzdHJva2Utd2lkdGg9IjMuNSIvPgogIDwvZz4KCiAgPCEtLSBTdWJ0bGUgSW5uZXIgSGlnaGxpZ2h0IEJvcmRlciAtLT4KICA8cmVjdCB4PSIyNS41IiB5PSIyNS41IiB3aWR0aD0iNDYxIiBoZWlnaHQ9IjQ2MSIgcng9IjEwNi41IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIwLjI0IiBzdHJva2Utd2lkdGg9IjMiLz4KCiAgPCEtLSAiXCIgRGlhZ29uYWw6IE9yaWVudGVlcmluZyBDb3Vyc2UgTGVnIChTdGFydCBUcmlhbmdsZSAtPiBMZWcgLT4gRmluaXNoIENvbmNlbnRyaWMgRG91YmxlIENpcmNsZSkgLS0+CiAgPGcgaWQ9InYxLWNvdXJzZS1sZWciPgogICAgPCEtLSBJU09NIFN0YXJ0IFRyaWFuZ2xlIGNlbnRlcmVkIG5lYXIgKDE0MiwgMTQyKSwgYXBleCBwb2ludGluZyB0b3dhcmQgY2VudGVyIC0tPgogICAgPHBvbHlnb24KICAgICAgcG9pbnRzPSIxNzMuMSwxNzMuMSA5OS41LDE1My4zIDE1My4zLDk5LjUiCiAgICAgIGZpbGw9Im5vbmUiCiAgICAgIHN0cm9rZT0iI0ZGRkZGRiIKICAgICAgc3Ryb2tlLXdpZHRoPSIxNiIKICAgICAgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIKICAgIC8+CgogICAgPCEtLSBTcGxpdCBDb3Vyc2UgTGVnIHdpdGggYnJlYXRoaW5nIHJvb20gYXJvdW5kIHBlbiAmIGNsZWFuIGpvaW4gdG8gRmluaXNoIG91dGVyIHJpbmcgLS0+CiAgICA8bGluZSB4MT0iMTc2IiB5MT0iMTc2IiB4Mj0iMjEyIiB5Mj0iMjEyIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGxpbmUgeDE9IjMwMCIgeTE9IjMwMCIgeDI9IjMzMSIgeTI9IjMzMSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KCiAgICA8IS0tIElTT00gRmluaXNoIENvbmNlbnRyaWMgRG91YmxlIENpcmNsZSBhdCAoMzY4LCAzNjgpIC0tPgogICAgPGNpcmNsZSBjeD0iMzY4IiBjeT0iMzY4IiByPSI0NyIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEzIi8+CiAgICA8Y2lyY2xlIGN4PSIzNjgiIGN5PSIzNjgiIHI9IjI0IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMTIiLz4KICA8L2c+CgogIDwhLS0gIi8iIERpYWdvbmFsOiBCb2xkLCBTbWFsbC1TaXplLUxlZ2libGUgRm91bnRhaW4gUGVuIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NiwgMjU2KSByb3RhdGUoNDUpIiBmaWx0ZXI9InVybCgjdjEtcGVuLXNoYWRvdykiPgogICAgPCEtLSBUd28tdG9uZSBQZW4gQmFycmVsICg2MHB4IHdpZGUsIGNsZWFuIGZsYXQgZW5kIGF0IHk9NDApIC0tPgogICAgPHBhdGggZD0iTSAwLC0xNzggTCAtMiwtMTc4IEMgLTE3LjUsLTE3OCAtMzAsLTE2NS41IC0zMCwtMTUwIEwgLTMwLDQwIEwgMCw0MCBaIiBmaWxsPSIjRkZGRkZGIi8+CiAgICA8cGF0aCBkPSJNIDAsLTE3OCBMIDIsLTE3OCBDIDE3LjUsLTE3OCAzMCwtMTY1LjUgMzAsLTE1MCBMIDMwLDQwIEwgMCw0MCBaIiBmaWxsPSIjRTlDNkU1Ii8+CgogICAgPCEtLSBIaWdoLUNvbnRyYXN0IENhcCBBY2NlbnQgQmFuZCAtLT4KICAgIDxyZWN0IHg9Ii0zMCIgeT0iLTEyOCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjExIiBmaWxsPSIjOEQxOTc2IiBmaWxsLW9wYWNpdHk9IjAuNTgiLz4KCiAgICA8IS0tIENsYXNzaWMgRmxhcmVkIEZvdW50YWluIFBlbiBOaWIgKHNlcGFyYXRlZCBieSBib2xkIDE0cHggY29sbGFyIGdhcCB5PTQwLi41NCkgLS0+CiAgICA8cGF0aCBkPSJNIC0yMiw1NCBMIDAsNTQgTCAwLDE5MCBDIC0xMiwxNjQgLTI4LDEzMiAtMzYsMTAyIEMgLTMwLDgyIC0yNSw2NiAtMjIsNTQgWiIgZmlsbD0iI0ZGRkZGRiIvPgogICAgPHBhdGggZD0iTSAwLDU0IEwgMjIsNTQgQyAyNSw2NiAzMCw4MiAzNiwxMDIgQyAyOCwxMzIgMTIsMTY0IDAsMTkwIFoiIGZpbGw9IiNFNkJGRTIiLz4KCiAgICA8IS0tIEJvbGQgQnJlYXRoZXIgSG9sZSAmIENsaXBwZWQgTmliIFNsaXQgaW4gRGVlcCBJU09NIFB1cnBsZSAtLT4KICAgIDxnIGNsaXAtcGF0aD0idXJsKCN2MS1uaWItY2xpcCkiPgogICAgICA8bGluZSB4MT0iMCIgeTE9IjE5MCIgeDI9IjAiIHkyPSIxMTIiIHN0cm9rZT0iIzdBMTQ2NiIgc3Ryb2tlLXdpZHRoPSI4LjUiLz4KICAgICAgPGNpcmNsZSBjeD0iMCIgY3k9IjExMiIgcj0iMTMuNSIgZmlsbD0iIzdBMTQ2NiIvPgogICAgPC9nPgogIDwvZz4KPC9zdmc+Cg==" />
+      <strong id="mobileTitle">XPen 使用手册</strong>
+    </div>
+    <div class="mobile-actions">
+      <div class="mobile-lang" aria-label="Language">
+        <button type="button" class="lang-btn" data-set-lang="zh-CN">简</button>
+        <button type="button" class="lang-btn" data-set-lang="zh-TW">繁</button>
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+      </div>
+      <button type="button" class="menu-toggle" id="menuToggle">目录与搜索</button>
+    </div>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-row">
+          <img class="brand-logo" alt="XPen" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8IS0tIElTT00gMjAxNyBDb3Vyc2UgUHVycGxlIEdyYWRpZW50IChDMzUgTTg1IFkwIEswKSAtLT4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idjEtYmctZ3JhZCIgeDE9IjQ4IiB5MT0iMzYiIHgyPSI0NjQiIHkyPSI0NzYiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0M4M0JBOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjQ4JSIgc3RvcC1jb2xvcj0iI0E2MjY4QiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM2QjExNUIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CgogICAgPCEtLSBTb2Z0IGFtYmllbnQgaGlnaGxpZ2h0IG9uIHRvcC1sZWZ0IG9mIHNxdWlyY2xlIC0tPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJ2MS1iZy1nbG93IiBjeD0iMTUwIiBjeT0iMTIwIiByPSIzNDAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0YyOENFMCIgc3RvcC1vcGFjaXR5PSIwLjI4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzZCMTE1QiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgoKICAgIDwhLS0gQ2xpcCBjb250b3VyIGxpbmVzIGluc2lkZSBzcXVpcmNsZSAtLT4KICAgIDxjbGlwUGF0aCBpZD0idjEtc3F1aXJjbGUtY2xpcCI+CiAgICAgIDxyZWN0IHg9IjI0IiB5PSIyNCIgd2lkdGg9IjQ2NCIgaGVpZ2h0PSI0NjQiIHJ4PSIxMDgiLz4KICAgIDwvY2xpcFBhdGg+CgogICAgPCEtLSBDbGlwIG5pYiBzbGl0IGNsZWFubHkgaW5zaWRlIHRoZSBmbGFyZWQgbmliIHNpbGhvdWV0dGUgLS0+CiAgICA8Y2xpcFBhdGggaWQ9InYxLW5pYi1jbGlwIj4KICAgICAgPHBhdGggZD0iTSAtMjIsNTQgTCAyMiw1NCBDIDI1LDY2IDMwLDgyIDM2LDEwMiBDIDI4LDEzMiAxMiwxNjQgMCwxOTAgQyAtMTIsMTY0IC0yOCwxMzIgLTM2LDEwMiBDIC0zMCw4MiAtMjUsNjYgLTIyLDU0IFoiLz4KICAgIDwvY2xpcFBhdGg+CgogICAgPCEtLSBTdWJ0bGUgZHJvcCBzaGFkb3cgZm9yIHBlbiBjcm9zc2luZyBvdmVyIHRoZSBjb3Vyc2UgbGVnIC0tPgogICAgPGZpbHRlciBpZD0idjEtcGVuLXNoYWRvdyIgeD0iLTMwJSIgeT0iLTMwJSIgd2lkdGg9IjE2MCUiIGhlaWdodD0iMTYwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI4IiBzdGREZXZpYXRpb249IjEwIiBmbG9vZC1jb2xvcj0iIzNCMDQzMiIgZmxvb2Qtb3BhY2l0eT0iMC4zNiIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgoKICA8IS0tIEJhc2UgU3F1aXJjbGUgLS0+CiAgPHJlY3QgeD0iMjQiIHk9IjI0IiB3aWR0aD0iNDY0IiBoZWlnaHQ9IjQ2NCIgcng9IjEwOCIgZmlsbD0idXJsKCN2MS1iZy1ncmFkKSIvPgogIDxyZWN0IHg9IjI0IiB5PSIyNCIgd2lkdGg9IjQ2NCIgaGVpZ2h0PSI0NjQiIHJ4PSIxMDgiIGZpbGw9InVybCgjdjEtYmctZ2xvdykiLz4KCiAgPCEtLSBOZXN0ZWQgT3JpZW50ZWVyaW5nIFRvcG9ncmFwaGljIENvbnRvdXIgTG9vcHMgKEluZGV4ICsgSW50ZXJtZWRpYXRlIHdlaWdodHMpIC0tPgogIDxnIGNsaXAtcGF0aD0idXJsKCN2MS1zcXVpcmNsZS1jbGlwKSIgc3Ryb2tlPSIjRkFEMEYzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPCEtLSBVcHBlci1yaWdodCBoaWxsdG9wIG5lc3RlZCBjb250b3VycyAoSW5kZXggKyBJbnRlcm1lZGlhdGUpIC0tPgogICAgPGVsbGlwc2UgY3g9IjQzNiIgY3k9Ijc4IiByeD0iNDQiIHJ5PSIzMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTI0IDQzNiA3OCkiIHN0cm9rZS1vcGFjaXR5PSIwLjI0IiBzdHJva2Utd2lkdGg9IjMuNSIvPgogICAgPGVsbGlwc2UgY3g9IjQzNCIgY3k9IjgwIiByeD0iODQiIHJ5PSI1NiIgdHJhbnNmb3JtPSJyb3RhdGUoLTI0IDQzNCA4MCkiIHN0cm9rZS1vcGFjaXR5PSIwLjMyIiBzdHJva2Utd2lkdGg9IjYiLz4KICAgIDxwYXRoIGQ9Ik0gMjQ4IDE2IEMgMjcyIDc4LCAzMjYgMTI2LCAzOTIgMTQ2IEMgNDM2IDE2MCwgNDc0IDE3NiwgNTA0IDIwNiIgc3Ryb2tlLW9wYWNpdHk9IjAuMjIiIHN0cm9rZS13aWR0aD0iMy41Ii8+CiAgICA8cGF0aCBkPSJNIDIwMiAxNCBDIDIyOCA5MiwgMjk0IDE1MiwgMzc2IDE3OCBDIDQzMCAxOTUsIDQ3NCAyMTgsIDUwNCAyNTYiIHN0cm9rZS1vcGFjaXR5PSIwLjIyIiBzdHJva2Utd2lkdGg9IjMuNSIvPgoKICAgIDwhLS0gTGVmdC1taWRkbGUgY29udG91ciBzcHVyIC8ga25vbGwgLS0+CiAgICA8cGF0aCBkPSJNIDEwIDIwNiBDIDY4IDIwMiwgMTE0IDIzNCwgMTEyIDI3MiBDIDExMCAzMTAsIDYyIDMzNiwgMTAgMzM4IiBzdHJva2Utb3BhY2l0eT0iMC4zMiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICA8cGF0aCBkPSJNIDEwIDIzNiBDIDUwIDIzNCwgNzggMjU0LCA3NiAyNzQgQyA3NCAyOTQsIDQ4IDMxMCwgMTAgMzEyIiBzdHJva2Utb3BhY2l0eT0iMC4yMiIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KCiAgICA8IS0tIEJvdHRvbS1jZW50ZXIgcmlkZ2UgY29udG91cnMgLS0+CiAgICA8cGF0aCBkPSJNIDE1NCA0OTggQyAxNzQgNDQwLCAyMTQgNDA4LCAyNTYgNDEwIEMgMjk2IDQxMiwgMzMwIDQ0NCwgMzUyIDQ5OCIgc3Ryb2tlLW9wYWNpdHk9IjAuMzIiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgPHBhdGggZD0iTSAxOTIgNDk4IEMgMjA2IDQ2MiwgMjMwIDQ0MiwgMjU2IDQ0NCBDIDI4MiA0NDYsIDMwNCA0NjQsIDMxOCA0OTgiIHN0cm9rZS1vcGFjaXR5PSIwLjIyIiBzdHJva2Utd2lkdGg9IjMuNSIvPgogIDwvZz4KCiAgPCEtLSBTdWJ0bGUgSW5uZXIgSGlnaGxpZ2h0IEJvcmRlciAtLT4KICA8cmVjdCB4PSIyNS41IiB5PSIyNS41IiB3aWR0aD0iNDYxIiBoZWlnaHQ9IjQ2MSIgcng9IjEwNi41IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIwLjI0IiBzdHJva2Utd2lkdGg9IjMiLz4KCiAgPCEtLSAiXCIgRGlhZ29uYWw6IE9yaWVudGVlcmluZyBDb3Vyc2UgTGVnIChTdGFydCBUcmlhbmdsZSAtPiBMZWcgLT4gRmluaXNoIENvbmNlbnRyaWMgRG91YmxlIENpcmNsZSkgLS0+CiAgPGcgaWQ9InYxLWNvdXJzZS1sZWciPgogICAgPCEtLSBJU09NIFN0YXJ0IFRyaWFuZ2xlIGNlbnRlcmVkIG5lYXIgKDE0MiwgMTQyKSwgYXBleCBwb2ludGluZyB0b3dhcmQgY2VudGVyIC0tPgogICAgPHBvbHlnb24KICAgICAgcG9pbnRzPSIxNzMuMSwxNzMuMSA5OS41LDE1My4zIDE1My4zLDk5LjUiCiAgICAgIGZpbGw9Im5vbmUiCiAgICAgIHN0cm9rZT0iI0ZGRkZGRiIKICAgICAgc3Ryb2tlLXdpZHRoPSIxNiIKICAgICAgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIKICAgIC8+CgogICAgPCEtLSBTcGxpdCBDb3Vyc2UgTGVnIHdpdGggYnJlYXRoaW5nIHJvb20gYXJvdW5kIHBlbiAmIGNsZWFuIGpvaW4gdG8gRmluaXNoIG91dGVyIHJpbmcgLS0+CiAgICA8bGluZSB4MT0iMTc2IiB5MT0iMTc2IiB4Mj0iMjEyIiB5Mj0iMjEyIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGxpbmUgeDE9IjMwMCIgeTE9IjMwMCIgeDI9IjMzMSIgeTI9IjMzMSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KCiAgICA8IS0tIElTT00gRmluaXNoIENvbmNlbnRyaWMgRG91YmxlIENpcmNsZSBhdCAoMzY4LCAzNjgpIC0tPgogICAgPGNpcmNsZSBjeD0iMzY4IiBjeT0iMzY4IiByPSI0NyIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEzIi8+CiAgICA8Y2lyY2xlIGN4PSIzNjgiIGN5PSIzNjgiIHI9IjI0IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMTIiLz4KICA8L2c+CgogIDwhLS0gIi8iIERpYWdvbmFsOiBCb2xkLCBTbWFsbC1TaXplLUxlZ2libGUgRm91bnRhaW4gUGVuIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NiwgMjU2KSByb3RhdGUoNDUpIiBmaWx0ZXI9InVybCgjdjEtcGVuLXNoYWRvdykiPgogICAgPCEtLSBUd28tdG9uZSBQZW4gQmFycmVsICg2MHB4IHdpZGUsIGNsZWFuIGZsYXQgZW5kIGF0IHk9NDApIC0tPgogICAgPHBhdGggZD0iTSAwLC0xNzggTCAtMiwtMTc4IEMgLTE3LjUsLTE3OCAtMzAsLTE2NS41IC0zMCwtMTUwIEwgLTMwLDQwIEwgMCw0MCBaIiBmaWxsPSIjRkZGRkZGIi8+CiAgICA8cGF0aCBkPSJNIDAsLTE3OCBMIDIsLTE3OCBDIDE3LjUsLTE3OCAzMCwtMTY1LjUgMzAsLTE1MCBMIDMwLDQwIEwgMCw0MCBaIiBmaWxsPSIjRTlDNkU1Ii8+CgogICAgPCEtLSBIaWdoLUNvbnRyYXN0IENhcCBBY2NlbnQgQmFuZCAtLT4KICAgIDxyZWN0IHg9Ii0zMCIgeT0iLTEyOCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjExIiBmaWxsPSIjOEQxOTc2IiBmaWxsLW9wYWNpdHk9IjAuNTgiLz4KCiAgICA8IS0tIENsYXNzaWMgRmxhcmVkIEZvdW50YWluIFBlbiBOaWIgKHNlcGFyYXRlZCBieSBib2xkIDE0cHggY29sbGFyIGdhcCB5PTQwLi41NCkgLS0+CiAgICA8cGF0aCBkPSJNIC0yMiw1NCBMIDAsNTQgTCAwLDE5MCBDIC0xMiwxNjQgLTI4LDEzMiAtMzYsMTAyIEMgLTMwLDgyIC0yNSw2NiAtMjIsNTQgWiIgZmlsbD0iI0ZGRkZGRiIvPgogICAgPHBhdGggZD0iTSAwLDU0IEwgMjIsNTQgQyAyNSw2NiAzMCw4MiAzNiwxMDIgQyAyOCwxMzIgMTIsMTY0IDAsMTkwIFoiIGZpbGw9IiNFNkJGRTIiLz4KCiAgICA8IS0tIEJvbGQgQnJlYXRoZXIgSG9sZSAmIENsaXBwZWQgTmliIFNsaXQgaW4gRGVlcCBJU09NIFB1cnBsZSAtLT4KICAgIDxnIGNsaXAtcGF0aD0idXJsKCN2MS1uaWItY2xpcCkiPgogICAgICA8bGluZSB4MT0iMCIgeTE9IjE5MCIgeDI9IjAiIHkyPSIxMTIiIHN0cm9rZT0iIzdBMTQ2NiIgc3Ryb2tlLXdpZHRoPSI4LjUiLz4KICAgICAgPGNpcmNsZSBjeD0iMCIgY3k9IjExMiIgcj0iMTMuNSIgZmlsbD0iIzdBMTQ2NiIvPgogICAgPC9nPgogIDwvZz4KPC9zdmc+Cg==" />
+          <div>
+            <div class="brand-title" id="brandTitle">XPen 使用手册</div>
+            <div class="brand-sub" id="brandSub">定向越野线路设计与排版工具</div>
+          </div>
+        </div>
+        <div class="brand-meta-row">
+          <span class="version-pill" id="versionPill">适用版本：0.1.0 试验版</span>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn" data-set-lang="zh-CN">简体中文</button>
+          <button type="button" class="lang-btn" data-set-lang="zh-TW">繁體中文</button>
+          <button type="button" class="lang-btn" data-set-lang="en">English</button>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <div class="search-input-wrap">
+          <input id="searchInput" class="search-input" type="text" placeholder="搜索功能、菜单或快捷键（按 / 聚焦）" autocomplete="off" />
+          <button id="searchClear" class="search-clear" type="button" title="Clear (Esc)">×</button>
+        </div>
+        <div class="search-meta">
+          <span id="searchStatus">输入关键词检索全手册</span>
+          <span id="searchHint"><kbd>/</kbd> 搜索</span>
+        </div>
+        <div id="searchResults" class="search-results"></div>
+      </div>
+
+      <nav class="toc" id="tocNav" aria-label="Table of Contents">
+        <!-- Simplified Chinese TOC -->
+        <div class="toc-lang" data-lang="zh-CN">
+          <div class="toc-group">
+            <a class="toc-link" href="#welcome" data-target="welcome">1. 概述与快速上手</a>
+            <ul class="toc-sub">
+              <li><a href="#xpen-highlights" data-target="xpen-highlights">XPen 核心改进</a></li>
+              <li><a href="#workspace-ui" data-target="workspace-ui">主界面与文件格式</a></li>
+              <li><a href="#getting-started" data-target="getting-started">5 步快速上手</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#event-management" data-target="event-management">2. 赛事管理与底图设置</a>
+            <ul class="toc-sub">
+              <li><a href="#map-file" data-target="map-file">地图文件与自动重载</a></li>
+              <li><a href="#iof-standards" data-target="iof-standards">国际定联标准（含 ISInOM）</a></li>
+              <li><a href="#course-appearance" data-target="course-appearance">个性化外观与自由点样式</a></li>
+              <li><a href="#control-numbering" data-target="control-numbering">检查点编号与针脚排列</a></li>
+              <li><a href="#event-tools" data-target="event-tools">移动全部点 / 清理未用点</a></li>
+              <li><a href="#settings-language" data-target="settings-language">界面语言设置</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#xpen-features" data-target="xpen-features">3. XPen 特色效率功能 <span class="toc-badge">NEW</span></a>
+            <ul class="toc-sub">
+              <li><a href="#team-free-controls" data-target="team-free-controls">团队赛与自由点</a></li>
+              <li><a href="#reorganize-controls" data-target="reorganize-controls">智能整理检查点</a></li>
+              <li><a href="#unify-descriptions" data-target="unify-descriptions">统一说明表排版与复制样式</a></li>
+              <li><a href="#isinom-1703" data-target="isinom-1703">室内定向与有圆心点 (1703)</a></li>
+              <li><a href="#pdf-and-performance" data-target="pdf-and-performance">PDF 中文回退与大位图优化</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#courses-and-controls" data-target="courses-and-controls">4. 线路与检查点编辑</a>
+            <ul class="toc-sub">
+              <li><a href="#course-management" data-target="course-management">线路管理与分段属性</a></li>
+              <li><a href="#editing-controls" data-target="editing-controls">放置与编辑检查点/连线</a></li>
+              <li><a href="#relay-variations" data-target="relay-variations">接力分支与团队分配</a></li>
+              <li><a href="#special-items" data-target="special-items">特殊地图项与文本变量</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#descriptions" data-target="descriptions">5. 检查点说明表编辑</a>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#view-and-reports" data-target="view-and-reports">6. 视图导航与赛事报表</a>
+            <ul class="toc-sub">
+              <li><a href="#view-navigation" data-target="view-navigation">视图控制与叠加参考</a></li>
+              <li><a href="#reports" data-target="reports">统计与审计报表</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#print-and-export" data-target="print-and-export">7. 打印与多格式导出</a>
+            <ul class="toc-sub">
+              <li><a href="#printing" data-target="printing">打印设置与打卡纸</a></li>
+              <li><a href="#export-pdf" data-target="export-pdf">创建 PDF 文件</a></li>
+              <li><a href="#export-other" data-target="export-other">OCAD / 图像 / XML / GPX / KML</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#shortcuts" data-target="shortcuts">8. 快捷键与鼠标速查</a>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#faq" data-target="faq">9. 常见问题解答 (FAQ)</a>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#about-credits" data-target="about-credits">10. 关于 XPen 与致谢</a>
+          </div>
+        </div>
+
+        <!-- Traditional Chinese TOC -->
+        <div class="toc-lang" data-lang="zh-TW">
+          <div class="toc-group">
+            <a class="toc-link" href="#welcome" data-target="welcome">1. 概述與快速上手</a>
+            <ul class="toc-sub">
+              <li><a href="#xpen-highlights" data-target="xpen-highlights">XPen 核心改進</a></li>
+              <li><a href="#workspace-ui" data-target="workspace-ui">主介面與檔案格式</a></li>
+              <li><a href="#getting-started" data-target="getting-started">5 步快速上手</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#event-management" data-target="event-management">2. 賽事管理與底圖設定</a>
+            <ul class="toc-sub">
+              <li><a href="#map-file" data-target="map-file">地圖檔案與自動重載</a></li>
+              <li><a href="#iof-standards" data-target="iof-standards">國際定聯標準（含 ISInOM）</a></li>
+              <li><a href="#course-appearance" data-target="course-appearance">自訂外觀與自由點樣式</a></li>
+              <li><a href="#control-numbering" data-target="control-numbering">檢查點編號與打孔圖案</a></li>
+              <li><a href="#event-tools" data-target="event-tools">移動所有點 / 清理未用點</a></li>
+              <li><a href="#settings-language" data-target="settings-language">程式語言設定</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#xpen-features" data-target="xpen-features">3. XPen 特色效率功能 <span class="toc-badge">NEW</span></a>
+            <ul class="toc-sub">
+              <li><a href="#team-free-controls" data-target="team-free-controls">團隊賽與自由點</a></li>
+              <li><a href="#reorganize-controls" data-target="reorganize-controls">智慧整理檢查點</a></li>
+              <li><a href="#unify-descriptions" data-target="unify-descriptions">統一說明表排版與複製樣式</a></li>
+              <li><a href="#isinom-1703" data-target="isinom-1703">室內定向與有圓心點 (1703)</a></li>
+              <li><a href="#pdf-and-performance" data-target="pdf-and-performance">PDF 中文字體回退與大點陣圖最佳化</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#courses-and-controls" data-target="courses-and-controls">4. 賽程與檢查點編輯</a>
+            <ul class="toc-sub">
+              <li><a href="#course-management" data-target="course-management">賽程管理與分段內容</a></li>
+              <li><a href="#editing-controls" data-target="editing-controls">放置與編輯檢查點/連線</a></li>
+              <li><a href="#relay-variations" data-target="relay-variations">接力分散變化與隊伍指派</a></li>
+              <li><a href="#special-items" data-target="special-items">特定地圖項目與文字變數</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#descriptions" data-target="descriptions">5. 檢查點說明表編輯</a>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#view-and-reports" data-target="view-and-reports">6. 檢視導覽與賽事報告</a>
+            <ul class="toc-sub">
+              <li><a href="#view-navigation" data-target="view-navigation">檢視控制與疊加參考</a></li>
+              <li><a href="#reports" data-target="reports">統計與檢核報告</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#print-and-export" data-target="print-and-export">7. 列印與多格式匯出</a>
+            <ul class="toc-sub">
+              <li><a href="#printing" data-target="printing">列印設定與核對卡</a></li>
+              <li><a href="#export-pdf" data-target="export-pdf">建立 PDF 檔案</a></li>
+              <li><a href="#export-other" data-target="export-other">OCAD / 圖片 / XML / GPX / KML</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#shortcuts" data-target="shortcuts">8. 快速鍵與滑鼠速查</a>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#faq" data-target="faq">9. 常見問題解答 (FAQ)</a>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#about-credits" data-target="about-credits">10. 關於 XPen 與開源致謝</a>
+          </div>
+        </div>
+
+        <!-- English TOC -->
+        <div class="toc-lang" data-lang="en">
+          <div class="toc-group">
+            <a class="toc-link" href="#welcome" data-target="welcome">1. Overview &amp; Quick Start</a>
+            <ul class="toc-sub">
+              <li><a href="#xpen-highlights" data-target="xpen-highlights">Key XPen Improvements</a></li>
+              <li><a href="#workspace-ui" data-target="workspace-ui">Workspace &amp; File Formats</a></li>
+              <li><a href="#getting-started" data-target="getting-started">5-Step Quick Start</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#event-management" data-target="event-management">2. Event &amp; Base Map Setup</a>
+            <ul class="toc-sub">
+              <li><a href="#map-file" data-target="map-file">Map Files &amp; Auto-Reload</a></li>
+              <li><a href="#iof-standards" data-target="iof-standards">IOF Standards (incl. ISInOM)</a></li>
+              <li><a href="#course-appearance" data-target="course-appearance">Appearance &amp; Free Number Style</a></li>
+              <li><a href="#control-numbering" data-target="control-numbering">Numbering &amp; Punch Patterns</a></li>
+              <li><a href="#event-tools" data-target="event-tools">Move All / Remove Unused Controls</a></li>
+              <li><a href="#settings-language" data-target="settings-language">UI Language Settings</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#xpen-features" data-target="xpen-features">3. XPen Exclusive Features <span class="toc-badge">NEW</span></a>
+            <ul class="toc-sub">
+              <li><a href="#team-free-controls" data-target="team-free-controls">Team Courses &amp; Free Controls</a></li>
+              <li><a href="#reorganize-controls" data-target="reorganize-controls">Reorganize Controls</a></li>
+              <li><a href="#unify-descriptions" data-target="unify-descriptions">Unify Descriptions &amp; Copy Style</a></li>
+              <li><a href="#isinom-1703" data-target="isinom-1703">Indoor ISInOM &amp; Center Dot (1703)</a></li>
+              <li><a href="#pdf-and-performance" data-target="pdf-and-performance">PDF CJK Fallback &amp; Bitmap Cache</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#courses-and-controls" data-target="courses-and-controls">4. Courses &amp; Controls Editing</a>
+            <ul class="toc-sub">
+              <li><a href="#course-management" data-target="course-management">Courses &amp; Part Properties</a></li>
+              <li><a href="#editing-controls" data-target="editing-controls">Controls, Legs, Bends &amp; Gaps</a></li>
+              <li><a href="#relay-variations" data-target="relay-variations">Relay Variations &amp; Teams</a></li>
+              <li><a href="#special-items" data-target="special-items">Special Items &amp; Text Macros</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#descriptions" data-target="descriptions">5. Control Descriptions</a>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#view-and-reports" data-target="view-and-reports">6. View Navigation &amp; Reports</a>
+            <ul class="toc-sub">
+              <li><a href="#view-navigation" data-target="view-navigation">Zoom, Quality &amp; Overlay</a></li>
+              <li><a href="#reports" data-target="reports">Summary &amp; Audit Reports</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#print-and-export" data-target="print-and-export">7. Printing &amp; Exporting</a>
+            <ul class="toc-sub">
+              <li><a href="#printing" data-target="printing">Printing &amp; Punch Cards</a></li>
+              <li><a href="#export-pdf" data-target="export-pdf">Create PDFs</a></li>
+              <li><a href="#export-other" data-target="export-other">OCAD / Image / XML / GPX / KML</a></li>
+            </ul>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#shortcuts" data-target="shortcuts">8. Shortcuts &amp; Mouse Reference</a>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#faq" data-target="faq">9. FAQ &amp; Troubleshooting</a>
+          </div>
+          <div class="toc-group">
+            <a class="toc-link" href="#about-credits" data-target="about-credits">10. About XPen &amp; Credits</a>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="container">
+
+        <!-- ==================== PANE 1: SIMPLIFIED CHINESE (zh-CN) ==================== -->
+        <div class="lang-pane" data-lang="zh-CN">
+          <header class="hero">
+            <h1>XPen 使用手册</h1>
+            <p>XPen 是一款面向定向越野赛事设计的专业线路规划与检查点说明表排版软件。本手册依据 XPen 当前版本界面与功能编写，内置简体中文、繁體中文与 English 三语模式，支持离线随时查阅。</p>
+            <div class="hero-chips">
+              <span class="chip">兼容 .xpen / .ppen</span>
+              <span class="chip">团队赛自由点</span>
+              <span class="chip">智能整理检查点</span>
+              <span class="chip">统一说明表排版</span>
+              <span class="chip">ISInOM 1703 有圆心点</span>
+              <span class="chip">PDF 中文嵌入回退</span>
+            </div>
+          </header>
+
+          <section class="card" id="zh-CN--welcome" data-section="welcome">
+            <h2 class="sec-title"><span class="sec-num">1</span> 概述与快速上手</h2>
+            <p>XPen 基于开源定向线路设计软件 Purple Pen 深度优化与扩展，在保留赛事人员熟悉的图形化制图与 IOF（国际定联）检查点说明体系的同时，针对中国及国际赛事实际工作流进行了大量界面现代化与效率增强。</p>
+
+            <h3 id="zh-CN--xpen-highlights" data-section="xpen-highlights">XPen 核心改进一览</h3>
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>现代化扁平界面</h4>
+                <p>精简重复工具栏按钮，统一高 DPI 与清晰扁平配色（主题紫 <code>#B04191</code>），启动向导与各菜单图标更直观。</p>
+              </div>
+              <div class="mini-card">
+                <h4>团队赛与自由点</h4>
+                <p>支持「团队赛」线路类型，按住 <kbd>Shift</kbd> 即可添加无需按顺序打卡的自由点，说明表与拓扑视图自动分区展示。</p>
+              </div>
+              <div class="mini-card">
+                <h4>智能整理检查点</h4>
+                <p>以起点为基准执行空间最近邻重排编号，让相邻检查点拥有连续机器编码，大幅缩短放点与收点跑动距离。</p>
+              </div>
+              <div class="mini-card">
+                <h4>统一说明表排版 &amp; 样式复制</h4>
+                <p>一键复制/粘贴说明表样式，或跨多条线路按锚点（四角对齐）、纸面宽度与列数批量统一排版。</p>
+              </div>
+              <div class="mini-card">
+                <h4>ISInOM 室内定向支持</h4>
+                <p>新增 ISInOM 制图规范、1703 有圆心检查点图标与切换，以及 <code>1:800</code> 常用室内比例尺。</p>
+              </div>
+              <div class="mini-card">
+                <h4>PDF 中文回退与大位图缓存</h4>
+                <p>导出 PDF 时自动为 Arial/Roboto 缺失的中文字形回退嵌入系统中文字体；大位图引入金字塔缓存架构优化交互体验。</p>
+              </div>
+            </div>
+
+            <h3 id="zh-CN--workspace-ui" data-section="workspace-ui">主界面与文件格式</h3>
+            <p>启动 XPen 后可通过欢迎界面直接<strong>打开最近赛事</strong>、<strong>浏览打开已有文件</strong>或通过向导<strong>创建新赛事</strong>。进入主窗口后，界面由以下区域组成：</p>
+            <ul>
+              <li><strong>顶部菜单栏：</strong>包含「文件」「修改」「视图」「添加」「线路」「赛事」「项目」「报表」「帮助」九大菜单。</li>
+              <li><strong>精简工具栏：</strong>集中保留高频操作：添加起点、添加检查点、添加终点、添加检查点说明、添加分支、添加特殊项、添加拐角、添加间隙、撤消、重做及缩放滑块。</li>
+              <li><strong>线路标签栏：</strong>最左侧固定为<strong>「所有检查点」</strong>（编辑总点库与公共点位置），右侧按赛事顺序排列各条具体线路标签页。</li>
+              <li><strong>左侧面板（双视图切换）：</strong>顶部单选按钮可在<strong>「检查点说明」</strong>（编辑 A–H 八列 IOF 符号）与<strong>「拓扑视图」</strong>（查看接力分支与团队自由点结构）之间即时切换。</li>
+              <li><strong>右侧地图画布与底部状态栏：</strong>画布支持滚轮缩放与右键拖拽平移；状态栏实时提示当前操作模式、鼠标坐标与缩放比例。</li>
+            </ul>
+            <div class="callout info">
+              <span class="callout-title">关于 .xpen 与 .ppen 文件格式</span>
+              XPen 默认保存为 <code>.xpen</code> 赛事文件，同时完全兼容读取和编辑原有的 <code>.ppen</code> 文件。需要注意的是，赛事文件中仅记录底图路径而不内嵌底图数据；将赛事文件发给同事时，请务必附带对应的底图文件（<code>.ocd</code> / <code>.omap</code> / <code>.pdf</code> / 位图）。
+            </div>
+
+            <h3 id="zh-CN--getting-started" data-section="getting-started">5 步快速上手新赛事</h3>
+            <ol class="steps">
+              <li><strong>新建赛事：</strong>在启动页选择「创建新赛事」（或菜单 <span class="menu-path">文件 → 新的赛事</span>），按向导依次输入赛事标题、选择底图文件（<code>.ocd</code> / <code>.omap</code> / <code>.xmap</code> / <code>.pdf</code> / 图片）、确认打印比例尺、默认纸张大小、国际定联标准及起始检查点编号（通常从 <code>31</code> 开始）。</li>
+              <li><strong>建立线路：</strong>点击 <span class="menu-path">线路 → 添加线路...</span>，填写线路名称、类型（普通 / 积分赛 / 团队赛）、默认打印比例尺及编号显示形式。</li>
+              <li><strong>放置点位：</strong>切换到新线路标签页，使用工具栏依次点击<strong>添加起点</strong>、<strong>添加检查点</strong>（可复用已有总点或新建点位）和<strong>添加终点</strong>。</li>
+              <li><strong>完善说明表与美化：</strong>在左侧说明面板逐点设置特征物符号；点击工具栏<strong>添加检查点说明</strong>将说明表放到地图合适空白处；需要对齐多条线路时使用「统一检查点说明排版…」。</li>
+              <li><strong>检查并导出：</strong>通过 <span class="menu-path">报表 → 赛事信息统计</span> 检查潜在错漏，随后使用 <span class="menu-path">文件 → 打印线路...</span> 或 <span class="menu-path">文件 → 创建PDF文件 → 线路...</span> 输出成品。</li>
+            </ol>
+          </section>
+
+          <section class="card" id="zh-CN--event-management" data-section="event-management">
+            <h2 class="sec-title"><span class="sec-num">2</span> 赛事管理与底图设置</h2>
+
+            <h3 id="zh-CN--map-file" data-section="map-file">地图文件与自动重载</h3>
+            <p>通过 <span class="menu-path">赛事 → 地图文件</span> 可以查看或更换当前赛事使用的底图文件。XPen 支持以下底图类型：</p>
+            <ul>
+              <li><strong>矢量定向图：</strong>OCAD（<code>.ocd</code>）与 OpenOrienteering Mapper（<code>.omap</code> / <code>.xmap</code>），支持直接读取图面比例尺与套印图层。</li>
+              <li><strong>PDF 底图：</strong>支持指定渲染 DPI，将 PDF 矢量地图作为赛事背景。</li>
+              <li><strong>位图底图：</strong>PNG、JPEG、BMP、TIFF 等栅格图像，需在导入或更改底图对话框中指定地图比例尺与分辨率（DPI）。</li>
+            </ul>
+            <p>当你在外部软件（如 OCAD 或 OpenOrienteering Mapper）修改并保存底图后，切换回 XPen 主窗口时，软件会自动检测文件时间戳变化并弹出提示，自动重新加载最新地图。</p>
+            <div class="callout warn">
+              <span class="callout-title">底图缺失时的处理</span>
+              如果移动了文件夹导致打开赛事时找不到底图，XPen 会提示重新定位地图文件；选择新的底图路径即可恢复。若暂时取消定位，请留意在找到底图前不要盲目覆盖原文件。
+            </div>
+
+            <h3 id="zh-CN--iof-standards" data-section="iof-standards">国际定联标准（IOF Standards）</h3>
+            <p>通过 <span class="menu-path">赛事 → 国际定联标准</span> 可随时切换本赛事遵循的制图与说明表规范：</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>规范类别</th><th>可选项</th><th>适用场景与说明</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>检查点说明规范</strong></td><td>2004 检查点说明规范 / 2018/2024 检查点说明规范</td><td>决定 IOF 检查点说明符号库版本，推荐使用最新的 <strong>2018/2024</strong> 规范。</td></tr>
+                  <tr><td><strong>制图规范</strong></td><td>ISOM2000 制图规范</td><td>传统森林图旧标准（含 ISSOM 2007 冲刺尺寸）。</td></tr>
+                  <tr><td><strong>制图规范</strong></td><td>ISOM2017 制图规范</td><td>现行森林定向国际标准，圆圈直径与线宽按标准比例缩放。</td></tr>
+                  <tr><td><strong>制图规范</strong></td><td>ISSprOM 2019 制图规范</td><td>城市公园与校园短距离定向国际标准。</td></tr>
+                  <tr><td><strong>制图规范（XPen 新增）</strong></td><td><strong>ISInOM 制图规范</strong></td><td>室内定向专用规范；启用后「添加」与「项目」菜单将显示 <strong>有圆心检查点 (1703)</strong>。</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="zh-CN--course-appearance" data-section="course-appearance">个性化外观与自由点编号样式</h3>
+            <p>打开 <span class="menu-path">赛事 → 个性化外观</span>，可精细调整所有线路在地图上的绘制样式（右侧附带实时预览窗格）：</p>
+            <ul>
+              <li><strong>尺寸与比例：</strong>调整圆圈、线宽与编号字号的相对比例（可选「所有比例尺相同」或针对 1:10000 / 1:15000 自动微调）。</li>
+              <li><strong>检查点编号样式：</strong>选择字体（<code>Arial</code> 或内置 <code>Roboto</code>）及是否加粗。</li>
+              <li><strong>自由点编号样式（XPen 新增）：</strong>专门控制团队赛自由点的数字/编码字体与加粗样式；若未单独修改，默认跟随常规检查点编号样式。</li>
+              <li><strong>白色描边与自动断线：</strong>设置编号周围白色描边宽度，以及点圈穿过连线或交叉线时的自动间隙大小。</li>
+              <li><strong>紫色配色与套印：</strong>自定义线路紫色（默认标准 / 使用底图紫色 / 自定义 CMYK），以及是否在打印或导出时启用套印（Overprint）。</li>
+              <li><strong>说明表选项：</strong>支持「将说明表打印为紫色」或保持黑白，以及设定文本说明行字体与字号。</li>
+            </ul>
+
+            <h3 id="zh-CN--control-numbering" data-section="control-numbering">检查点编号与针脚排列</h3>
+            <ul>
+              <li><strong>自动编号（<span class="menu-path">赛事 → 自动编号…</span>）：</strong>按指定起始编号、步长或顺序对尚未编号或全部检查点批量重新编号，可设置避开易混淆编码（如 66/99）。</li>
+              <li><strong>变更检查点编号（<span class="menu-path">赛事 → 变更检查点编号</span>）：</strong>以表格形式集中浏览并手工修改单个检查点的机器编码（Code）。</li>
+              <li><strong>机械打卡器针脚排列（<span class="menu-path">赛事 → 机械打卡器针脚排列...</span>）：</strong>当赛事使用传统纸卡针钳打卡时，可为每个检查点记录 3×3 针脚矩阵图案，并体现在打印/PDF 打卡纸中。</li>
+            </ul>
+
+            <h3 id="zh-CN--event-tools" data-section="event-tools">移动所有检查点与清理未使用点</h3>
+            <ul>
+              <li><strong>移动所有检查点（<span class="menu-path">赛事 → 移动所有检查点</span>）：</strong>当更换了坐标系偏移的底图时，可通过「移动」「平移+旋转」「平移+缩放」或「平移+旋转+缩放」配准方式，一次性对齐所有检查点与特殊项。</li>
+              <li><strong>删除未使用的检查点（<span class="menu-path">赛事 → 删除未使用的检查点…</span>）：</strong>在试排后清理未被任何线路引用的孤立检查点，保持总点库整洁。</li>
+            </ul>
+
+            <h3 id="zh-CN--settings-language" data-section="settings-language">界面语言设置</h3>
+            <p>点击 <span class="menu-path">文件 → 程序语言</span> 可切换软件界面语言（如简体中文、繁體中文、English 等），无需重启即可即时刷新菜单与面板文字。若需更改检查点说明表文字版的语言，请使用 <span class="menu-path">赛事 → 自定义说明文本</span>。</p>
+          </section>
+
+          <section class="card" id="zh-CN--xpen-features" data-section="xpen-features">
+            <h2 class="sec-title"><span class="sec-num">3</span> XPen 特色效率功能</h2>
+            <p>以下功能为 XPen 面向定向赛事编排与出图痛点重点打造的专属能力，能够显著减少重复手工操作。</p>
+
+            <h3 id="zh-CN--team-free-controls" data-section="team-free-controls">团队赛与自由点（Free Controls）</h3>
+            <p>在校园百米、团队积分接力或混合顺序赛制中，常出现「部分点必须按顺序打卡，其余点可由队员自由选择顺序或分工打卡（自由点）」的需求。XPen 对此提供原生支持：</p>
+            <ol>
+              <li><strong>创建团队赛线路：</strong>点击 <span class="menu-path">线路 → 添加线路...</span>（或选中已有线路后打开 <span class="menu-path">线路 → 属性</span>），在「线路类型」下拉框中选择 <strong>团队赛</strong>。对话窗下方会自动展示自由点操作提示条。</li>
+              <li><strong>放置自由点：</strong>切换到该团队赛线路后，进入「添加检查点」模式，<strong>按住 <kbd>Shift</kbd> 键再点击地图</strong>，即可添加自由点（松开 <kbd>Shift</kbd> 则添加常规必打点）。底部状态栏会实时提示当前将添加的是必打点还是自由点。</li>
+              <li><strong>随时互转必打 / 自由：</strong>在地图或说明表上选中线路中的任意检查点，点击 <span class="menu-path">线路 → 切换所选检查点：必打 / 自由</span>，即可一键转换其属性。</li>
+            </ol>
+            <div class="callout xpen">
+              <span class="callout-title">自由点在地图、说明表与导出中的表现</span>
+              <ul>
+                <li><strong>地图显示：</strong>自由点不与必打链相连（无紫线连接），点旁直接标注检查点机器编码（如 <code>35</code>）；可在 <span class="menu-path">赛事 → 个性化外观</span> 的「自由点编号样式」单独调整字体与粗细。</li>
+                <li><strong>说明表与拓扑视图：</strong>检查点说明表会在所有必打点之后自动生成「<strong>自由点 (N)</strong>」汇总分隔行并列出自由点说明；左侧「拓扑视图」会在必打主链旁侧单独列示自由点。</li>
+                <li><strong>数据导出：</strong>导出 IOF XML 时自由点标记为无序点；导出 KML 时自动使用检查点编码标注；打开旧版混合串联的赛事文件时，XPen 会在加载后自动规范化自由点链表并支持完整保存。</li>
+              </ul>
+            </div>
+
+            <h3 id="zh-CN--reorganize-controls" data-section="reorganize-controls">智能整理检查点</h3>
+            <p>在多条线路反复增删点位后，检查点编号往往杂乱无章，导致放点员在山林或楼宇间来回折返。点击 <span class="menu-path">赛事 → 整理检查点…</span> 即可一键按空间位置优化编号顺序：</p>
+            <ul>
+              <li><strong>作用范围选择：</strong>
+                <ul>
+                  <li><strong>全部检查点：</strong>对当前赛事内所有普通检查点统一重排编号。</li>
+                  <li><strong>按编号范围：</strong>输入起始编号与结束编号（例如 <code>31</code> 到 <code>60</code>），仅对区间内的检查点进行空间整理，保留特殊编号段（如百号段）。</li>
+                  <li><strong>手动选择：</strong>在列表中勾选需要参与重排的检查点（支持「全选」「全不选」快捷按钮）。</li>
+                </ul>
+              </li>
+              <li><strong>排序算法原理：</strong>以赛事起点（若有多个起点则取其几何质心；若无起点则取所选检查点的几何质心）作为出发点，采用确定性贪心最近邻路径遍历：离起点最近的点获得所选集合中的最小编号，随后每一步跳向尚未编号的最近检查点，依次递增分配。</li>
+              <li><strong>安全可逆：</strong>整理过程<strong>仅在所选检查点已有编号集合内做置换</strong>——不会新增、删除或产生重复编码，检查点坐标、符号说明、打卡针脚及所在线路结构均保持不变；若不满意，按 <kbd>Ctrl</kbd>+<kbd>Z</kbd> 即可一次性撤销。</li>
+            </ul>
+
+            <h3 id="zh-CN--unify-descriptions" data-section="unify-descriptions">统一检查点说明排版与样式复制</h3>
+            <p>多条线路经常拥有不同的打印比例尺（例如 A 线 1:4000、B 线 1:5000、C 线 1:10000），逐一手动拖拽对齐每条线路的说明表既耗时又难以保证纸面尺寸与页边距一致。XPen 提供两种快捷方式：</p>
+
+            <h4>方式 A：单条线路快速复制 / 粘贴样式</h4>
+            <ol>
+              <li>在某条线路中调整好说明表的宽度、列数与位置后，点击选中地图上的该说明表对象。</li>
+              <li>点击 <span class="menu-path">项目 → 复制说明表样式</span>。</li>
+              <li>切换到另一条线路，选中其说明表，点击 <span class="menu-path">项目 → 粘贴说明表样式（来自 …）</span>，即可按纸面毫米尺寸与页角锚点精准套用。</li>
+            </ol>
+
+            <h4>方式 B：跨线路批量「统一检查点说明排版…」</h4>
+            <p>通过 <span class="menu-path">赛事 → 统一检查点说明排版…</span>（或选中说明表后通过 <span class="menu-path">项目 → 统一检查点说明排版…</span>）打开批量排版对话框：</p>
+            <ul>
+              <li><strong>模板来源：</strong>可从任意已有线路「提取样式」，或点击「加载已复制样式」导入刚复制的模板，也可直接手动输入精确数值。</li>
+              <li><strong>按需勾选统一维度：</strong>
+                <ul>
+                  <li><strong>统一纸面宽度（mm）：</strong>输入目标打印纸面总宽度（例如 <code>45.0 mm</code>），XPen 会根据每条线路各自的打印比例尺自动换算格宽，确保印在纸上的物理宽度完全一致。</li>
+                  <li><strong>统一分列数：</strong>统一设为 1 列或多列排布。</li>
+                  <li><strong>统一页面相对位置：</strong>选择页面四个对齐锚点之一（<strong>左上角 / 右上角 / 左下角 / 右下角</strong>）并设定水平偏移与垂直偏移（mm），基于各线路当前打印区域边界自动对齐。</li>
+                </ul>
+              </li>
+              <li><strong>目标线路列表：</strong>可勾选全部、仅勾选其他线路或手动勾选需要套用的目标说明表（列表会标注 <code>[当前]</code> 与 <code>[共享]</code> 状态以及各自当前宽度、列数和比例尺），确认后一次性完成所有排版且支持单步撤销。</li>
+            </ul>
+
+            <h3 id="zh-CN--isinom-1703" data-section="isinom-1703">室内定向（ISInOM）与有圆心检查点 (1703)</h3>
+            <p>针对多层建筑室内定向（ISInOM）场景，XPen 补充了专用的点位与比例尺支持：</p>
+            <ol>
+              <li>点击 <span class="menu-path">赛事 → 国际定联标准</span>，勾选 <strong>ISInOM 制图规范</strong>（新建赛事向导中也可直接选择 <code>ISInOM</code>）。</li>
+              <li>启用后，<span class="menu-path">添加</span> 菜单下会显示 <strong>有圆心检查点 (1703)</strong>，用于放置符合室内定向规范的带实心圆心检查点；在团队赛模式下，按住 <kbd>Shift</kbd> 同样可放置有圆心自由点。</li>
+              <li>对于已放置的普通检查点，选中后可通过 <span class="menu-path">项目 → 有圆心检查点 (1703)</span> 随时在常规圆圈与有圆心点圈之间切换。</li>
+              <li>在新建赛事向导与线路比例尺下拉列表中，内置了 <code>1:800</code> 等高倍率室内图常用比例尺。</li>
+            </ol>
+
+            <h3 id="zh-CN--pdf-and-performance" data-section="pdf-and-performance">PDF 中文自动回退、基线对齐与大位图渲染优化</h3>
+            <ul>
+              <li><strong>PDF 导出中文不空白与混排对齐：</strong>使用 <code>Arial</code> 或 <code>Roboto</code> 等英文字体绘制赛事标题、文本或检查点说明表时，XPen 在 PDF 渲染层新增了逐字形缺失检测、系统中文字体自动回退嵌入与精确基线对齐机制（<code>BaseLine</code> 对齐及轮廓字形补偿），确保导出的 PDF 在任何阅读器中不仅中文完整显示，且中英文数字严格处于同一基线水平线上，与屏幕、打印及 OCAD 效果一致。</li>
+              <li><strong>大位图渲染优化：</strong>针对嵌入超大栅格底图（数千万像素以上）的地图文件，XPen 引入了多级位图金字塔缓存架构（<code>BitmapPyramidCache</code>）。若地图包含极大分辨率图片，也可结合 <span class="menu-path">视图 → 地图质量 → 低</span> 在编辑阶段获得更流畅的缩放与平移体验。</li>
+            </ul>
+          </section>
+
+          <section class="card" id="zh-CN--courses-and-controls" data-section="courses-and-controls">
+            <h2 class="sec-title"><span class="sec-num">4</span> 线路与检查点编辑</h2>
+            <p>XPen 采用「总点库 + 分线路」的双层管理模型。在<strong>「所有检查点」</strong>标签页中所做的移动点位、修改机器编号或修改点位特征说明会同步反映到所有引用该点的线路中；而在单个线路标签页中，则负责控制连线顺序、分段属性及打印范围。若在「所有检查点」状态下点击<strong>属性</strong>，可调整所有检查点视图的编号显示方式。</p>
+
+            <h3 id="zh-CN--course-management" data-section="course-management">线路管理与分段属性</h3>
+            <ul>
+              <li><strong>添加与复制线路：</strong>通过 <span class="menu-path">线路 → 添加线路...</span> 创建新线路，或使用 <span class="menu-path">线路 → 复制线路…</span> 基于现有线路快速派生组别。</li>
+              <li><strong>线路属性（<span class="menu-path">线路 → 属性</span>）：</strong>
+                <ul>
+                  <li>设置线路名称、副标题、线路类型（<strong>普通 / 积分赛 / 团队赛</strong>）、默认打印比例尺、爬高（米）以及手工覆盖线路长度。</li>
+                  <li>设置地图上的检查点序号显示格式：序号 <code>(3)</code>、检查点编码 <code>(145)</code>、序号和检查点编码 <code>(3-145)</code>；积分赛下额外支持序号和积分 <code>(3(30))</code>、编码和积分 <code>(145(30))</code>、积分 <code>(30)</code>。</li>
+                  <li>设置检查点说明表形式（符号 / 文字 / 符号和文字），以及起终点与检查点间的标线选项。</li>
+                </ul>
+              </li>
+              <li><strong>线路顺序与删除：</strong>使用 <span class="menu-path">线路 → 线路顺序</span> 调整底部标签页和导出顺序；使用 <span class="menu-path">线路 → 删除线路</span> 移除不再需要的线路。</li>
+              <li><strong>换图分段属性：</strong>当线路包含换图（Map Exchange）或折页分段时，选中对应分段标签页点击 <span class="menu-path">线路 → 属性</span>（或分段横幅上的属性按钮），可单独配置该分段的纸张与打印显示选项（例如是否显示终点或换图点）。</li>
+            </ul>
+
+            <h3 id="zh-CN--editing-controls" data-section="editing-controls">放置与编辑检查点、连线及拐角</h3>
+            <ul>
+              <li><strong>放置起点 / 检查点 / 终点：</strong>通过 <span class="menu-path">添加</span> 菜单或工具栏按钮进入对应模式，在地图上点击即可放置。若鼠标悬停在已有总点上并出现高亮提示，点击会直接复用该点位并串联到当前线路（仅单条线路处于激活状态时）。</li>
+              <li><strong>添加换图与计时起始点：</strong>支持 <span class="menu-path">添加 → 换图 → 在检查点换图</span>、<span class="menu-path">已标记到达换图的线路</span> 以及 <span class="menu-path">添加 → 计时起始位置</span>（可设置从计时起点到实际取图起点的引导距离与图标）。</li>
+              <li><strong>移动检查点与微调编号：</strong>直接拖拽点圈可移动点位位置；若多个线路共用该检查点，XPen 会弹出共享检查点确认框，允许选择「所有线路一起移动」或「仅在本线路创建新检查点并移动」。直接拖拽点旁的数字序号可微调编号位置，避免遮挡重要地物。</li>
+              <li><strong>添加 / 删除拐角：</strong>若两检查点间的直线连线穿过禁区或不可通过区域，选中该连线后按 <kbd>Ctrl</kbd>+<kbd>B</kbd>（<span class="menu-path">项目 → 添加拐角</span>）点击连线并拖拽出折点；按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> 可删除拐角。</li>
+              <li><strong>添加 / 删除断线间隙：</strong>若检查点圆圈或紫线遮挡地图关键细节，按 <kbd>Ctrl</kbd>+<kbd>G</kbd>（<span class="menu-path">项目 → 添加间隙</span>）点击圆圈或连线即可切出缺口；按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> 可恢复闭合。</li>
+              <li><strong>必经路线标记（Flagging）：</strong>选中某条连线后，通过 <span class="menu-path">项目 → 必经路线标记</span> 可在「无标记」「整个路段标记」「路段起始标记」「路段末尾标记」间切换，并自动同步说明表中的引导线指令符号。</li>
+            </ul>
+
+            <h3 id="zh-CN--relay-variations" data-section="relay-variations">接力分支（Variations）与团队分配</h3>
+            <p>XPen 完整支持大型接力赛（如一拖多、蝴蝶结、Farsta 叉点等）的分支设计与自动配对：</p>
+            <ul>
+              <li><strong>添加与删除分支：</strong>选中需要分叉的检查点，点击工具栏<strong>添加分支</strong>（或 <span class="menu-path">添加 → 分支</span>），在对话框中输入分支数量或组合方式；如需取消，选中分支点点击 <span class="menu-path">项目 → 删除 分支/循环</span>。</li>
+              <li><strong>拓扑视图预览与分支选择：</strong>在左侧切换到<strong>「拓扑视图」</strong>，可直观查看每条分叉路径。点击拓扑图上的分支节点或使用 <span class="menu-path">线路 → 分支选择</span>，可在地图上单独预览或导出某一特定分支组合。</li>
+              <li><strong>接力队分支与固定分配：</strong>打开 <span class="menu-path">线路 → 接力队分支…</span>，设定参赛队伍数量与起始队号，查看或调整各队各棒次的分支分配（支持通过固定分支对话框锁定特定棒次组合），并可一键导出分支分配表。</li>
+            </ul>
+
+            <h3 id="zh-CN--special-items" data-section="special-items">特殊地图项与文本变量</h3>
+            <p>通过 <span class="menu-path">添加</span> 菜单或工具栏「添加特殊项」下拉按钮，可在地图上绘制丰富辅助信息：</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>类别</th><th>支持的项目</th><th>常见用途与操作</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>赛事与安全</strong></td><td>检查点说明、水站、急救的位置、必经通过点、可选通过点、禁区、不可通过边界、危险路段、禁止的路标、白色外部区域</td><td>向地图添加安全提示、强制通行门、补水点或白色遮罩（遮挡非比赛区域）。</td></tr>
+                  <tr><td><strong>标注与图形</strong></td><td>文本、直线、矩形、椭圆、图像、注册标记</td><td>在地图空白处插入比赛标题、组别名称、免责声明、主办方 Logo 或套印校准十字线。</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>选中特殊地图项后，可在 <span class="menu-path">项目</span> 菜单下执行<strong>更改显示的线路</strong>、<strong>旋转</strong>、<strong>拉伸</strong>、<strong>修改文本</strong>或<strong>更改线条外观</strong>。对于地图文本（XPen 2026 新版自由换行文本框）：</p>
+            <ul>
+              <li><strong>所见即所得直接编辑：</strong>在地图上放置新文本框（点击放置默认宽度或拖拽自定义宽度）或双击已有文本框即可直接在透明画布上进行实时编辑（完整支持中文输入法跟随光标）；按 <kbd>Enter</kbd> 换行，点击地图空白处或按 <kbd>Ctrl</kbd>+<kbd>Enter</kbd> 自动保存并退出编辑，按 <kbd>Esc</kbd> 放弃本次修改并还原。</li>
+              <li><strong>自由换行与浮动格式工具栏：</strong>选中或正在编辑文本框时，文本框正上方（靠近窗口顶部时自动下翻）会显示浮动格式工具栏，支持直观查看和调整<strong>字体、字号（默认 <code>pt</code> 单位，支持局部设置）、加粗 / 斜体、局部或整段颜色（预设色板严格遵循 IOF ISOM 2017-2 / ISSprOM 2019-2 制图 CMYK 色标，并支持自定义 CMYK 颜色）、左/中/右对齐、白色描边（白边）开关与宽度</strong>以及插入动态宏变量；拖动文本框四角或左右边中点控制柄只会调整文本框宽度与自然换行，不会缩放字号。</li>
+              <li><strong>旧版文件自动迁移（<code>XPen 2026</code>）：</strong>打开旧版 <code>.ppen</code> / <code>.xpen</code> 文件中包含的旧式非换行文本框时，XPen 会自动弹窗提示并将其无损转换为保留原视觉字号与位置的新版自由换行文本框（保存时采用 <code>format="XPen 2026"</code>）。</li>
+            </ul>
+            <p>添加或修改文本时支持以下动态宏变量：</p>
+            <ul>
+              <li><code>$(CourseName)</code>：自动替换为当前线路名称</li>
+              <li><code>$(SecondaryTitle)</code>：替换为当前线路副标题</li>
+              <li><code>$(EventTitle)</code>：替换为赛事主标题</li>
+              <li><code>$(Variation)</code> / <code>$(RelayTeam)</code> / <code>$(RelayLeg)</code>：自动替换为接力分支代号、队号与棒次</li>
+              <li><code>$(PrintScale)</code> / <code>$(CourseLength)</code> / <code>$(CourseClimb)</code>：替换为当前比例尺、距离与爬高</li>
+            </ul>
+          </section>
+
+          <section class="card" id="zh-CN--descriptions" data-section="descriptions">
+            <h2 class="sec-title"><span class="sec-num">5</span> 检查点说明表编辑</h2>
+            <p>左侧「检查点说明」面板实时展示当前线路或「所有检查点」的完整 IOF 国际定联标准检查点说明表。点击任意单元格即可弹出图形化符号选择器进行编辑。</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>列号</th><th>栏位含义</th><th>说明与编辑方式</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>A</strong></td><td>检查点序号</td><td>起点（三角）、顺序号（1, 2, 3…）、自由点保留其编号或编码。</td></tr>
+                  <tr><td><strong>B</strong></td><td>检查点编码</td><td>检查点机器编号（如 <code>31</code>、<code>145</code>）。</td></tr>
+                  <tr><td><strong>C</strong></td><td>多个相同特征物中的哪一个</td><td>如「北侧」「东南方」「上部的」「两个之间的」等方位限定。</td></tr>
+                  <tr><td><strong>D</strong></td><td>特征地物（主符号）</td><td>检查点所在的具体地形或地物符号（如「凹地」「围墙拐角」「道路交叉口」）。</td></tr>
+                  <tr><td><strong>E</strong></td><td>特征物细节 / 第二个特征物</td><td>补充描述特征物形态（如「浅的」「坍塌的」「交汇处」）。</td></tr>
+                  <tr><td><strong>F</strong></td><td>尺寸或组合</td><td>特征物长/宽/高尺寸（如 <code>3m</code>），或两个特征物之间的组合关系。</td></tr>
+                  <tr><td><strong>G</strong></td><td>点标在特征物上的位置</td><td>如「东侧角」「内侧」「顶部」「末端」。</td></tr>
+                  <tr><td><strong>H</strong></td><td>其他信息</td><td>急救、水站、人工点标、无线电打卡点等补充指示。</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul>
+              <li><strong>添加文本和线（<span class="menu-path">项目 → 添加文本和线</span>）：</strong>可在检查点说明表的任意行上方或下方插入一行说明文字或分隔横线。</li>
+              <li><strong>自定义说明文本（<span class="menu-path">赛事 → 自定义说明文本</span>）：</strong>允许为符号库中的任意图标自定义中文（或其他语言）文本表达，输出「文字」或「符号和文字」模式说明表时直接生效。</li>
+              <li><strong>团队赛自由点说明区：</strong>在「团队赛」线路中，所有必打点按顺序排列后，说明表末尾会自动插入标题行 <code>自由点 (N)</code> 并集中列出各自由点。</li>
+            </ul>
+          </section>
+
+          <section class="card" id="zh-CN--view-and-reports" data-section="view-and-reports">
+            <h2 class="sec-title"><span class="sec-num">6</span> 视图导航与赛事报表</h2>
+            <h3 id="zh-CN--view-navigation" data-section="view-navigation">视图控制与叠加参考</h3>
+            <ul>
+              <li><strong>快速缩放与定位：</strong>使用 <span class="menu-path">视图 → 缩放</span>（50%–1000%）、状态栏滑块、鼠标滚轮，或按 <kbd>F2</kbd>（<span class="menu-path">视图 → 整个线路</span>）、<kbd>F3</kbd>（<span class="menu-path">视图 → 整个地图</span>）。</li>
+              <li><strong>地图与强度（<span class="menu-path">视图 → 地图与强度</span>）：</strong>提供「非常低」「低」「中」「高」「不透明」五档底图透明度调节，便于核对紫线走势。</li>
+              <li><strong>地图质量（<span class="menu-path">视图 → 地图质量</span>）：</strong>可在「低」与「高」之间切换。日常编排大位图地图时可临时切至「低」加快画面刷新；最终校对时切回「高」。</li>
+              <li><strong>叠加其他线路（<span class="menu-path">视图 → 其他线路...</span>）：</strong>将其他组别的线路以半透明对比色叠加显示在当前视图中，按 <kbd>Shift</kbd>+<kbd>F5</kbd> 一键清除叠加。</li>
+              <li><strong>显示打印区域与弹出信息：</strong>可切换是否显示虚线打印边框（<span class="menu-path">视图 → 显示打印区域</span>）及鼠标悬停提示框（<span class="menu-path">视图 → 显示和弹出信息</span>）。</li>
+            </ul>
+
+            <h3 id="zh-CN--reports" data-section="reports">统计与审计报表</h3>
+            <p>通过顶部 <span class="menu-path">报表</span> 菜单，可一键生成以下赛事质检与工作量统计报告（均支持复制与打印）：</p>
+            <ul>
+              <li><strong>线路概要信息：</strong>汇总每条线路的检查点数量、直线距离、爬高及所在页面信息。</li>
+              <li><strong>赛事信息统计：</strong>自动审计整个赛事的常见错误（未使用的检查点、重复编码、过近检查点、缺少说明符号、超出打印区域等）。</li>
+              <li><strong>课程的长度（分段长度）：</strong>列出每条线路逐段（leg）直线距离明细。</li>
+              <li><strong>检查点对照表：</strong>以矩阵形式展示每个检查点分别被哪些线路使用，方便核对点签发放。</li>
+              <li><strong>检查点和路段通过量：</strong>统计每个点位和每条路段预计经过的选手/线路频次（配合 <span class="menu-path">报表 → 竞争对手和负载…</span> 输入预计参赛人数后效果更佳）。</li>
+            </ul>
+          </section>
+
+          <section class="card" id="zh-CN--print-and-export" data-section="print-and-export">
+            <h2 class="sec-title"><span class="sec-num">7</span> 打印与多格式导出</h2>
+            <h3 id="zh-CN--printing" data-section="printing">打印设置与打卡纸</h3>
+            <ul>
+              <li><strong>设置打印范围（<span class="menu-path">文件 → 设置打印范围</span>）：</strong>在地图上拖拽框选纸张打印区域，可应用到「全部线路」「这条线路」或「这部分只」。</li>
+              <li><strong>打印线路 / 说明 / 打卡纸：</strong>通过 <span class="menu-path">文件 → 打印线路...</span>、<span class="menu-path">打印说明</span>（<kbd>Ctrl</kbd>+<kbd>P</kbd>）及 <span class="menu-path">打印打卡纸...</span> 输出；打印打卡纸时可自定义网格行列与尺寸布局。</li>
+            </ul>
+
+            <h3 id="zh-CN--export-pdf" data-section="export-pdf">创建 PDF 文件</h3>
+            <p>通过 <span class="menu-path">文件 → 创建PDF文件</span> 子菜单，可分别生成高精度印刷级 PDF：</p>
+            <ul>
+              <li><strong>线路...：</strong>按每条线路或全部合并输出比赛地图 PDF，自动启用 XPen 中文字体嵌入回退保护，确保标题与中文说明文字在印刷厂与各平台 PDF 阅读器中不丢失、不乱码。</li>
+              <li><strong>说明：</strong>单独输出适合裁切的检查点说明表 PDF（支持多栏排版）。</li>
+              <li><strong>打卡纸...：</strong>输出标准机械打卡纸 PDF。</li>
+            </ul>
+
+            <h3 id="zh-CN--export-other" data-section="export-other">OCAD / 图像 / XML / GPX / KML 与轨迹回放</h3>
+            <ul>
+              <li><strong>创建 OCAD 文件（<span class="menu-path">文件 → 创建ocad文件...</span>）：</strong>将线路叠加底图导出为 <code>.ocd</code> / <code>.omap</code> / <code>.xmap</code> 文件。</li>
+              <li><strong>创建图像文件（<span class="menu-path">文件 → 创建图像文件...</span>）：</strong>按指定 DPI 导出 PNG、JPEG、GIF 或 TIFF 图片。</li>
+              <li><strong>创建数据交换文件（国际定联 XML）：</strong>导出 IOF XML v2.0.3 或 v3.0 标准文件，直接导入主流计时计分系统（MeOS、SportSoftware 等）；团队赛自由点与接力队分支均准确导出。</li>
+              <li><strong>创建 GPX / KML 文件：</strong>若底图已地理配准，可导出 <code>.gpx</code> 航点或 <code>.kml</code> 文件（含团队赛自由点编码标注）。</li>
+              <li><strong>轨迹回放与 RouteGadget：</strong>支持一键导出 RouteGadget 与 Livelox 轨迹回放所需地图与线路文件包。</li>
+            </ul>
+          </section>
+
+          <section class="card" id="zh-CN--shortcuts" data-section="shortcuts">
+            <h2 class="sec-title"><span class="sec-num">8</span> 快捷键与鼠标操作速查</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>快捷键 / 鼠标操作</th><th>功能说明</th><th>适用场景</th></tr></thead>
+                <tbody>
+                  <tr><td><kbd>Shift</kbd> + 左键点击地图</td><td><strong>添加自由点</strong>（松开 <kbd>Shift</kbd> 添加必打点）</td><td>团队赛线路「添加检查点」模式</td></tr>
+                  <tr><td>鼠标右键拖拽</td><td>平移地图画布</td><td>地图画布任意模式</td></tr>
+                  <tr><td>鼠标滚轮</td><td>放大 / 缩小地图视图</td><td>地图画布任意模式</td></tr>
+                  <tr><td><kbd>Ctrl</kbd> + <kbd>O</kbd></td><td>打开赛事文件（<code>.xpen</code> / <code>.ppen</code>）</td><td>全局</td></tr>
+                  <tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>保存当前赛事</td><td>全局</td></tr>
+                  <tr><td><kbd>Ctrl</kbd> + <kbd>P</kbd></td><td>打印检查点说明</td><td>全局</td></tr>
+                  <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Y</kbd></td><td>撤消 / 重做上一步操作（含整理检查点与批量排版）</td><td>全局</td></tr>
+                  <tr><td><kbd>Ctrl</kbd> + <kbd>A</kbd></td><td>进入添加检查点模式</td><td>编辑状态</td></tr>
+                  <tr><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td><td>在连线上添加拐角</td><td>选中连线或编辑状态</td></tr>
+                  <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd></td><td>删除拐角</td><td>编辑状态</td></tr>
+                  <tr><td><kbd>Ctrl</kbd> + <kbd>G</kbd></td><td>在圆圈或连线上添加断线间隙</td><td>编辑状态</td></tr>
+                  <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd></td><td>删除间隔（恢复闭合）</td><td>编辑状态</td></tr>
+                  <tr><td><kbd>Del</kbd></td><td>删除当前选中的检查点、特殊项或当前线路</td><td>选中对象时</td></tr>
+                  <tr><td><kbd>F1</kbd></td><td>打开本《XPen 使用手册》</td><td>全局</td></tr>
+                  <tr><td><kbd>F2</kbd></td><td>缩放到显示整个线路</td><td>全局</td></tr>
+                  <tr><td><kbd>F3</kbd></td><td>缩放到显示整个地图</td><td>全局</td></tr>
+                  <tr><td><kbd>F4</kbd></td><td>切换到「所有的检查点」标签页</td><td>全局</td></tr>
+                  <tr><td><kbd>F5</kbd></td><td>选择并叠加显示其他线路</td><td>全局</td></tr>
+                  <tr><td><kbd>Shift</kbd> + <kbd>F5</kbd></td><td>清除叠加显示的其他线路</td><td>全局</td></tr>
+                  <tr><td><kbd>Esc</kbd></td><td>退出当前添加/编辑工具模式，返回常规选择状态</td><td>绘制/添加模式下</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card" id="zh-CN--faq" data-section="faq">
+            <h2 class="sec-title"><span class="sec-num">9</span> 常见问题解答（FAQ）</h2>
+            <div class="faq-item">
+              <div class="faq-q">Q1：打开别人发来的 .xpen 或 .ppen 文件时提示「找不到地图文件」怎么办？</div>
+              <p class="faq-a">XPen 赛事文件本身不包含底图数据，只保存底图的文件路径。请向对方索取对应的底图文件（如 <code>.ocd</code>、<code>.omap</code>、<code>.pdf</code> 或图片），放到同一文件夹后在弹窗中点击确定重新浏览定位该底图即可。</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Q2：为什么我在「添加」或「项目」菜单里看不到「有圆心检查点 (1703)」？</div>
+              <p class="faq-a">该功能属于室内定向（ISInOM）规范专属点型。请先进入 <span class="menu-path">赛事 → 国际定联标准</span>，将制图规范切换为 <strong>ISInOM 制图规范</strong> 后即可显示。</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Q3：团队赛中不小心把必打点加成了自由点（或反过来），需要删除重画吗？</div>
+              <p class="faq-a">不需要。直接选中该检查点，点击 <span class="menu-path">线路 → 切换所选检查点：必打 / 自由</span> 即可即时转换，无需删除重新放置。</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Q4：导出 PDF 时提示「缺少字体」或「发现不可打印对象」怎么处理？</div>
+              <p class="faq-a">「缺少字体」通常是因为底图文件中使用了本机未安装的字体，在 Windows 中安装对应字体即可确保底图文字一致；对于普通文本中的中文字符，XPen 已内置中文字体自动回退。若提示「存在不可打印对象」，说明某些特殊辅助对象处于打印区域之外或仅用于参考，确认无误后可继续输出。</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Q5：地图包含超高分辨率位图时，拖拽和缩放偶尔略卡怎么优化？</div>
+              <p class="faq-a">XPen 已内置位图金字塔多级缩放缓存来加速大位图显示；若在超大尺寸航拍图或扫描图上仍希望进一步提升响应速度，建议在编辑阶段将 <span class="menu-path">视图 → 地图质量</span> 设为「低」，出图导出时再使用高分辨率渲染。</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Q6：XPen 保存的 .xpen 文件和旧版 Purple Pen 的 .ppen 文件有什么区别？</div>
+              <p class="faq-a">XPen 可以直接打开并编辑 <code>.ppen</code> 文件，但在安装与文件关联上与原生 Purple Pen 相互独立、互不覆盖。如需与未安装 XPen 的用户长期协作，建议提前确认对方使用的软件版本（团队赛自由点与 ISInOM 1703 为 XPen 增强特性）。</p>
+            </div>
+          </section>
+
+          <section class="card" id="zh-CN--about-credits" data-section="about-credits">
+            <h2 class="sec-title"><span class="sec-num">10</span> 关于 XPen、版本规则与更新检测</h2>
+            <p><strong>XPen</strong>（当前正式版本：<code>v1.0.0</code>）是一款自由、免费的定向越野赛事线路设计软件，面向中文与全球定向赛事组织者及线路设计者持续优化打磨。</p>
+            <p><strong>版本号与更新检测：</strong>XPen 自 <code>v1.0.0</code> 起采用标准语义化版本号（<code>vMajor.Minor.Patch</code>）。启动时会在后台静默检查 GitHub Releases 中的最新<strong>正式版本</strong>（自动跳过预发布版本与草稿），也可随时通过 <span class="menu-path">帮助 → 检查更新...</span> 手动检查；检测到新版本后可查看更新说明、直接下载并启动安装程序、前往下载页或选择跳过该版本。</p>
+            <p>XPen 基于 Peter Golde 发起的开源项目 <strong>Purple Pen</strong>（采用 BSD 开源许可协议）进行衍生开发，并集成使用了 PdfSharp、PdfiumViewer、SharpZipLib、Newtonsoft.Json、DotSpatial.Projections 等开源组件以及 Google Roboto 开源字体家族。</p>
+            <div class="callout ok">
+              <span class="callout-title">手册版本与同步维护记录</span>
+              <ul>
+                <li><strong>2026-12-01：</strong>启用正式版 SemVer 语义化版本号（<code>v1.0.0</code>）与 GitHub Releases 正式版自动/手动更新检测（新增 <span class="menu-path">帮助 → 检查更新...</span>）；新增类 PowerPoint 地图文字直接编辑说明（透明画布原位编辑、正上方浮动格式工具栏、<code>pt</code> 默认字号、局部字体/字号/加粗/斜体/颜色及严格符合 IOF 制图规范的 CMYK 颜色预设、白色描边、四角调整自然换行、<code>Enter</code> 换行/点空白保存/<kbd>Esc</kbd> 撤销与 <code>XPen 2026</code> 旧版文本框自动迁移），并补充 PDF 中英数字混排精确基线对齐说明。</li>
+                <li><strong>2026-11-30：</strong>全新重写《XPen 使用手册》（离线单文件 HTML 版），采用官方 XPen 图标并支持简体中文、繁體中文、English 三语即时切换；完整收录团队赛自由点、智能整理检查点、统一说明表排版与样式复制、ISInOM 1703 有圆心检查点、PDF 中文回退及位图金字塔缓存等 XPen 专属功能，并保留全部对话框上下文帮助锚点路由。</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+
+        <!-- ==================== PANE 2: TRADITIONAL CHINESE (zh-TW) ==================== -->
+        <div class="lang-pane" data-lang="zh-TW">
+          <header class="hero">
+            <h1>XPen 使用手冊</h1>
+            <p>XPen 是一款專為定向越野賽事設計的專業賽程規劃與檢查點說明表排版軟體。本手冊依據 XPen 目前版本介面與功能編寫，內建簡體中文、繁體中文與 English 三語模式，支援離線隨時查閱。</p>
+            <div class="hero-chips">
+              <span class="chip">相容 .xpen / .ppen</span>
+              <span class="chip">團隊賽自由點</span>
+              <span class="chip">智慧整理檢查點</span>
+              <span class="chip">統一說明表排版</span>
+              <span class="chip">ISInOM 1703 有圓心點</span>
+              <span class="chip">PDF 中文字體回退</span>
+            </div>
+          </header>
+
+          <section class="card" id="zh-TW--welcome" data-section="welcome">
+            <h2 class="sec-title"><span class="sec-num">1</span> 概述與快速上手</h2>
+            <p>XPen 基於經典開源定向賽程設計軟體 Purple Pen 深度最佳化與擴充，在保留賽事人員熟悉的圖形化製圖與 IOF（國際定聯）檢查點說明體系的同時，針對實際賽事工作流程進行了多項介面現代化與效率強化。</p>
+
+            <h3 id="zh-TW--xpen-highlights" data-section="xpen-highlights">XPen 核心改進一覽</h3>
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>現代化扁平介面</h4>
+                <p>精簡重複工具列按鈕，統一高 DPI 與清晰扁平配色（主題紫 <code>#B04191</code>），啟動精靈與各選單圖示更直覺。</p>
+              </div>
+              <div class="mini-card">
+                <h4>團隊賽與自由點</h4>
+                <p>支援「團隊賽」賽程類型，按住 <kbd>Shift</kbd> 即可新增無需依順序打卡的自由點，說明表與拓撲檢視自動分區顯示。</p>
+              </div>
+              <div class="mini-card">
+                <h4>智慧整理檢查點</h4>
+                <p>以起點為基準執行空間最近鄰重排編號，讓相鄰檢查點擁有連續機器編碼，大幅縮短放點與收點跑動距離。</p>
+              </div>
+              <div class="mini-card">
+                <h4>統一說明表排版 &amp; 樣式複製</h4>
+                <p>一鍵複製／貼上說明表樣式，或跨多條賽程依錨點（四角對齊）、紙面寬度與欄數批次統一排版。</p>
+              </div>
+              <div class="mini-card">
+                <h4>ISInOM 室內定向支援</h4>
+                <p>新增 ISInOM 製圖規範、1703 有圓心檢查點圖示與切換，以及 <code>1:800</code> 常用室內比例尺。</p>
+              </div>
+              <div class="mini-card">
+                <h4>PDF 中文回退與大點陣圖快取</h4>
+                <p>匯出 PDF 時自動為 Arial/Roboto 缺失的中文字形回退嵌入系統中文字體；大點陣圖引入金字塔快取架構提升互動流暢度。</p>
+              </div>
+            </div>
+
+            <h3 id="zh-TW--workspace-ui" data-section="workspace-ui">主介面與檔案格式</h3>
+            <p>啟動 XPen 後可透過歡迎畫面直接<strong>開啟最近賽事</strong>、<strong>瀏覽開啟既有檔案</strong>或透過精靈<strong>建立新賽事</strong>。進入主視窗後，介面包含以下區域：</p>
+            <ul>
+              <li><strong>頂部選單列：</strong>包含「檔案」「編輯」「檢視」「新增」「賽程」「賽事」「項目」「報告」「說明」九大選單。</li>
+              <li><strong>精簡工具列：</strong>集中保留高頻操作：新增起點、新增檢查點、新增終點、新增檢查點說明、新增分散變化、新增特定項目、新增轉彎處、新增間隔、復原、取消復原及縮放滑桿。</li>
+              <li><strong>賽程分頁列：</strong>最左側固定為<strong>「所有檢查點」</strong>（編輯總點庫與共用點位置），右側依賽事順序排列各條賽程分頁。</li>
+              <li><strong>左側面板（雙檢視切換）：</strong>頂部單選按鈕可在<strong>「檢查點說明」</strong>（編輯 A–H 八欄 IOF 符號）與<strong>「拓撲檢視」</strong>（檢視接力分散變化與團隊自由點結構）之間即時切換。</li>
+              <li><strong>右側地圖畫布與底部狀態列：</strong>畫布支援滾輪縮放與右鍵拖曳平移；狀態列即時提示目前操作模式、滑鼠座標與縮放比例。</li>
+            </ul>
+            <div class="callout info">
+              <span class="callout-title">關於 .xpen 與 .ppen 檔案格式</span>
+              XPen 預設儲存為 <code>.xpen</code> 賽事檔案，同時完全相容讀取與編輯原有的 <code>.ppen</code> 檔案。請注意，賽事檔案僅記錄底圖路徑而不內嵌底圖資料；將賽事檔案寄給他人時，務必一併附上對應的底圖檔案（<code>.ocd</code> / <code>.omap</code> / <code>.pdf</code> / 點陣圖）。
+            </div>
+
+            <h3 id="zh-TW--getting-started" data-section="getting-started">5 步快速上手新賽事</h3>
+            <ol class="steps">
+              <li><strong>新增賽事：</strong>在啟動頁選擇「建立新賽事」（或選單 <span class="menu-path">檔案 → 新增賽事...</span>），依精靈輸入賽事標題、選擇底圖檔案（<code>.ocd</code> / <code>.omap</code> / <code>.xmap</code> / <code>.pdf</code> / 圖片）、確認列印比例尺、預設紙張大小、國際定聯標準及起始檢查點編號（通常從 <code>31</code> 開始）。</li>
+              <li><strong>建立賽程：</strong>點擊 <span class="menu-path">賽程 → 新增賽程...</span>，填寫賽程名稱、類型（普通 / 積分賽 / 團隊賽）、預設列印比例尺及編號顯示形式。</li>
+              <li><strong>放置點位：</strong>切換到新賽程分頁，使用工具列依序點擊<strong>新增起點</strong>、<strong>新增檢查點</strong>（可重複使用既有總點或新建點位）與<strong>新增終點</strong>。</li>
+              <li><strong>完善說明表與排版：</strong>在左側說明面板逐點設定特徵物符號；點擊工具列<strong>新增檢查點說明</strong>將說明表放到地圖合適空白處；需對齊多條賽程時使用「統一檢查點說明排版…」。</li>
+              <li><strong>檢核並匯出：</strong>透過 <span class="menu-path">報告 → 賽事檢核</span> 檢查潛在錯漏，隨後使用 <span class="menu-path">檔案 → 列印賽程...</span> 或 <span class="menu-path">檔案 → 建立PDFs → 賽程...</span> 輸出成品。</li>
+            </ol>
+          </section>
+
+          <section class="card" id="zh-TW--event-management" data-section="event-management">
+            <h2 class="sec-title"><span class="sec-num">2</span> 賽事管理與底圖設定</h2>
+
+            <h3 id="zh-TW--map-file" data-section="map-file">地圖檔案與自動重載</h3>
+            <p>透過 <span class="menu-path">賽事 → 地圖檔案...</span> 可檢視或更換目前賽事使用的底圖檔案。XPen 支援以下底圖類型：</p>
+            <ul>
+              <li><strong>向量定向圖：</strong>OCAD（<code>.ocd</code>）與 OpenOrienteering Mapper（<code>.omap</code> / <code>.xmap</code>），支援直接讀取圖面比例尺與套印圖層。</li>
+              <li><strong>PDF 底圖：</strong>支援指定算圖 DPI，將 PDF 向量地圖作為賽事底圖。</li>
+              <li><strong>點陣圖底圖：</strong>PNG、JPEG、BMP、TIFF 等點陣影像，匯入或更換時需指定地圖比例尺與解析度（DPI）。</li>
+            </ul>
+            <p>當您在外部軟體（如 OCAD 或 OpenOrienteering Mapper）修改並儲存底圖後，切回 XPen 主視窗時，軟體會自動偵測檔案時間戳變更並跳出提示，自動重新載入最新地圖。</p>
+            <div class="callout warn">
+              <span class="callout-title">找不到底圖時的處理方式</span>
+              若移動了資料夾導致開啟賽事時找不到底圖，XPen 會提示重新定位地圖檔案；選擇新的底圖路徑即可恢復。若暫時取消定位，請注意在找回底圖前勿覆寫原檔案。
+            </div>
+
+            <h3 id="zh-TW--iof-standards" data-section="iof-standards">國際定聯標準（IOF Standards）</h3>
+            <p>透過 <span class="menu-path">賽事 → 國際定聯標準</span> 可隨時切換本賽事遵循的製圖與說明表規範：</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>規範類別</th><th>可選項</th><th>適用情境與說明</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>檢查點說明規範</strong></td><td>2004檢查點說明規範 / 2018/2024檢查點說明規範</td><td>決定 IOF 檢查點說明符號庫版本，建議使用最新的 <strong>2018/2024</strong> 規範。</td></tr>
+                  <tr><td><strong>製圖規範</strong></td><td>ISOM 2000地圖繪製規範</td><td>傳統森林圖舊標準（含 ISSOM 2007 衝刺尺寸）。</td></tr>
+                  <tr><td><strong>製圖規範</strong></td><td>ISOM 2017地圖繪製規範</td><td>現行森林定向國際標準，圓圈直徑與線寬依標準比例縮放。</td></tr>
+                  <tr><td><strong>製圖規範</strong></td><td>ISSprOM 2019繪圖標準</td><td>城市公園與校園短距離定向國際標準。</td></tr>
+                  <tr><td><strong>製圖規範（XPen 新增）</strong></td><td><strong>ISInOM</strong></td><td>室內定向專用規範；啟用後「新增」與「項目」選單將顯示 <strong>有圓心檢查點 (1703)</strong>。</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="zh-TW--course-appearance" data-section="course-appearance">自訂外觀與自由點編號樣式</h3>
+            <p>開啟 <span class="menu-path">賽事 → 自行定義外觀...</span>，可精細調整所有賽程在地圖上的繪製樣式（右側附帶即時預覽窗格）：</p>
+            <ul>
+              <li><strong>尺寸與比例：</strong>調整圓圈、線寬與編號字級的相對比例（可選「所有比例尺相同」或針對 1:10000 / 1:15000 自動微調）。</li>
+              <li><strong>檢查點編號樣式：</strong>選擇字體（<code>Arial</code> 或內建 <code>Roboto</code>）及是否加粗。</li>
+              <li><strong>自由點編號樣式（XPen 新增）：</strong>專門控制團隊賽自由點的數字／編碼字體與加粗樣式；未單獨修改時預設跟隨一般檢查點編號樣式。</li>
+              <li><strong>白色外框描邊與自動斷線：</strong>設定編號周圍白色描邊寬度，以及點圈穿過連線或交叉線時的自動間隙大小。</li>
+              <li><strong>紫色配色與套印：</strong>自訂賽程紫色（預設標準 / 使用底圖紫色 / 自訂 CMYK），以及是否在列印或匯出時啟用套印（Overprint）。</li>
+              <li><strong>說明表選項：</strong>支援「將說明表列印為紫色」或維持黑白，以及設定文字說明列字體與字級。</li>
+            </ul>
+
+            <h3 id="zh-TW--control-numbering" data-section="control-numbering">檢查點編號與打孔器圖案</h3>
+            <ul>
+              <li><strong>自動編號（<span class="menu-path">賽事 → 自動編號...</span>）：</strong>依指定起始編號、步距或順序對尚未編號或全部檢查點批次重新編號，可設定避開易混淆編碼（如 66/99）。</li>
+              <li><strong>變更檢查點編號（<span class="menu-path">賽事 → 變更檢查點編號...</span>）：</strong>以表格集中檢視並手動修改單個檢查點的機器編碼（Code）。</li>
+              <li><strong>打孔器圖案（<span class="menu-path">賽事 → 打孔器圖案...</span>）：</strong>當賽事採用傳統紙卡針鉗打卡時，可為每個檢查點記錄 3×3 針腳矩陣圖案，並呈現於列印／PDF 核對卡中。</li>
+            </ul>
+
+            <h3 id="zh-TW--event-tools" data-section="event-tools">移動所有檢查點與移除未採用點</h3>
+            <ul>
+              <li><strong>移動所有檢查點（<span class="menu-path">賽事 → 移動所有檢查點</span>）：</strong>更換座標系偏移的底圖時，可透過「移動」「平移+旋轉」「平移+縮放」或「平移+旋轉+縮放」配準方式，一次對齊所有檢查點與特定項目。</li>
+              <li><strong>移除未採用的檢查點（<span class="menu-path">賽事 → 移除未採用的檢查點...</span>）：</strong>清理未被任何賽程引用的孤立檢查點，維持總點庫整潔。</li>
+            </ul>
+
+            <h3 id="zh-TW--settings-language" data-section="settings-language">程式語言設定</h3>
+            <p>點擊 <span class="menu-path">檔案 → 程式語言...</span> 可切換軟體介面語言（如簡體中文、繁體中文、English 等），無需重新啟動即可即時刷新選單與面板文字。若要更改檢查點說明表文字版的語言，請使用 <span class="menu-path">賽事 → 自行定義的檢查點說明文字</span>。</p>
+          </section>
+
+          <section class="card" id="zh-TW--xpen-features" data-section="xpen-features">
+            <h2 class="sec-title"><span class="sec-num">3</span> XPen 特色效率功能</h2>
+            <p>以下功能為 XPen 針對定向賽事編排與出圖痛點重點打造的專屬能力，可大幅減少重複手動操作。</p>
+
+            <h3 id="zh-TW--team-free-controls" data-section="team-free-controls">團隊賽與自由點（Free Controls）</h3>
+            <p>在團隊積分接力或混合順序賽制中，常有「部分檢查點必須依序打卡，其餘檢查點可由隊員自由選擇順序或分工打卡（自由點）」的需求。XPen 提供完整原生支援：</p>
+            <ol>
+              <li><strong>建立團隊賽賽程：</strong>點擊 <span class="menu-path">賽程 → 新增賽程...</span>（或選取既有賽程後開啟 <span class="menu-path">賽程 → 內容設定</span>），在賽程類型下拉選單中選擇 <strong>團隊賽</strong>（介面顯示「团队赛」）。對話框下方會自動顯示自由點操作提示條。</li>
+              <li><strong>放置自由點：</strong>切換到該團隊賽賽程後，進入「新增檢查點」模式，<strong>按住 <kbd>Shift</kbd> 鍵再點擊地圖</strong>，即可新增自由點（放開 <kbd>Shift</kbd> 則新增一般必打點）。底部狀態列會即時提示目前將新增必打點或自由點。</li>
+              <li><strong>隨時切換必打 / 自由：</strong>在地圖或說明表選取賽程中的任意檢查點，點擊 <span class="menu-path">賽程 → 切换所选检查点：必打 / 自由</span>，即可一鍵轉換其屬性。</li>
+            </ol>
+            <div class="callout xpen">
+              <span class="callout-title">自由點在地圖、說明表與匯出中的表現</span>
+              <ul>
+                <li><strong>地圖顯示：</strong>自由點不與必打鏈相連（無紫線連接），點旁直接標註檢查點機器編碼（如 <code>35</code>）；可在 <span class="menu-path">賽事 → 自行定義外觀...</span> 的自由點編號樣式單獨調整字體與粗細。</li>
+                <li><strong>說明表與拓撲檢視：</strong>檢查點說明表會在所有必打點之後自動產生「<strong>自由點 (N)</strong>」分隔列並列出自由點說明；左側「拓撲檢視」會在必打主鏈旁側單獨列示自由點。</li>
+                <li><strong>資料匯出：</strong>匯出 IOF XML 時自由點標記為無序點；匯出 KML 時自動以檢查點編碼標註；開啟舊版混合串聯的賽事檔案時，XPen 會在載入後自動整理自由點鏈表並支援完整儲存。</li>
+              </ul>
+            </div>
+
+            <h3 id="zh-TW--reorganize-controls" data-section="reorganize-controls">智慧整理檢查點</h3>
+            <p>在多條賽程反覆增刪點位後，檢查點編號常顯得零散，導致放點員在山林或建築間來回折返。點擊 <span class="menu-path">賽事 → 整理检查点…</span> 即可依空間位置一鍵最佳化編號順序：</p>
+            <ul>
+              <li><strong>作用範圍選擇：</strong>
+                <ul>
+                  <li><strong>全部檢查點：</strong>對目前賽事內所有一般檢查點統一重排編號。</li>
+                  <li><strong>依編號區間：</strong>輸入起始與結束編號（例如 <code>31</code> 到 <code>60</code>），僅整理區間內的檢查點，保留特殊編號段。</li>
+                  <li><strong>手動勾選：</strong>在清單中勾選需要重排的檢查點（支援全選／全不選）。</li>
+                </ul>
+              </li>
+              <li><strong>排序演算法原理：</strong>以賽事起點（多起點取幾何質心；無起點則取所選檢查點質心）為出發點，執行確定性貪心最近鄰路徑走訪：離起點最近的點獲得所選集合中最小編號，其後每一步跳向尚未編號的最近檢查點，依序遞增指派。</li>
+              <li><strong>安全可逆：</strong>整理過程<strong>僅置換所選檢查點既有的編碼集合</strong>——不會新增、刪除或產生重複編碼，座標、說明符號、打孔圖案與賽程結構皆不變；按 <kbd>Ctrl</kbd>+<kbd>Z</kbd> 即可一次復原。</li>
+            </ul>
+
+            <h3 id="zh-TW--unify-descriptions" data-section="unify-descriptions">統一檢查點說明排版與樣式複製</h3>
+            <p>不同賽程常使用不同列印比例尺（例如 A 組 1:4000、B 組 1:5000、C 組 1:10000），逐一拖曳對齊既耗時又難維持一致紙面寬度與邊距。XPen 提供兩種快速方案：</p>
+
+            <h4>方式 A：單條賽程快速複製 / 貼上樣式</h4>
+            <ol>
+              <li>在某條賽程調整好說明表的寬度、欄數與位置後，點擊選取地圖上的該說明表物件。</li>
+              <li>點擊 <span class="menu-path">項目 → 复制说明表样式</span>。</li>
+              <li>切換到另一條賽程並選取其說明表，點擊 <span class="menu-path">項目 → 粘贴说明表样式</span>，即可依紙面毫米尺寸與頁角錨點精準套用。</li>
+            </ol>
+
+            <h4>方式 B：跨賽程批次「统一检查点说明排版…」</h4>
+            <p>透過 <span class="menu-path">賽事 → 统一检查点说明排版…</span>（或選取說明表後透過 <span class="menu-path">項目 → 统一检查点说明排版…</span>）開啟批次排版對話框：</p>
+            <ul>
+              <li><strong>範本來源：</strong>可從任意既有賽程擷取樣式、載入已複製的樣式，或直接輸入精確數值。</li>
+              <li><strong>依需求勾選統一項目：</strong>
+                <ul>
+                  <li><strong>統一紙面寬度（mm）：</strong>輸入目標紙面總寬度（如 <code>45.0 mm</code>），XPen 會依各賽程自身的列印比例尺自動換算格寬，確保印在紙上的實體寬度完全一致。</li>
+                  <li><strong>統一欄數：</strong>統一設為 1 欄或多欄排列。</li>
+                  <li><strong>統一頁面相對位置：</strong>選擇頁面四個對齊錨點之一（<strong>左上角 / 右上角 / 左下角 / 右下角</strong>）並設定水平／垂直位移（mm），自動對齊各賽程列印邊界。</li>
+                </ul>
+              </li>
+              <li><strong>目標清單：</strong>可一鍵全選、僅選其他賽程或手動勾選目標說明表，確認後一次套用且支援單步復原。</li>
+            </ul>
+
+            <h3 id="zh-TW--isinom-1703" data-section="isinom-1703">室內定向（ISInOM）與有圓心檢查點 (1703)</h3>
+            <p>針對多樓層建築室內定向（ISInOM）場景，XPen 補充了專屬點型與比例尺支援：</p>
+            <ol>
+              <li>點擊 <span class="menu-path">賽事 → 國際定聯標準</span>，勾選 <strong>ISInOM</strong>（新增賽事精靈亦可直接選擇 <code>ISInOM</code>）。</li>
+              <li>啟用後，<span class="menu-path">新增</span> 選單下會顯示 <strong>有圆心检查点 (1703)</strong>，可放置附實心圓心的室內定向檢查點；團隊賽下按住 <kbd>Shift</kbd> 同樣可新增有圓心自由點。</li>
+              <li>選取既有的檢查點後，可透過 <span class="menu-path">項目 → 有圆心检查点 (1703)</span> 隨時在一般圓圈與有圓心點圈之間切換。</li>
+              <li>新增賽事精靈與賽程比例尺下拉選單內建 <code>1:800</code> 等高倍率室內圖常用比例尺。</li>
+            </ol>
+
+            <h3 id="zh-TW--pdf-and-performance" data-section="pdf-and-performance">PDF 中文字體回退、基線對齊與大點陣圖最佳化</h3>
+            <ul>
+              <li><strong>PDF 匯出中文不空白與混排對齊：</strong>使用 <code>Arial</code> 或 <code>Roboto</code> 等英文字體繪製賽事標題、文字或檢查點說明表時，XPen 在 PDF 算圖層加入逐字形缺失偵測、系統中文字體自動回退嵌入與精確基線對齊機制（<code>BaseLine</code> 對齊及外框字形補償），確保匯出的 PDF 不僅完整顯示中文，且中英文與數字嚴格位於同一水平基線上，與螢幕、列印及 OCAD 一致。</li>
+              <li><strong>大點陣圖效能最佳化：</strong>針對嵌入超大點陣底圖的地圖檔案，XPen 引入多級點陣圖金字塔快取架構（<code>BitmapPyramidCache</code>）；編輯超高解析度影像時，也可搭配 <span class="menu-path">檢視 → 地圖品質 → 低</span> 進一步提升縮放與平移流暢度。</li>
+            </ul>
+          </section>
+
+          <section class="card" id="zh-TW--courses-and-controls" data-section="courses-and-controls">
+            <h2 class="sec-title"><span class="sec-num">4</span> 賽程與檢查點編輯</h2>
+            <p>XPen 採用「總點庫 + 分賽程」的雙層管理模型。在<strong>「所有檢查點」</strong>分頁中移動點位、修改機器編碼或特徵說明會同步影響所有使用該點的賽程；而在單條賽程分頁中則控制連線順序、分段內容與列印範圍。於「所有檢查點」下點擊<strong>內容設定</strong>，可調整總點檢視的編號顯示方式。</p>
+
+            <h3 id="zh-TW--course-management" data-section="course-management">賽程管理與分段內容</h3>
+            <ul>
+              <li><strong>新增與複製賽程：</strong>透過 <span class="menu-path">賽程 → 新增賽程...</span> 建立新賽程，或使用 <span class="menu-path">賽程 → 直接複製賽程...</span> 快速衍生組別。</li>
+              <li><strong>賽程內容設定（<span class="menu-path">賽程 → 內容設定</span>）：</strong>可設定賽程名稱、副標題、類型（普通 / 積分賽 / 團隊賽）、列印比例尺、爬升量、手動覆蓋距離、編號顯示格式與說明表形式（符號 / 文字 / 符號與文字）。</li>
+              <li><strong>賽程順序與刪除：</strong>使用 <span class="menu-path">賽程 → 賽程順序...</span> 調整分頁與匯出順序；使用 <span class="menu-path">賽程 → 刪除賽程</span> 移除不需要的賽程。</li>
+              <li><strong>換圖分段內容：</strong>當賽程包含換圖區（Map Exchange）或分段時，切換至對應分段分頁點擊 <span class="menu-path">賽程 → 內容設定</span>，可單獨配置該分段的紙張與顯示選項。</li>
+            </ul>
+
+            <h3 id="zh-TW--editing-controls" data-section="editing-controls">放置與編輯檢查點、連線及轉彎處</h3>
+            <ul>
+              <li><strong>放置起點 / 檢查點 / 終點：</strong>透過 <span class="menu-path">新增</span> 選單或工具列按鈕進入模式並點擊地圖；若滑鼠游標停留在既有總點並出現高亮度提示，點擊可直接複用該檢查點。</li>
+              <li><strong>換圖與計時起點：</strong>支援在檢查點換圖、獨立換圖點以及 <span class="menu-path">新增 → 計時起點</span>（Timed Start / Map Issue Point）。</li>
+              <li><strong>移動檢查點與調整編號：</strong>拖曳點圈可移動檢查點（若為共用點會詢問「全部賽程一起移動」或「僅此賽程建立新點」）；直接拖曳點旁編號可微調位置避免遮蔽地物。</li>
+              <li><strong>新增 / 移除轉彎處與間隔：</strong>按 <kbd>Ctrl</kbd>+<kbd>B</kbd> 新增連線轉彎處（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> 移除）；按 <kbd>Ctrl</kbd>+<kbd>G</kbd> 切出圓圈或連線斷線間隔（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> 恢復）。</li>
+              <li><strong>賽段標記（Flagging）：</strong>選取連線後於 <span class="menu-path">項目 → 賽段標記</span> 選擇無標記、整個賽段、賽段開始或賽段末端標記。</li>
+            </ul>
+
+            <h3 id="zh-TW--relay-variations" data-section="relay-variations">接力分散變化（Variations）與隊伍指派</h3>
+            <ul>
+              <li><strong>新增與刪除分散變化：</strong>選取分叉檢查點後點擊 <span class="menu-path">新增 → 分散變化...</span>（取消則點擊 <span class="menu-path">項目 → 刪除分叉/賽環</span>）。</li>
+              <li><strong>拓撲檢視與選取變化：</strong>於左側切換「拓撲檢視」預覽路徑，或透過 <span class="menu-path">賽程 → 選取變化</span> 預覽特定組合。</li>
+              <li><strong>接力隊伍分散變化：</strong>開啟 <span class="menu-path">賽程 → 接力隊伍的分散變化...</span> 設定隊伍數、起始隊號與固定分支指派，並可匯出分配報表。</li>
+            </ul>
+
+            <h3 id="zh-TW--special-items" data-section="special-items">特定地圖項目與文字變數</h3>
+            <p>可透過 <span class="menu-path">新增</span> 選單加入檢查點說明、補給站位置、急救站位置、強制／可選擇穿越點、禁制區域、不可跨越的邊界、危險區域、禁制路線標示、白底的範圍，以及文字、線段、矩形、橢圓、圖片、套印標記。選取後可於 <span class="menu-path">項目</span> 選單執行<strong>變更顯示的賽程</strong>、<strong>旋轉</strong>、<strong>放大</strong>、<strong>變更文字</strong>與<strong>變更線段外觀</strong>。文字支援 <code>$(CourseName)</code>、<code>$(SecondaryTitle)</code>、<code>$(EventTitle)</code>、<code>$(Variation)</code>、<code>$(RelayTeam)</code>、<code>$(RelayLeg)</code> 等巨集變數。</p>
+            <ul>
+              <li><strong>類 PowerPoint 原位文字編輯：</strong>新增文字（點擊預設寬度或拖曳自訂寬度）或雙擊既有文字方塊後，即可於透明地圖上直接編輯（支援中文輸入法組字跟隨）；按 <kbd>Enter</kbd> 換行，點擊地圖空白處或按 <kbd>Ctrl</kbd>+<kbd>Enter</kbd> 自動儲存退出，按 <kbd>Esc</kbd> 放棄修改並還原。</li>
+              <li><strong>浮動格式工具列與四角自由換行：</strong>選取或編輯文字方塊時，正上方會顯示浮動格式工具列，可檢視與設定<strong>字體、字號（預設 <code>pt</code>）、粗體 / 斜體、局部與整段顏色（預設色盤嚴格遵循 IOF 制圖規範 CMYK 色標並支援自訂 CMYK 色彩）、對齊方式、白色外框（白邊）與寬度</strong>及插入巨集；拖曳四角或左右邊控制點僅調整寬度與自然換行，不會縮放字號。</li>
+              <li><strong>舊版自動轉換（<code>XPen 2026</code>）：</strong>開啟舊版 <code>.ppen</code> / <code>.xpen</code> 中的舊式文字方塊時會自動彈窗提示並無損轉換為新版自由換行文字方塊。</li>
+            </ul>
+          </section>
+
+          <section class="card" id="zh-TW--descriptions" data-section="descriptions">
+            <h2 class="sec-title"><span class="sec-num">5</span> 檢查點說明表編輯</h2>
+            <p>左側「檢查點說明」面板即時顯示目前賽程的 IOF 標準八欄（A–H）說明表，點擊任何格子即可選擇對應符號：</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>欄號</th><th>欄位含義</th><th>說明</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>A</strong></td><td>檢查點序號</td><td>起點三角、順序號，自由點保留編號或編碼。</td></tr>
+                  <tr><td><strong>B</strong></td><td>檢查點編碼</td><td>檢查點機器編碼（如 <code>31</code>、<code>145</code>）。</td></tr>
+                  <tr><td><strong>C</strong></td><td>多個相同特徵物位置</td><td>如北側、東南、上方、兩者之間等限定方位。</td></tr>
+                  <tr><td><strong>D</strong></td><td>特徵地物（主符號）</td><td>檢查點所在的主要地形或地物符號。</td></tr>
+                  <tr><td><strong>E</strong></td><td>特徵物細節 / 第二特徵物</td><td>補充說明特徵物細節或交會地物。</td></tr>
+                  <tr><td><strong>F</strong></td><td>尺寸或組合</td><td>長寬高尺寸（如 <code>3m</code>）或組合關係。</td></tr>
+                  <tr><td><strong>G</strong></td><td>點標相對位置</td><td>如東側角、內側、頂部、末端。</td></tr>
+                  <tr><td><strong>H</strong></td><td>其他資訊</td><td>急救、補給站、人工點標、無線電打卡點等指示。</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>透過 <span class="menu-path">項目 → 文字列...</span> 可插入說明文字或分隔線；透過 <span class="menu-path">賽事 → 自行定義的檢查點說明文字</span> 可自訂文字版說明詞彙。團隊賽賽程會在必打點結束後自動顯示「自由點 (N)」區塊。</p>
+          </section>
+
+          <section class="card" id="zh-TW--view-and-reports" data-section="view-and-reports">
+            <h2 class="sec-title"><span class="sec-num">6</span> 檢視導覽與賽事報告</h2>
+            <h3 id="zh-TW--view-navigation" data-section="view-navigation">檢視控制與疊加參考</h3>
+            <ul>
+              <li><strong>縮放定位：</strong><span class="menu-path">檢視 → 縮放</span>、滑鼠滾輪、<kbd>F2</kbd>（整個賽程）、<kbd>F3</kbd>（整個地圖）。</li>
+              <li><strong>地圖明暗度與地圖品質：</strong>於 <span class="menu-path">檢視 → 地圖明暗度</span> 調整底圖透明度，或於 <span class="menu-path">檢視 → 地圖品質</span> 切換低／高算圖品質。</li>
+              <li><strong>疊加其他賽程：</strong><span class="menu-path">檢視 → 其他賽程...</span>（<kbd>F5</kbd>）可疊加顯示其他賽程作交叉比對，<kbd>Shift</kbd>+<kbd>F5</kbd> 清除疊加。</li>
+              <li><strong>顯示列印範圍與彈出資訊：</strong>可切換列印虛線框與滑鼠懸停提示。</li>
+            </ul>
+
+            <h3 id="zh-TW--reports" data-section="reports">統計與檢核報告</h3>
+            <p>透過 <span class="menu-path">報告</span> 選單可檢視：<strong>賽程摘要</strong>、<strong>賽事檢核</strong>（自動檢查未用點、重號、過近點、漏填符號等錯誤）、<strong>賽段長度</strong>、<strong>檢查點對照</strong>及<strong>檢查點與賽段載入</strong>（搭配 <span class="menu-path">報告 → 選手負荷量...</span>）。</p>
+          </section>
+
+          <section class="card" id="zh-TW--print-and-export" data-section="print-and-export">
+            <h2 class="sec-title"><span class="sec-num">7</span> 列印與多格式匯出</h2>
+            <h3 id="zh-TW--printing" data-section="printing">列印設定與核對卡</h3>
+            <p>使用 <span class="menu-path">檔案 → 設定列印範圍</span> 框選列印紙張區域，之後透過 <span class="menu-path">列印賽程...</span>、<span class="menu-path">列印檢查點說明...</span>（<kbd>Ctrl</kbd>+<kbd>P</kbd>）或 <span class="menu-path">列印核對卡...</span> 直接輸出。</p>
+
+            <h3 id="zh-TW--export-pdf" data-section="export-pdf">建立 PDF 檔案</h3>
+            <p>透過 <span class="menu-path">檔案 → 建立PDFs</span> 匯出賽程、檢查點說明或核對卡 PDF。XPen 會自動為中文字元嵌入系統回退字體，避免 PDF 內中文消失或亂碼。</p>
+
+            <h3 id="zh-TW--export-other" data-section="export-other">OCAD / 圖片 / XML / GPX / KML 與軌跡回放</h3>
+            <ul>
+              <li><strong>建立 OCAD 檔案：</strong>匯出為 <code>.ocd</code> / <code>.omap</code> / <code>.xmap</code>。</li>
+              <li><strong>建立圖片檔案：</strong>指定 DPI 匯出 PNG、JPEG、GIF 或 TIFF。</li>
+              <li><strong>建立資料交換檔案 (IOF XML)：</strong>匯出 IOF XML v2.0.3 / v3.0，完整支援團隊賽自由點與接力隊伍分配。</li>
+              <li><strong>建立 GPX / KML 檔案：</strong>支援地理對位地圖匯出航點與 KML（含團隊賽自由點編碼標註）。</li>
+              <li><strong>建立 RouteGadget / Livelox 檔案：</strong>一鍵匯出賽後軌跡回放所需底圖與賽程資料。</li>
+            </ul>
+          </section>
+
+          <section class="card" id="zh-TW--shortcuts" data-section="shortcuts">
+            <h2 class="sec-title"><span class="sec-num">8</span> 快速鍵與滑鼠操作速查</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>快速鍵 / 滑鼠操作</th><th>功能說明</th><th>適用情境</th></tr></thead>
+                <tbody>
+                  <tr><td><kbd>Shift</kbd> + 左鍵點擊地圖</td><td><strong>新增自由點</strong>（放開 <kbd>Shift</kbd> 新增必打點）</td><td>團隊賽「新增檢查點」模式</td></tr>
+                  <tr><td>滑鼠右鍵拖曳</td><td>平移地圖畫布</td><td>任意模式</td></tr>
+                  <tr><td>滑鼠滾輪</td><td>放大 / 縮小檢視</td><td>任意模式</td></tr>
+                  <tr><td><kbd>Ctrl</kbd> + <kbd>O</kbd> / <kbd>S</kbd> / <kbd>P</kbd></td><td>開啟 / 儲存 / 列印檢查點說明</td><td>全域</td></tr>
+                  <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Y</kbd></td><td>復原 / 取消復原</td><td>全域</td></tr>
+                  <tr><td><kbd>Ctrl</kbd> + <kbd>A</kbd></td><td>進入新增檢查點模式</td><td>編輯狀態</td></tr>
+                  <tr><td><kbd>Ctrl</kbd> + <kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></td><td>新增 / 移除轉彎處</td><td>編輯狀態</td></tr>
+                  <tr><td><kbd>Ctrl</kbd> + <kbd>G</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd></td><td>新增 / 移除間隔</td><td>編輯狀態</td></tr>
+                  <tr><td><kbd>Del</kbd></td><td>刪除選取的項目或賽程</td><td>選取物件時</td></tr>
+                  <tr><td><kbd>F1</kbd></td><td>開啟本《XPen 使用手冊》</td><td>全域</td></tr>
+                  <tr><td><kbd>F2</kbd> / <kbd>F3</kbd> / <kbd>F4</kbd></td><td>整個賽程 / 整個地圖 / 所有檢查點</td><td>全域</td></tr>
+                  <tr><td><kbd>F5</kbd> / <kbd>Shift</kbd>+<kbd>F5</kbd></td><td>疊加其他賽程 / 清除其他賽程</td><td>全域</td></tr>
+                  <tr><td><kbd>Esc</kbd></td><td>退出目前工具模式</td><td>繪製/新增模式下</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card" id="zh-TW--faq" data-section="faq">
+            <h2 class="sec-title"><span class="sec-num">9</span> 常見問題解答（FAQ）</h2>
+            <div class="faq-item">
+              <div class="faq-q">Q1：開啟他人傳來的 .xpen 或 .ppen 檔案時提示「找不到地圖檔案」怎麼辦？</div>
+              <p class="faq-a">賽事檔案本身不內嵌底圖，請向對方索取對應的 <code>.ocd</code> / <code>.omap</code> / <code>.pdf</code> / 圖片檔，在提示視窗中重新定位該底圖檔案即可。</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Q2：為什麼在「新增」或「項目」選單中看不到「有圆心检查点 (1703)」？</div>
+              <p class="faq-a">請先至 <span class="menu-path">賽事 → 國際定聯標準</span>，將製圖規範切換為 <strong>ISInOM</strong> 後即可顯示。</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Q3：團隊賽不小心將必打點與自由點放錯了，需要刪除重放嗎？</div>
+              <p class="faq-a">不需要，選取該檢查點後點擊 <span class="menu-path">賽程 → 切换所选检查点：必打 / 自由</span> 即可即時轉換。</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Q4：匯出 PDF 提示「缺少字體」或「不可列印物件」怎麼辦？</div>
+              <p class="faq-a">「缺少字體」通常表示底圖使用到本機未安裝的特定字體，於 Windows 安裝該字體即可；一般文字中的中文已由 XPen 自動回退嵌入。若提示存在不可列印物件，表示部分輔助物件位於列印範圍外或屬於非列印標記，確認無誤後即可繼續匯出。</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Q5：超大點陣圖底圖下如何提升操作流暢度？</div>
+              <p class="faq-a">XPen 已內建點陣圖金字塔快取；若底圖解析度極高，建議編輯時將 <span class="menu-path">檢視 → 地圖品質</span> 設為「低」，輸出時再採用高畫質算圖。</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Q6：.xpen 與 .ppen 檔案有何差異？</div>
+              <p class="faq-a">XPen 可直接開啟與編輯 <code>.ppen</code> 檔案且與 Purple Pen 各自獨立安裝；惟「團隊賽自由點」與「ISInOM 1703」為 XPen 專屬擴充功能，跨軟體協作時請先確認版本相容性。</p>
+            </div>
+          </section>
+
+          <section class="card" id="zh-TW--about-credits" data-section="about-credits">
+            <h2 class="sec-title"><span class="sec-num">10</span> 關於 XPen、版本規則與更新檢查</h2>
+            <p><strong>XPen</strong>（目前正式版本：<code>v1.0.0</code>）是一款自由、免費的定向越野賽事賽程設計軟體。</p>
+            <p><strong>版本號與更新檢查：</strong>XPen 自 <code>v1.0.0</code> 起採用標準語義化版本號（<code>vMajor.Minor.Patch</code>）。啟動時會在背景靜默檢查 GitHub Releases 的最新<strong>正式版本</strong>（僅限正式發佈版，不包含預發佈版與草稿），亦可隨時透過 <span class="menu-path">說明 → 檢查更新...</span> 手動檢查，並支援檢視發佈說明、下載安裝、前往下載頁或略過該版本。</p>
+            <p>XPen 基於 Peter Golde 發起的開源專案 <strong>Purple Pen</strong>（BSD 授權）進行衍生開發，並整合 PdfSharp、PdfiumViewer、SharpZipLib、Newtonsoft.Json、DotSpatial.Projections 等開源元件與 Google Roboto 字體家族。</p>
+            <div class="callout ok">
+              <span class="callout-title">手冊版本與同步維護紀錄</span>
+              <ul>
+                <li><strong>2026-12-01：</strong>啟用正式版 SemVer 版本號（<code>v1.0.0</code>）與 GitHub Releases 正式版自動/手動更新檢查（新增 <span class="menu-path">說明 → 檢查更新...</span>）；新增類 PowerPoint 地圖文字直接編輯說明（透明畫布原位編輯、正上方浮動格式工具列、<code>pt</code> 預設字號、局部字體/字號/粗斜體/顏色與符合 IOF 規範的 CMYK 預設色標、白邊設定、四角調整自然換行、<code>Enter</code> 換行/點空白儲存/<kbd>Esc</kbd> 還原與 <code>XPen 2026</code> 舊版文字方塊自動遷移），並補充 PDF 中英數字混排精確基線對齊說明。</li>
+                <li><strong>2026-11-30：</strong>全新重寫《XPen 使用手冊》（離線單檔 HTML 版），更換為官方 XPen 圖示並提供簡體中文、繁體中文、English 三語即時切換；完整涵蓋團隊賽自由點、智慧整理檢查點、統一說明表排版與樣式複製、ISInOM 1703 有圓心檢查點、PDF 中文回退與大點陣圖金字塔快取等特色功能，並保留全部對話框說明錨點路由。</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+
+        <!-- ==================== PANE 3: ENGLISH (en) ==================== -->
+        <div class="lang-pane" data-lang="en">
+          <header class="hero">
+            <h1>XPen User Manual</h1>
+            <p>XPen is an enhanced orienteering course-setting and control-description layout application. This offline manual is rewritten specifically for XPen's current UI and workflow, with instant switching between Simplified Chinese, Traditional Chinese, and English.</p>
+            <div class="hero-chips">
+              <span class="chip">.xpen &amp; .ppen Compatible</span>
+              <span class="chip">Team Free Controls</span>
+              <span class="chip">Reorganize Controls</span>
+              <span class="chip">Unify Descriptions</span>
+              <span class="chip">ISInOM 1703 Center Dot</span>
+              <span class="chip">PDF CJK Font Fallback</span>
+            </div>
+          </header>
+
+          <section class="card" id="en--welcome" data-section="welcome">
+            <h2 class="sec-title"><span class="sec-num">1</span> Overview &amp; Quick Start</h2>
+            <p>Built on top of the open-source Purple Pen codebase, XPen preserves familiar graphical course setting and IOF control descriptions while introducing modern UI refinements, high-DPI clarity, and dedicated workflow accelerators for event organizers.</p>
+
+            <h3 id="en--xpen-highlights" data-section="xpen-highlights">Key XPen Improvements</h3>
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>Modern Flat UI</h4>
+                <p>Streamlined toolbar without redundant clutter, crisp per-monitor DPI scaling, and XPen's purple accent theme (<code>#B04191</code>).</p>
+              </div>
+              <div class="mini-card">
+                <h4>Team Courses &amp; Free Controls</h4>
+                <p>Dedicated Team course type with <kbd>Shift</kbd>-click placement for unordered free controls, auto-grouped descriptions, and topology support.</p>
+              </div>
+              <div class="mini-card">
+                <h4>Smart Control Reorganization</h4>
+                <p>Nearest-neighbor spatial renumbering anchored from the event start so adjacent controls on the map get consecutive machine codes.</p>
+              </div>
+              <div class="mini-card">
+                <h4>Unify Descriptions &amp; Style Painter</h4>
+                <p>Copy/paste description sheet styles or batch-unify paper width (mm), columns, and corner-anchored placement across mixed-scale courses.</p>
+              </div>
+              <div class="mini-card">
+                <h4>ISInOM Indoor Orienteering</h4>
+                <p>Added ISInOM map standard, Control with Center Dot (<code>1703</code>) creation &amp; toggle, and built-in <code>1:800</code> print scale support.</p>
+              </div>
+              <div class="mini-card">
+                <h4>PDF CJK Fallback &amp; Bitmap Cache</h4>
+                <p>Automatic glyph-level CJK font fallback when exporting PDFs with Arial/Roboto, plus a multi-level bitmap pyramid cache architecture.</p>
+              </div>
+            </div>
+
+            <h3 id="en--workspace-ui" data-section="workspace-ui">Workspace &amp; File Formats</h3>
+            <p>On launch, XPen's welcome screen lets you reopen <strong>Recent Events</strong>, <strong>Browse</strong> for an existing event file, or start the <strong>New Event</strong> wizard. The main window consists of:</p>
+            <ul>
+              <li><strong>Menu Bar:</strong> Nine top-level menus: <em>File, Edit, View, Add, Course, Event, Item, Reports, Help</em>.</li>
+              <li><strong>Streamlined Toolbar:</strong> Quick access to Add Start, Add Control, Add Finish, Add Descriptions, Add Variation, Add Special Item, Add Bend, Add Gap, Undo, Redo, and the zoom slider.</li>
+              <li><strong>Course Tabs:</strong> <strong>All Controls</strong> on the far left (for shared control locations and event-wide editing) followed by each individual course tab.</li>
+              <li><strong>Left Pane (Dual Mode):</strong> Switch instantaneously between <strong>Control Descriptions</strong> (interactive 8-column IOF symbol editor) and <strong>Topology</strong> (visualizing relay forks/loops and team free controls).</li>
+              <li><strong>Map Canvas &amp; Status Bar:</strong> Scroll-wheel zoom and right-click drag panning, with live coordinate, zoom level, and tool-mode hints in the status bar.</li>
+            </ul>
+            <div class="callout info">
+              <span class="callout-title">About .xpen and .ppen Files</span>
+              XPen saves events as <code>.xpen</code> files by default and fully opens/edits legacy <code>.ppen</code> files. Event files store a reference path to the base map rather than embedding it—when sharing an event file, always include its linked map file (<code>.ocd</code>, <code>.omap</code>, <code>.pdf</code>, or image).
+            </div>
+
+            <h3 id="en--getting-started" data-section="getting-started">5-Step Quick Start</h3>
+            <ol class="steps">
+              <li><strong>Create an Event:</strong> Choose Create New Event on the start screen (or <span class="menu-path">File → New Event</span>), enter the event title, select your base map, print scale, paper size, IOF standards, and starting control code (typically <code>31</code>).</li>
+              <li><strong>Add a Course:</strong> Open <span class="menu-path">Course → Add Course...</span>, set the course name, kind (Normal / Score / Team), print scale, and control label format.</li>
+              <li><strong>Place Start, Controls &amp; Finish:</strong> Switch to the new course tab and place the Start, Controls (clicking near existing controls reuses them), and Finish.</li>
+              <li><strong>Edit &amp; Place Descriptions:</strong> Assign IOF symbols in the left pane, click <strong>Add Descriptions</strong> on the toolbar to place the sheet on the map, and optionally align across courses with Unify Descriptions.</li>
+              <li><strong>Audit &amp; Export:</strong> Run <span class="menu-path">Reports → Event Audit</span> to catch mistakes, then print or export via <span class="menu-path">File → Create PDFs</span>.</li>
+            </ol>
+          </section>
+
+          <section class="card" id="en--event-management" data-section="event-management">
+            <h2 class="sec-title"><span class="sec-num">2</span> Event &amp; Base Map Setup</h2>
+
+            <h3 id="en--map-file" data-section="map-file">Map Files &amp; Automatic Reload</h3>
+            <p>Use <span class="menu-path">Event → Map File...</span> to inspect or switch the base map. Supported formats include:</p>
+            <ul>
+              <li><strong>Vector Orienteering Maps:</strong> OCAD (<code>.ocd</code>) and OpenOrienteering Mapper (<code>.omap</code> / <code>.xmap</code>) with automatic scale and purple layer support.</li>
+              <li><strong>PDF Base Maps:</strong> Vector PDF maps rendered at your chosen DPI.</li>
+              <li><strong>Bitmap Maps:</strong> PNG, JPEG, BMP, and TIFF images with configurable map scale and DPI resolution.</li>
+            </ul>
+            <p>Whenever you edit and save the map in an external editor such as OCAD or OpenOrienteering Mapper, returning to XPen automatically detects the updated timestamp and reloads the map.</p>
+            <div class="callout warn">
+              <span class="callout-title">Missing Base Map Recovery</span>
+              If a map file was moved or renamed, XPen prompts you to locate it upon opening the event. Pick the new location to restore rendering cleanly; if you cancel temporarily, avoid overwriting your map until re-linked.
+            </div>
+
+            <h3 id="en--iof-standards" data-section="iof-standards">IOF Standards</h3>
+            <p>Change event-wide standards anytime under <span class="menu-path">Event → IOF Standards</span>:</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Standard Category</th><th>Available Options</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Description Standard</strong></td><td>2004 Description Standard / 2018/2024 Description Standard</td><td>Selects the IOF control description symbol specification (<strong>2018/2024</strong> recommended).</td></tr>
+                  <tr><td><strong>Map Standard</strong></td><td>ISOM 2000</td><td>Legacy forest map standard (including ISSOM 2007 sprint dimensions).</td></tr>
+                  <tr><td><strong>Map Standard</strong></td><td>ISOM 2017</td><td>Current international forest orienteering standard.</td></tr>
+                  <tr><td><strong>Map Standard</strong></td><td>ISSprOM 2019</td><td>Sprint orienteering map standard.</td></tr>
+                  <tr><td><strong>Map Standard (XPen)</strong></td><td><strong>ISInOM</strong></td><td>Indoor orienteering map standard; enables <strong>Control with Center Dot (1703)</strong> under Add and Item menus.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="en--course-appearance" data-section="course-appearance">Course Appearance &amp; Free Control Number Style</h3>
+            <p>Open <span class="menu-path">Event → Customize Appearance...</span> to fine-tune course symbol styling with live preview:</p>
+            <ul>
+              <li><strong>Sizes &amp; Scaling:</strong> Adjust circle, line width, and number scaling (same size across scales, or scaled automatically for 1:10000 / 1:15000).</li>
+              <li><strong>Control Number Style:</strong> Choose <code>Arial</code> or bundled <code>Roboto</code> and regular/bold weight.</li>
+              <li><strong>Free Control Number Style (XPen):</strong> Independently set font family and bold style for Team course free controls (inherits the standard control number style until customized).</li>
+              <li><strong>White Outline &amp; Auto Leg Gaps:</strong> Set white halo width around numbers and automatic leg-cut gaps where lines cross control circles.</li>
+              <li><strong>Purple Color &amp; Overprint:</strong> Use default purple, map purple, or custom CMYK, and toggle CMYK overprint for offset printing.</li>
+              <li><strong>Description Sheet Styling:</strong> Print descriptions in course purple or black, and customize text-description font and size.</li>
+            </ul>
+
+            <h3 id="en--control-numbering" data-section="control-numbering">Control Numbering &amp; Punch Patterns</h3>
+            <ul>
+              <li><strong>Automatic Numbering (<span class="menu-path">Event → Automatic Numbering...</span>):</strong> Renumber controls sequentially from a start code, optionally avoiding ambiguous codes (such as 66/99).</li>
+              <li><strong>Change Control Codes (<span class="menu-path">Event → Change Control Codes...</span>):</strong> View and edit individual control machine codes in a table.</li>
+              <li><strong>Punch Patterns (<span class="menu-path">Event → Punch Patterns...</span>):</strong> Define 3×3 pin-punch patterns for manual punch cards.</li>
+            </ul>
+
+            <h3 id="en--event-tools" data-section="event-tools">Move All Controls &amp; Remove Unused Controls</h3>
+            <ul>
+              <li><strong>Move All Controls (<span class="menu-path">Event → Move All Controls...</span>):</strong> Align all existing controls and special items to a re-georeferenced map using Move, Move+Rotate, Move+Scale, or Move+Rotate+Scale registration.</li>
+              <li><strong>Remove Unused Controls (<span class="menu-path">Event → Remove Unused Controls...</span>):</strong> Clean up orphan controls not referenced by any course.</li>
+            </ul>
+
+            <h3 id="en--settings-language" data-section="settings-language">UI Language Settings</h3>
+            <p>Switch the application interface language instantly via <span class="menu-path">File → Program Language...</span> without restarting. To change the text language used inside control descriptions, use <span class="menu-path">Event → Customize Description Text...</span>.</p>
+          </section>
+
+          <section class="card" id="en--xpen-features" data-section="xpen-features">
+            <h2 class="sec-title"><span class="sec-num">3</span> XPen Exclusive Features</h2>
+            <p>The capabilities below are built specifically into XPen to streamline complex event formats and repetitive layout tasks.</p>
+
+            <h3 id="en--team-free-controls" data-section="team-free-controls">Team Courses &amp; Free Controls</h3>
+            <p>Team formats often combine a mandatory ordered chain of legs with unordered "free" controls that teammates can visit in any order or split among members:</p>
+            <ol>
+              <li><strong>Create a Team Course:</strong> In <span class="menu-path">Course → Add Course...</span> (or <span class="menu-path">Course → Properties</span>), set the course kind to <strong>Team</strong> (labeled <code>团队赛</code> in the current dialog). A helper banner reminds you of the free-control gesture.</li>
+              <li><strong>Place Free Controls:</strong> While adding controls on a Team course, <strong>hold <kbd>Shift</kbd> and click the map</strong> to place a free control (release <kbd>Shift</kbd> for a normal mandatory control). The status bar reflects your current modifier state in real time.</li>
+              <li><strong>Toggle Mandatory / Free Anytime:</strong> Select any control on the course and click <span class="menu-path">Course → Toggle Mandatory / Free</span> (<code>切换所选检查点：必打 / 自由</code>) to convert it without deleting or re-placing.</li>
+            </ol>
+            <div class="callout xpen">
+              <span class="callout-title">How Free Controls Render and Export</span>
+              <ul>
+                <li><strong>Map Canvas:</strong> Free controls are drawn without connecting legs and labeled directly with their control code; customize their font/weight separately under <em>Customize Appearance</em>.</li>
+                <li><strong>Descriptions &amp; Topology:</strong> The description sheet appends a dedicated <code>Free Controls (N)</code> section after all mandatory controls; Topology view displays free controls in a side column next to the mandatory chain.</li>
+                <li><strong>Exports &amp; Legacy Compatibility:</strong> IOF XML exports free controls as unordered controls, KML exports label them by code, and older mixed-order files are normalized automatically upon loading.</li>
+              </ul>
+            </div>
+
+            <h3 id="en--reorganize-controls" data-section="reorganize-controls">Reorganize Controls</h3>
+            <p>After adding and deleting controls across many courses, control codes often become spatially scattered. Open <span class="menu-path">Event → Reorganize Controls</span> (<code>整理检查点…</code>) to renumber them into a logical field-setting route:</p>
+            <ul>
+              <li><strong>Scope Selection:</strong> Choose <strong>All Controls</strong>, filter by <strong>Code Range</strong> (e.g., <code>31</code> to <code>60</code>), or <strong>Manually Check</strong> specific controls in the list.</li>
+              <li><strong>Algorithm:</strong> Starting from the event Start centroid (or the centroid of selected controls if no start exists), XPen performs a deterministic greedy nearest-neighbor tour so nearby controls receive consecutive codes.</li>
+              <li><strong>Safe &amp; Undoable:</strong> Reorganization strictly permutes the existing codes of the selected set—no codes are invented, lost, or duplicated, and locations, descriptions, and punch patterns remain untouched. Press <kbd>Ctrl</kbd>+<kbd>Z</kbd> to undo in one step.</li>
+            </ul>
+
+            <h3 id="en--unify-descriptions" data-section="unify-descriptions">Unify Control Description Layout &amp; Copy/Paste Style</h3>
+            <p>Courses with different print scales (e.g., 1:4000, 1:5000, 1:10000) normally require tedious manual resizing to make description boxes look uniform on paper. XPen solves this two ways:</p>
+
+            <h4>Option A: Quick Copy / Paste Style</h4>
+            <ol>
+              <li>Select a properly sized and positioned description box on your reference course.</li>
+              <li>Click <span class="menu-path">Item → Copy Description Style</span> (<code>复制说明表样式</code>).</li>
+              <li>Switch to another course, select its description box, and click <span class="menu-path">Item → Paste Description Style</span> (<code>粘贴说明表样式</code>).</li>
+            </ol>
+
+            <h4>Option B: Batch Unify Across Multiple Courses</h4>
+            <p>Open <span class="menu-path">Event → Unify Description Layouts</span> or <span class="menu-path">Item → Unify Description Layouts</span> (<code>统一检查点说明排版…</code>):</p>
+            <ul>
+              <li><strong>Source Template:</strong> Extract settings from any existing course, load a previously copied style, or enter exact values directly.</li>
+              <li><strong>Independent Dimensions:</strong> Toggle any combination of <strong>Paper Width (mm)</strong> (automatically scaled per course print scale so physical printed width is identical), <strong>Number of Columns</strong>, and <strong>Page-Relative Position</strong> (anchored to <em>Top-Left, Top-Right, Bottom-Left,</em> or <em>Bottom-Right</em> with mm offsets).</li>
+              <li><strong>Target Selection:</strong> Select All, Other Courses, or individual courses (automatically splitting shared All-Controls description items cleanly when needed) with full single-step Undo.</li>
+            </ul>
+
+            <h3 id="en--isinom-1703" data-section="isinom-1703">Indoor Orienteering (ISInOM) &amp; Center Dot Control (1703)</h3>
+            <ol>
+              <li>Enable <strong>ISInOM</strong> in <span class="menu-path">Event → IOF Standards</span> (or during the New Event wizard).</li>
+              <li>Use <span class="menu-path">Add → Control with Center Dot (1703)</span> to place center-dot controls (also supports <kbd>Shift</kbd>-click for free center-dot controls on Team courses).</li>
+              <li>Toggle an existing selected control via <span class="menu-path">Item → Control with Center Dot (1703)</span>.</li>
+              <li>Includes <code>1:800</code> in the standard print-scale dropdown for high-detail indoor maps.</li>
+            </ol>
+
+            <h3 id="en--pdf-and-performance" data-section="pdf-and-performance">PDF CJK Font Fallback, Baseline Alignment &amp; Bitmap Pyramid Cache</h3>
+            <ul>
+              <li><strong>Automatic PDF CJK Fallback &amp; Mixed-Script Alignment:</strong> When exporting PDFs containing Chinese/CJK characters in titles, map text, or control descriptions styled with Arial or Roboto Condensed, XPen detects missing glyphs per character run, embeds a system CJK fallback font, and aligns CJK and Latin/numeric glyphs strictly along the primary font baseline (including outline glyph compensation) for full Screen, Print, PDF, and OCAD consistency.</li>
+              <li><strong>Large Bitmap Optimization:</strong> XPen includes a multi-level <code>BitmapPyramidCache</code> architecture for large raster maps; for ultra-high-resolution aerial or scanned maps during editing, you can also switch <span class="menu-path">View → Map Quality</span> to Low for even snappier panning.</li>
+            </ul>
+          </section>
+
+          <section class="card" id="en--courses-and-controls" data-section="courses-and-controls">
+            <h2 class="sec-title"><span class="sec-num">4</span> Courses &amp; Controls Editing</h2>
+            <p>XPen separates the shared master pool (<strong>All Controls</strong> tab) from individual course sequences. Edits to control locations, codes, or feature symbols in All Controls propagate across every course using that control. Clicking <strong>Properties</strong> while on All Controls adjusts all-controls numbering display.</p>
+
+            <h3 id="en--course-management" data-section="course-management">Courses &amp; Part Properties</h3>
+            <ul>
+              <li><strong>Add &amp; Duplicate Courses:</strong> Use <span class="menu-path">Course → Add Course...</span> or <span class="menu-path">Course → Duplicate Course...</span>.</li>
+              <li><strong>Course Properties (<span class="menu-path">Course → Properties</span>):</strong> Configure course name, secondary title, kind (Normal / Score / Team), print scale, climb, length override, control label style (sequence, code, both, or score points), and description style (Symbols / Text / Symbols &amp; Text).</li>
+              <li><strong>Course Order &amp; Parts:</strong> Reorder tabs via <span class="menu-path">Course → Course Order...</span>, delete with <span class="menu-path">Course → Delete Course</span>, and configure multi-part map-exchange sheets via part properties.</li>
+            </ul>
+
+            <h3 id="en--editing-controls" data-section="editing-controls">Controls, Legs, Bends &amp; Gaps</h3>
+            <ul>
+              <li><strong>Placing Controls:</strong> Add Start, Control, Finish, Map Exchange (at control or separate), and Timed Start (<span class="menu-path">Add → Timed Start</span>). Hovering near an existing control highlights it for reuse.</li>
+              <li><strong>Moving Controls &amp; Numbers:</strong> Drag circles to reposition controls (shared controls offer Move All vs. Create New Copy); drag numbers directly to avoid obscuring map detail.</li>
+              <li><strong>Bends &amp; Gaps:</strong> Press <kbd>Ctrl</kbd>+<kbd>B</kbd> to insert leg bends (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> to remove) and <kbd>Ctrl</kbd>+<kbd>G</kbd> to cut circle/leg gaps (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> to remove).</li>
+              <li><strong>Leg Flagging:</strong> Select a leg and set No Flagging, Entire Leg, Beginning, or End of Leg under <span class="menu-path">Item → Leg Flagging</span>.</li>
+            </ul>
+
+            <h3 id="en--relay-variations" data-section="relay-variations">Relay Variations &amp; Team Assignments</h3>
+            <p>Select a control and choose <span class="menu-path">Add → Variation...</span> to create forks or butterfly loops (remove with <span class="menu-path">Item → Delete Fork/Loop</span>). Inspect paths in the <strong>Topology</strong> pane, preview specific branches via <span class="menu-path">Course → Choose Variations...</span>, and manage team count, bib start number, fixed branch locks, and variation reports in <span class="menu-path">Course → Relay Team Variations...</span>.</p>
+
+            <h3 id="en--special-items" data-section="special-items">Special Map Items &amp; Text Macros</h3>
+            <p>Add Control Descriptions, Water/First Aid locations, Crossing Points, Out-of-Bounds, Boundary, Dangerous Area, Forbidden Route Marking, White Out Area, Text, Line, Rectangle, Ellipse, Image, and Registration Marks from <span class="menu-path">Add</span>. Use <span class="menu-path">Item</span> commands to rotate, stretch, change line appearance, edit text, or control visibility across courses. Dynamic text macros include <code>$(CourseName)</code>, <code>$(SecondaryTitle)</code>, <code>$(EventTitle)</code>, <code>$(Variation)</code>, <code>$(RelayTeam)</code>, <code>$(RelayLeg)</code>, <code>$(PrintScale)</code>, <code>$(CourseLength)</code>, and <code>$(CourseClimb)</code>.</p>
+            <ul>
+              <li><strong>PowerPoint-Style In-Place Map Text Editing:</strong> Place a new text box (click for default width or drag custom width) or double-click an existing text box to edit transparently right on the map canvas with live IME cursor tracking. Press <kbd>Enter</kbd> for a newline, click empty map space (or press <kbd>Ctrl</kbd>+<kbd>Enter</kbd>) to auto-save and exit, or press <kbd>Esc</kbd> to discard changes and revert.</li>
+              <li><strong>Floating Format Bar &amp; 4-Corner Natural Word Wrap:</strong> Selecting or editing a text box shows a floating format toolbar directly above the box (flipping below near the top edge) for inspecting and editing <strong>font family, font size (in <code>pt</code> by default), Bold/Italic, per-run or whole-box color (using preset CMYK swatches strictly matching the IOF mapping color specification plus custom CMYK input), Left/Center/Right alignment, white outline (halo) toggle &amp; width</strong>, and macro insertion. Dragging any corner or side midpoint handle adjusts natural line wrapping without scaling font size.</li>
+              <li><strong>Automatic Migration to <code>XPen 2026</code>:</strong> When opening legacy <code>.ppen</code> / <code>.xpen</code> files containing older non-wrapping text boxes, XPen prompts automatically and converts them losslessly to wrapping text boxes preserving their visual size and position (saved with <code>format="XPen 2026"</code>).</li>
+            </ul>
+          </section>
+
+          <section class="card" id="en--descriptions" data-section="descriptions">
+            <h2 class="sec-title"><span class="sec-num">5</span> Control Descriptions</h2>
+            <p>Click any cell in the left-hand Control Descriptions table to assign standard IOF symbols across columns A–H:</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Column</th><th>Meaning</th><th>Usage</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>A</strong></td><td>Control Number</td><td>Start triangle, sequence number, or code/order for free controls.</td></tr>
+                  <tr><td><strong>B</strong></td><td>Control Code</td><td>Physical control code (e.g., <code>31</code>, <code>145</code>).</td></tr>
+                  <tr><td><strong>C</strong></td><td>Which Feature</td><td>Qualifier such as North, Upper, Between, etc.</td></tr>
+                  <tr><td><strong>D</strong></td><td>Feature</td><td>Primary terrain or man-made feature symbol.</td></tr>
+                  <tr><td><strong>E</strong></td><td>Appearance / Second Feature</td><td>Shape/state modifier or intersecting feature.</td></tr>
+                  <tr><td><strong>F</strong></td><td>Dimensions / Combination</td><td>Feature dimensions (e.g., <code>3m</code>) or junction/crossing symbol.</td></tr>
+                  <tr><td><strong>G</strong></td><td>Location of Flag</td><td>Exact placement on feature (e.g., East corner, Inside, Top).</td></tr>
+                  <tr><td><strong>H</strong></td><td>Other Information</td><td>First aid, water, manned/radio control, etc.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Insert custom divider lines or notes via <span class="menu-path">Item → Text Line...</span>, and customize wording via <span class="menu-path">Event → Customize Description Text...</span>. Team courses automatically append a <code>Free Controls (N)</code> section at the bottom of the sheet.</p>
+          </section>
+
+          <section class="card" id="en--view-and-reports" data-section="view-and-reports">
+            <h2 class="sec-title"><span class="sec-num">6</span> View Navigation &amp; Reports</h2>
+            <h3 id="en--view-navigation" data-section="view-navigation">Zoom, Quality &amp; Course Overlay</h3>
+            <ul>
+              <li><strong>Zoom &amp; Fit:</strong> <span class="menu-path">View → Zoom</span>, mouse wheel, <kbd>F2</kbd> (Entire Course), <kbd>F3</kbd> (Entire Map).</li>
+              <li><strong>Map Intensity &amp; Quality:</strong> Dim the base map via <span class="menu-path">View → Map Intensity</span> or toggle Low/High rendering quality under <span class="menu-path">View → Map Quality</span>.</li>
+              <li><strong>Overlay Other Courses:</strong> Press <kbd>F5</kbd> (<span class="menu-path">View → Other Courses...</span>) to overlay reference courses in distinct colors; press <kbd>Shift</kbd>+<kbd>F5</kbd> to clear.</li>
+            </ul>
+
+            <h3 id="en--reports" data-section="reports">Summary &amp; Audit Reports</h3>
+            <p>Open the <span class="menu-path">Reports</span> menu for <strong>Course Summary</strong>, <strong>Event Audit</strong> (detecting unused controls, duplicate codes, missing descriptions, out-of-bounds items), <strong>Leg Lengths</strong>, <strong>Control Cross-reference</strong>, and <strong>Control and Leg Load</strong> (paired with <span class="menu-path">Reports → Competitor Load...</span>).</p>
+          </section>
+
+          <section class="card" id="en--print-and-export" data-section="print-and-export">
+            <h2 class="sec-title"><span class="sec-num">7</span> Printing &amp; Exporting</h2>
+            <h3 id="en--printing" data-section="printing">Printing &amp; Punch Cards</h3>
+            <p>Define print boundaries via <span class="menu-path">File → Set Print Area</span> (for All Courses, This Course, or This Part Only), then print via <span class="menu-path">Print Courses...</span>, <span class="menu-path">Print Descriptions...</span> (<kbd>Ctrl</kbd>+<kbd>P</kbd>), or <span class="menu-path">Print Punch Cards...</span> (with customizable grid layout).</p>
+
+            <h3 id="en--export-pdf" data-section="export-pdf">Create PDFs</h3>
+            <p>Generate print-ready PDFs under <span class="menu-path">File → Create PDFs</span> for Courses, Descriptions, or Punch Cards, protected by XPen's automatic CJK font fallback embedding.</p>
+
+            <h3 id="en--export-other" data-section="export-other">OCAD / Images / XML / GPX / KML &amp; Route Replay</h3>
+            <ul>
+              <li><strong>Create OCAD Files:</strong> Export combined <code>.ocd</code> / <code>.omap</code> / <code>.xmap</code> files.</li>
+              <li><strong>Create Image Files:</strong> Export PNG, JPEG, GIF, or TIFF at custom DPI.</li>
+              <li><strong>Create Data Interchange File (IOF XML):</strong> Export IOF XML v2.0.3 or v3.0 including team free controls and relay team assignments.</li>
+              <li><strong>Create GPX / KML Files:</strong> Export waypoints for GPS field checking or KML overlays for georeferenced maps.</li>
+              <li><strong>RouteGadget &amp; Route Review (Livelox):</strong> Export ready-to-upload packages for post-race route analysis.</li>
+            </ul>
+          </section>
+
+          <section class="card" id="en--shortcuts" data-section="shortcuts">
+            <h2 class="sec-title"><span class="sec-num">8</span> Shortcuts &amp; Mouse Reference</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Shortcut / Mouse Action</th><th>Action</th><th>Context</th></tr></thead>
+                <tbody>
+                  <tr><td><kbd>Shift</kbd> + Left-Click Map</td><td><strong>Place Free Control</strong> (release for mandatory control)</td><td>Team course Add Control mode</td></tr>
+                  <tr><td>Right-Click Drag</td><td>Pan map canvas</td><td>Any mode</td></tr>
+                  <tr><td>Mouse Wheel</td><td>Zoom in / out</td><td>Any mode</td></tr>
+                  <tr><td><kbd>Ctrl</kbd> + <kbd>O</kbd> / <kbd>S</kbd> / <kbd>P</kbd></td><td>Open / Save / Print Descriptions</td><td>Global</td></tr>
+                  <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Y</kbd></td><td>Undo / Redo</td><td>Global</td></tr>
+                  <tr><td><kbd>Ctrl</kbd> + <kbd>A</kbd></td><td>Enter Add Control mode</td><td>Editing</td></tr>
+                  <tr><td><kbd>Ctrl</kbd> + <kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></td><td>Add Bend / Remove Bend</td><td>Editing</td></tr>
+                  <tr><td><kbd>Ctrl</kbd> + <kbd>G</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd></td><td>Add Gap / Remove Gap</td><td>Editing</td></tr>
+                  <tr><td><kbd>Del</kbd></td><td>Delete selected item or active course</td><td>Selection active</td></tr>
+                  <tr><td><kbd>F1</kbd></td><td>Open this XPen User Manual</td><td>Global</td></tr>
+                  <tr><td><kbd>F2</kbd> / <kbd>F3</kbd> / <kbd>F4</kbd></td><td>Entire Course / Entire Map / All Controls</td><td>Global</td></tr>
+                  <tr><td><kbd>F5</kbd> / <kbd>Shift</kbd>+<kbd>F5</kbd></td><td>Overlay Other Courses / Clear Overlay</td><td>Global</td></tr>
+                  <tr><td><kbd>Esc</kbd></td><td>Cancel active tool and return to selection mode</td><td>Tool active</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card" id="en--faq" data-section="faq">
+            <h2 class="sec-title"><span class="sec-num">9</span> FAQ &amp; Troubleshooting</h2>
+            <div class="faq-item">
+              <div class="faq-q">Q1: What should I do if XPen says the base map file cannot be found?</div>
+              <p class="faq-a">Event files only store a path to the map file. Obtain the matching <code>.ocd</code>, <code>.omap</code>, <code>.pdf</code>, or image file and browse to it when prompted.</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Q2: Why is "Control with Center Dot (1703)" not visible in the Add or Item menu?</div>
+              <p class="faq-a">Open <span class="menu-path">Event → IOF Standards</span> and select <strong>ISInOM</strong> as the map standard.</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Q3: Can I switch a Team control between Mandatory and Free without deleting it?</div>
+              <p class="faq-a">Yes. Select the control and use the toggle command under the <strong>Course</strong> menu to switch immediately.</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Q4: How do I handle "Missing Fonts" or "Non-Printable Objects" warnings during PDF export?</div>
+              <p class="faq-a">Install any custom fonts used inside the base map on Windows so PDF output matches accurately (CJK text in XPen items already has automatic fallback). Non-printable warnings simply notify you of objects outside the print area or non-printing helpers.</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Q5: How can I improve smoothness when editing huge raster maps?</div>
+              <p class="faq-a">In addition to XPen's bitmap pyramid cache architecture, set <span class="menu-path">View → Map Quality</span> to Low while editing, then switch back or export at full resolution.</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Q6: How do .xpen and .ppen files interoperate?</div>
+              <p class="faq-a">XPen reads and edits <code>.ppen</code> files and installs independently of Purple Pen. Note that Team free controls and ISInOM 1703 are XPen-specific enhancements.</p>
+            </div>
+          </section>
+
+          <section class="card" id="en--about-credits" data-section="about-credits">
+            <h2 class="sec-title"><span class="sec-num">10</span> About XPen, Versioning &amp; Update Checks</h2>
+            <p><strong>XPen</strong> (current release: <code>v1.0.0</code>) is free orienteering course-setting software derived from Peter Golde's open-source <strong>Purple Pen</strong> project (BSD license).</p>
+            <p><strong>Versioning &amp; Update Checks:</strong> Starting with <code>v1.0.0</code>, XPen uses Semantic Versioning (<code>vMajor.Minor.Patch</code>). XPen silently checks GitHub Releases on startup for newer <strong>stable</strong> releases only (ignoring prereleases and drafts), or can be checked manually anytime via <span class="menu-path">Help → Check for Updates...</span> with release notes, installer download, release page link, and Skip Version support.</p>
+            <p>XPen incorporates open-source libraries including PdfSharp, PdfiumViewer, SharpZipLib, Newtonsoft.Json, DotSpatial.Projections, and the Google Roboto font family.</p>
+            <div class="callout ok">
+              <span class="callout-title">Manual Revision History</span>
+              <ul>
+                <li><strong>2026-12-01:</strong> Adopted SemVer (<code>v1.0.0</code>) and stable-only GitHub Releases update checking (<span class="menu-path">Help → Check for Updates...</span>); documented PowerPoint-style in-place map text editing (transparent WYSIWYG editing, above-box floating format bar, default <code>pt</code> sizes, per-run formatting &amp; partial IOF-compliant CMYK colors, white outline, 4-corner natural word wrapping, <code>Enter</code>/click-away/<kbd>Esc</kbd> semantics, and automatic <code>XPen 2026</code> legacy text migration) and mixed-script PDF baseline alignment.</li>
+                <li><strong>2026-11-30:</strong> Completely rewrote the XPen User Manual as a self-contained offline HTML5 guide featuring the official XPen logo, trilingual support (Simplified Chinese, Traditional Chinese, English), full coverage of XPen's new capabilities, and complete dialog HelpTopic routing.</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+
+        <footer class="doc-footer">
+          <span id="footerLeft">XPen 使用手册（离线版）· 适用版本 v1.0.0</span>
+          <span id="footerRight">提示：按 / 可随时全文搜索，按 Ctrl+P 可打印或存为 PDF</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var TOPIC_MAP = {
+        "PurplePenWindow.htm": "welcome",
+        "Credits.htm": "about-credits",
+        "HelpAbout.htm": "about-credits",
+        "CourseAddCourse.htm": "course-management",
+        "CourseDuplicate.htm": "course-management",
+        "CourseProperties.htm": "course-management",
+        "CourseCourseOrder.htm": "course-management",
+        "CoursePartProperties.htm": "course-management",
+        "CourseCompetitorLoad.htm": "reports",
+        "CourseRelayTeamVariations.htm": "relay-variations",
+        "ItemAddVariation.htm": "relay-variations",
+        "VariationFixedBranches.htm": "relay-variations",
+        "ChooseVariations.htm": "relay-variations",
+        "AllControlsProperties.htm": "courses-and-controls",
+        "ControlsAutomaticNumbering.htm": "control-numbering",
+        "ControlsChangeCodes.htm": "control-numbering",
+        "ControlsPunchPatterns.htm": "control-numbering",
+        "ControlsCustomizeDescriptionText.htm": "descriptions",
+        "ItemAddTextLine.htm": "descriptions",
+        "EventMapFile.htm": "map-file",
+        "EventCustomizeCourseAppearance.htm": "course-appearance",
+        "EventMoveAllControls.htm": "event-tools",
+        "EventRemoveUnusedControls.htm": "event-tools",
+        "MovingSharedControl.htm": "editing-controls",
+        "EditAddText.htm": "special-items",
+        "ItemChangeText.htm": "special-items",
+        "EditAddLine.htm": "special-items",
+        "EditAddRectangle.htm": "special-items",
+        "EditAddEllipse.htm": "special-items",
+        "ItemChangeLineAppearance.htm": "special-items",
+        "EditAddTimedStart.htm": "special-items",
+        "EditChangeDisplayedCourses.htm": "special-items",
+        "FileSetProgramLanguage.htm": "settings-language",
+        "FilePrintCourses.htm": "printing",
+        "FilePrintDescriptions.htm": "printing",
+        "FilePrintPunchCards.htm": "printing",
+        "PunchCardLayout.htm": "printing",
+        "FileCreatePdfFiles.htm": "export-pdf",
+        "FileCreatePdfDescriptions.htm": "export-pdf",
+        "FileCreatePdfPunchCards.htm": "export-pdf",
+        "FileCreateOcadFiles.htm": "export-other",
+        "FileCreateImageFiles.htm": "export-other",
+        "FileCreateRouteGadget.htm": "export-other",
+        "GpsCreateGpxFile.htm": "export-other",
+        "ReportsCourseSummary.htm": "reports",
+        "ReportsControlCrossReference.htm": "reports",
+        "ReportsControlAndLegLoad.htm": "reports",
+        "ReportsLegLengths.htm": "reports",
+        "ReportsEventAudit.htm": "reports",
+        "MissingFontsDialog.htm": "faq",
+        "NonPrintableObjectsDialog.htm": "faq",
+        "ViewAdditionalCourses.htm": "view-navigation"
+      };
+
+      var UI_STRINGS = {
+        "zh-CN": {
+          docTitle: "XPen 使用手册 — 定向越野赛事线路设计软件",
+          brandTitle: "XPen 使用手册",
+          brandSub: "定向越野线路设计与排版工具",
+          versionPill: "适用版本：0.1.0 试验版",
+          mobileTitle: "XPen 使用手册",
+          menuToggle: "目录与搜索",
+          searchPlaceholder: "搜索功能、菜单或快捷键（按 / 聚焦）",
+          searchIdle: "输入关键词检索全手册",
+          searchHint: "<kbd>/</kbd> 搜索",
+          searchNone: "未找到匹配内容",
+          searchTry: "尝试更换关键词，如「自由点」「整理」「1703」「PDF」",
+          searchFoundPrefix: "找到 ",
+          searchFoundSuffix: " 处相关章节",
+          footerLeft: "XPen 使用手册（离线版）· 适用版本 0.1.0 试验版",
+          footerRight: "提示：按 / 可随时全文搜索本手册，按 Ctrl+P 可打印或存为 PDF"
+        },
+        "zh-TW": {
+          docTitle: "XPen 使用手冊 — 定向越野賽事賽程設計軟體",
+          brandTitle: "XPen 使用手冊",
+          brandSub: "定向越野賽程設計與排版工具",
+          versionPill: "適用版本：0.1.0 試驗版",
+          mobileTitle: "XPen 使用手冊",
+          menuToggle: "目錄與搜尋",
+          searchPlaceholder: "搜尋功能、選單或快速鍵（按 / 聚焦）",
+          searchIdle: "輸入關鍵詞檢索全手冊",
+          searchHint: "<kbd>/</kbd> 搜尋",
+          searchNone: "未找到符合的內容",
+          searchTry: "請嘗試更換關鍵詞，例如「自由點」「整理」「1703」「PDF」",
+          searchFoundPrefix: "找到 ",
+          searchFoundSuffix: " 處相關章節",
+          footerLeft: "XPen 使用手冊（離線版）· 適用版本 0.1.0 試驗版",
+          footerRight: "提示：按 / 可隨時全文搜尋本手冊，按 Ctrl+P 可列印或存成 PDF"
+        },
+        "en": {
+          docTitle: "XPen User Manual — Orienteering Course Setting Software",
+          brandTitle: "XPen User Manual",
+          brandSub: "Orienteering Course Setting & Layout",
+          versionPill: "Version: 0.1.0 Experimental",
+          mobileTitle: "XPen User Manual",
+          menuToggle: "Contents & Search",
+          searchPlaceholder: "Search features, menus, shortcuts (press /)",
+          searchIdle: "Type keywords to search manual",
+          searchHint: "<kbd>/</kbd> Search",
+          searchNone: "No matching sections found",
+          searchTry: "Try keywords like \"free control\", \"reorganize\", \"1703\", \"PDF\"",
+          searchFoundPrefix: "Found ",
+          searchFoundSuffix: " matching sections",
+          footerLeft: "XPen User Manual (Offline) · Version 0.1.0 Experimental",
+          footerRight: "Tip: Press / to search anywhere, Ctrl+P to print or save as PDF"
+        }
+      };
+
+      var sidebar = document.getElementById("sidebar");
+      var menuToggle = document.getElementById("menuToggle");
+      var searchInput = document.getElementById("searchInput");
+      var searchClear = document.getElementById("searchClear");
+      var searchStatus = document.getElementById("searchStatus");
+      var searchHint = document.getElementById("searchHint");
+      var searchResults = document.getElementById("searchResults");
+      var brandTitle = document.getElementById("brandTitle");
+      var brandSub = document.getElementById("brandSub");
+      var versionPill = document.getElementById("versionPill");
+      var mobileTitle = document.getElementById("mobileTitle");
+      var footerLeft = document.getElementById("footerLeft");
+      var footerRight = document.getElementById("footerRight");
+      var langButtons = Array.prototype.slice.call(document.querySelectorAll("[data-set-lang]"));
+      var langPanes = Array.prototype.slice.call(document.querySelectorAll(".lang-pane"));
+      var tocLangs = Array.prototype.slice.call(document.querySelectorAll(".toc-lang"));
+
+      var activeLang = "zh-CN";
+      var searchableBlocks = [];
+
+      function normalizeLang(raw) {
+        if (!raw) return null;
+        var s = String(raw).trim().toLowerCase();
+        if (s === "zh-tw" || s === "zh-hk" || s === "zh-mo" || s.indexOf("zh-hant") === 0) return "zh-TW";
+        if (s.indexOf("zh") === 0) return "zh-CN";
+        if (s.indexOf("en") === 0) return "en";
+        return null;
+      }
+
+      function detectInitialLang() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var qLang = normalizeLang(params.get("lang"));
+          if (qLang) return qLang;
+        } catch (e) {}
+
+        try {
+          var saved = normalizeLang(window.localStorage.getItem("xpen_manual_lang"));
+          if (saved) return saved;
+        } catch (e) {}
+
+        var navLang = normalizeLang(navigator.language || navigator.userLanguage);
+        return navLang || "zh-CN";
+      }
+
+      function getActivePane() {
+        return document.querySelector('.lang-pane[data-lang="' + activeLang + '"]');
+      }
+
+      function getCurrentVisibleSectionKey() {
+        var pane = getActivePane();
+        if (!pane) return "welcome";
+        var targets = Array.prototype.slice.call(pane.querySelectorAll("[data-section]"));
+        var current = targets.length ? targets[0].getAttribute("data-section") : "welcome";
+        for (var i = 0; i < targets.length; i++) {
+          if (targets[i].getBoundingClientRect().top <= 125) {
+            current = targets[i].getAttribute("data-section");
+          }
+        }
+        return current;
+      }
+
+      function buildSearchIndex() {
+        searchableBlocks = [];
+        var pane = getActivePane();
+        if (!pane) return;
+        pane.querySelectorAll("section.card[data-section]").forEach(function (sec) {
+          var secKey = sec.getAttribute("data-section");
+          var h2 = sec.querySelector("h2.sec-title");
+          if (h2) {
+            searchableBlocks.push({
+              sectionKey: secKey,
+              title: h2.textContent.replace(/\s+/g, " ").trim(),
+              text: sec.textContent.replace(/\s+/g, " ").trim()
+            });
+          }
+          sec.querySelectorAll("h3[data-section]").forEach(function (h3) {
+            var subKey = h3.getAttribute("data-section");
+            var snippetParts = [];
+            var sib = h3.nextElementSibling;
+            while (sib && sib.tagName !== "H3") {
+              snippetParts.push(sib.textContent);
+              sib = sib.nextElementSibling;
+            }
+            searchableBlocks.push({
+              sectionKey: subKey,
+              title: h3.textContent.replace(/\s+/g, " ").trim(),
+              text: (h3.textContent + " " + snippetParts.join(" ")).replace(/\s+/g, " ").trim()
+            });
+          });
+        });
+      }
+
+      function flashTarget(el) {
+        if (!el) return;
+        document.querySelectorAll(".topic-flash").forEach(function (node) {
+          node.classList.remove("topic-flash");
+        });
+        el.classList.add("topic-flash");
+        window.setTimeout(function () {
+          el.classList.remove("topic-flash");
+        }, 1800);
+      }
+
+      function scrollToSection(sectionKey, shouldFlash, instant) {
+        var pane = getActivePane();
+        if (!pane || !sectionKey) return;
+        var target = pane.querySelector('[data-section="' + sectionKey.replace(/"/g, '\\"') + '"]');
+        if (target) {
+          target.scrollIntoView({ behavior: instant ? "auto" : "smooth", block: "start" });
+          if (shouldFlash) flashTarget(target);
+        }
+      }
+
+      function applyLanguage(lang, opts) {
+        opts = opts || {};
+        var normalized = normalizeLang(lang) || "zh-CN";
+        var keepKey = opts.preservePosition ? getCurrentVisibleSectionKey() : null;
+
+        activeLang = normalized;
+        document.documentElement.lang = normalized;
+
+        var ui = UI_STRINGS[normalized];
+        document.title = ui.docTitle;
+        brandTitle.textContent = ui.brandTitle;
+        brandSub.textContent = ui.brandSub;
+        versionPill.textContent = ui.versionPill;
+        mobileTitle.textContent = ui.mobileTitle;
+        menuToggle.textContent = ui.menuToggle;
+        searchInput.placeholder = ui.searchPlaceholder;
+        searchHint.innerHTML = ui.searchHint;
+        footerLeft.textContent = ui.footerLeft;
+        footerRight.textContent = ui.footerRight;
+
+        langButtons.forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-set-lang") === normalized);
+        });
+        langPanes.forEach(function (pane) {
+          pane.classList.toggle("active", pane.getAttribute("data-lang") === normalized);
+        });
+        tocLangs.forEach(function (toc) {
+          toc.classList.toggle("active", toc.getAttribute("data-lang") === normalized);
+        });
+
+        if (opts.persist) {
+          try {
+            window.localStorage.setItem("xpen_manual_lang", normalized);
+          } catch (e) {}
+        }
+
+        buildSearchIndex();
+        runSearch();
+        updateScrollSpy();
+
+        if (keepKey) {
+          scrollToSection(keepKey, false, true);
+        }
+      }
+
+      function routeHash() {
+        var raw = (window.location.hash || "").replace(/^#/, "");
+        if (!raw) return;
+        var decoded;
+        try {
+          decoded = decodeURIComponent(raw);
+        } catch (e) {
+          decoded = raw;
+        }
+        var logicalId = TOPIC_MAP[decoded] || decoded;
+        scrollToSection(logicalId, true, false);
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      function runSearch() {
+        var ui = UI_STRINGS[activeLang];
+        var q = searchInput.value.trim();
+        searchClear.style.display = q ? "block" : "none";
+        if (!q) {
+          searchResults.classList.remove("open");
+          searchResults.innerHTML = "";
+          searchStatus.textContent = ui.searchIdle;
+          return;
+        }
+
+        var lower = q.toLowerCase();
+        var matches = [];
+        searchableBlocks.forEach(function (blk) {
+          var idx = blk.text.toLowerCase().indexOf(lower);
+          var titleIdx = blk.title.toLowerCase().indexOf(lower);
+          if (idx !== -1 || titleIdx !== -1) {
+            var pos = titleIdx !== -1 ? 0 : Math.max(0, idx - 18);
+            var rawSnippet = blk.text.slice(pos, pos + 72);
+            if (pos > 0) rawSnippet = "…" + rawSnippet;
+            if (pos + 72 < blk.text.length) rawSnippet += "…";
+            matches.push({
+              sectionKey: blk.sectionKey,
+              title: blk.title,
+              snippet: rawSnippet,
+              score: titleIdx !== -1 ? 2 : 1
+            });
+          }
+        });
+
+        matches.sort(function (a, b) { return b.score - a.score; });
+
+        if (matches.length === 0) {
+          searchStatus.textContent = ui.searchNone;
+          searchResults.innerHTML = '<div class="search-result-item"><span class="search-result-snippet">' + escapeHtml(ui.searchTry) + '</span></div>';
+          searchResults.classList.add("open");
+          return;
+        }
+
+        searchStatus.textContent = ui.searchFoundPrefix + matches.length + ui.searchFoundSuffix;
+        var re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
+        searchResults.innerHTML = matches.slice(0, 12).map(function (m) {
+          var safeTitle = escapeHtml(m.title).replace(re, '<mark class="hl">$1</mark>');
+          var safeSnip = escapeHtml(m.snippet).replace(re, '<mark class="hl">$1</mark>');
+          return '<a class="search-result-item" href="#' + encodeURIComponent(m.sectionKey) + '" data-target="' + escapeHtml(m.sectionKey) + '">' +
+            '<span class="search-result-title">' + safeTitle + '</span>' +
+            '<span class="search-result-snippet">' + safeSnip + '</span></a>';
+        }).join("");
+        searchResults.classList.add("open");
+
+        searchResults.querySelectorAll("a[data-target]").forEach(function (a) {
+          a.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            var key = a.getAttribute("data-target");
+            scrollToSection(key, true, false);
+            if (window.innerWidth <= 960) sidebar.classList.remove("open");
+          });
+        });
+      }
+
+      function updateScrollSpy() {
+        var pane = getActivePane();
+        var activeToc = document.querySelector('.toc-lang[data-lang="' + activeLang + '"]');
+        if (!pane || !activeToc) return;
+        var targets = Array.prototype.slice.call(pane.querySelectorAll("section.card[data-section], h3[data-section]"));
+        var currentKey = targets.length ? targets[0].getAttribute("data-section") : "";
+        for (var i = 0; i < targets.length; i++) {
+          if (targets[i].getBoundingClientRect().top <= 125) {
+            currentKey = targets[i].getAttribute("data-section");
+          }
+        }
+        activeToc.querySelectorAll("a[data-target]").forEach(function (link) {
+          link.classList.toggle("active", link.getAttribute("data-target") === currentKey);
+        });
+      }
+
+      if (menuToggle) {
+        menuToggle.addEventListener("click", function () {
+          sidebar.classList.toggle("open");
+        });
+      }
+
+      document.querySelectorAll("#tocNav a[data-target]").forEach(function (link) {
+        link.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          var key = link.getAttribute("data-target");
+          scrollToSection(key, false, false);
+          try {
+            window.history.replaceState(null, "", window.location.pathname + window.location.search + "#" + key);
+          } catch (e) {}
+          if (window.innerWidth <= 960) sidebar.classList.remove("open");
+        });
+      });
+
+      langButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLanguage(btn.getAttribute("data-set-lang"), { persist: true, preservePosition: true });
+        });
+      });
+
+      searchInput.addEventListener("input", runSearch);
+      searchClear.addEventListener("click", function () {
+        searchInput.value = "";
+        runSearch();
+        searchInput.focus();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "/" && document.activeElement !== searchInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        } else if (e.key === "Escape" && document.activeElement === searchInput) {
+          searchInput.value = "";
+          runSearch();
+          searchInput.blur();
+        }
+      });
+
+      window.addEventListener("hashchange", routeHash);
+
+      var scrollTimer = null;
+      window.addEventListener("scroll", function () {
+        if (scrollTimer) return;
+        scrollTimer = window.requestAnimationFrame(function () {
+          scrollTimer = null;
+          updateScrollSpy();
+        });
+      }, { passive: true });
+
+      applyLanguage(detectInitialLang(), { persist: false, preservePosition: false });
+      if (window.location.hash) {
+        window.setTimeout(routeHash, 50);
+      }
+    })();
+  </script>
+</body>
+</html>

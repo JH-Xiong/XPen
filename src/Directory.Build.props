@@ -1,0 +1,10 @@
+<Project>
+  <!-- net48 resx files still embed images. The .NET 10 SDK refuses those unless
+       resources are preserialized and System.Resources.Extensions is referenced. -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net48'">
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <PackageReference Include="System.Resources.Extensions" />
+  </ItemGroup>
+</Project>

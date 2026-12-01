@@ -1,0 +1,610 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CtrlZ" xml:space="preserve">
+    <value>Ctrl+Z</value>
+  </data>
+  <data name="CtrlY" xml:space="preserve">
+    <value>Ctrl+Y</value>
+  </data>
+  <data name="Esc" xml:space="preserve">
+    <value>Esc</value>
+  </data>
+  <data name="AppTitle" xml:space="preserve">
+    <value>XPen</value>
+  </data>
+  <data name="NoSymbol" xml:space="preserve">
+    <value>No hay símbolo</value>
+  </data>
+  <data name="AllControls" xml:space="preserve">
+    <value>Mapa maestro</value>
+  </data>
+  <data name="CannotLoadFile" xml:space="preserve">
+    <value>No se puede cargar «{0}» por la siguiente razón:</value>
+  </data>
+  <data name="CannotSaveFile" xml:space="preserve">
+    <value>No se puede guardar «{0}» por la siguiente razón:</value>
+  </data>
+  <data name="CannotLoadMapFile" xml:space="preserve">
+    <value>No se puede cargar el archivo de mapa «{0}» por la siguiente razón:</value>
+  </data>
+  <data name="CannotReadImageFile" xml:space="preserve">
+    <value>No se puede leer el archivo de imagen «{0}».</value>
+  </data>
+  <data name="CannotPrint" xml:space="preserve">
+    <value>No se puede imprimir «{0}» por la siguiente razón:</value>
+  </data>
+  <data name="CannotCreateFile" xml:space="preserve">
+    <value>No se puede crear «{0}» por la siguiente razón:</value>
+  </data>
+  <data name="CannotCreateDirectory" xml:space="preserve">
+    <value>No se puede crear la carpeta «{0}» por la siguiente razón:</value>
+  </data>
+  <data name="CannotReadMap" xml:space="preserve">
+    <value>No se puede leer el archivo de mapa por la siguiente razón: «{0}» Usar Optimizar/Reparar y guardando de nuevo en OCAD puede arreglar algún problema.</value>
+  </data>
+  <data name="CannotCreateOcadFiles" xml:space="preserve">
+    <value>No se pueden crear los archivos OCAD por las siguientes razones:</value>
+  </data>
+  <data name="SaveChanges" xml:space="preserve">
+    <value>¿Desea guardar los cambios realizados en «{0}»?</value>
+  </data>
+  <data name="FileAlreadyExists" xml:space="preserve">
+    <value>El archivo «{0}» ya existe en la carpeta especificada. Pulse el botón «Atrás» y elija otra carpeta u otro título de evento.</value>
+  </data>
+  <data name="CodeInUse" xml:space="preserve">
+    <value>El código de control «{0}» ya se usa en otro control.</value>
+  </data>
+  <data name="BadScore" xml:space="preserve">
+    <value>Los puntos para un control deben ser un número entero entre 1-999.</value>
+  </data>
+  <data name="BadClimb" xml:space="preserve">
+    <value>El desnivel del recorrido debe ser un número entre 0-9999, o nulo.</value>
+  </data>
+  <data name="BadLoad" xml:space="preserve">
+    <value>La densidad de corredores para un recorrido debe ser un entero de 0-999999, o blanco.</value>
+  </data>
+  <data name="UndoWithShortcut" xml:space="preserve">
+    <value>&amp;Deshacer</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Deshacer</value>
+  </data>
+  <data name="RedoWithShortcut" xml:space="preserve">
+    <value>&amp;Rehacer</value>
+  </data>
+  <data name="Redo" xml:space="preserve">
+    <value>Rehacer</value>
+  </data>
+  <data name="ClearSelectionWithShortcut" xml:space="preserve">
+    <value>&amp;Borrar selección</value>
+  </data>
+  <data name="CancelOperationWithShortcut" xml:space="preserve">
+    <value>&amp;Cancelar operación</value>
+  </data>
+  <data name="CancelOperation" xml:space="preserve">
+    <value>Cancelar operación</value>
+  </data>
+  <data name="EnterScore" xml:space="preserve">
+    <value>Introducir nueva puntuación</value>
+  </data>
+  <data name="EnterCode" xml:space="preserve">
+    <value>Introducir nuevo código</value>
+  </data>
+  <data name="EnterDimensions" xml:space="preserve">
+    <value>Introduce el tamaño del elemento
+Utiliza / para la altura en pendiente
+Utiliza | para separar dos características</value>
+  </data>
+  <data name="EnterEventTitle" xml:space="preserve">
+    <value>Entre nuevo título de evento
+Use | para separar líneas
+(afecta todos los recorridos)</value>
+  </data>
+  <data name="EnterSecondaryTitle" xml:space="preserve">
+    <value>Entre nuevo título secundario
+Use | para separar líneas</value>
+  </data>
+  <data name="EnterCourseName" xml:space="preserve">
+    <value>Introducir el nombre del nuevo recorrido</value>
+  </data>
+  <data name="EnterClimb" xml:space="preserve">
+    <value>Introducir el desnivel en metros</value>
+  </data>
+  <data name="EnterSymbolText" xml:space="preserve">
+    <value>Introduce el significado del nuevo símbolo
+(afecta a todos los recorridos)</value>
+  </data>
+  <data name="EnterTextLine" xml:space="preserve">
+    <value>Introduce el nuevo texto
+Use | para separar líneas</value>
+  </data>
+  <data name="DeleteMultipleControlsFromControlsCollection" xml:space="preserve">
+    <value>Los controles {0} no se usan en ningún recorrido. ¿Quieres borrarlos del mapa de controles maestro?</value>
+  </data>
+  <data name="DeleteControlFromControlsCollection" xml:space="preserve">
+    <value>El control {0} no se usa en ningún recorrido. ¿Quieres borrarlo del mapa de controles maestro?</value>
+  </data>
+  <data name="DeleteControlFromAllControls" xml:space="preserve">
+    <value>Los controles {0} están en uso en alguno de los siguientes recorridos: {1}. ¿Quieres borrarlos de todas maneras?</value>
+  </data>
+  <data name="CodeBadLength" xml:space="preserve">
+    <value>El código del control debe tener entre una y tres letras o números.</value>
+  </data>
+  <data name="CodeContainsSpace" xml:space="preserve">
+    <value>Un código de control no puede tener espacios.</value>
+  </data>
+  <data name="CodeBeginsWithZero" xml:space="preserve">
+    <value>Un código de control no puede empezar con cero.</value>
+  </data>
+  <data name="CodeCouldBeUpsideDown" xml:space="preserve">
+    <value>El código de control no debe confundirse con otro si se ve boca abajo.</value>
+  </data>
+  <data name="DuplicateCode" xml:space="preserve">
+    <value>El código «{0}» se usa más de una vez.</value>
+  </data>
+  <data name="BadScale" xml:space="preserve">
+    <value>La escala de impresión debe ser un número entre 100 y 100.000.</value>
+  </data>
+  <data name="CoursePropertiesTitle" xml:space="preserve">
+    <value>Propiedades de recorridos</value>
+  </data>
+  <data name="Landscape" xml:space="preserve">
+    <value>Apaisado</value>
+  </data>
+  <data name="Portrait" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="PageTooSmall" xml:space="preserve">
+    <value>El tamaño de la página es muy pequeño para imprimir una descripción.</value>
+  </data>
+  <data name="VersionLabel" xml:space="preserve">
+    <value>Versión {0}</value>
+  </data>
+  <data name="NewerVersionAvailable" xml:space="preserve">
+    <value>La versión {0} de XPen está disponible para su descarga (Está utilizando la versión {1}).
+
+¿Desea descargar e instalar la última versión?</value>
+  </data>
+  <data name="HelpFileNotFound" xml:space="preserve">
+    <value>El archivo de ayuda «{0}» no se puede abrir.</value>
+  </data>
+  <data name="Zoom" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="MissingMapFile" xml:space="preserve">
+    <value>No se puede encontrar el archivo del mapa «{0}» .
+
+Probablemente, el archivo ha sido movido o borrado, o el archivo de XPen ha sido movido (posiblemente a otro ordenador). El archivo del mapa tiene que estar disponible siempre que se abra un evento. Si ha recibido o enviado el archivo de un evento XPen a otra persona, asegúrese de que le envía también el archivo del mapa.
+
+Presione Aceptar, e intente encontrar una copia del mapa en su ordenador.</value>
+  </data>
+  <data name="NoUnusedControls" xml:space="preserve">
+    <value>Todos los controles se usan en algún recorrido.</value>
+  </data>
+  <data name="FinishButtonText" xml:space="preserve">
+    <value>&amp;Meta</value>
+  </data>
+  <data name="NextButtonText" xml:space="preserve">
+    <value>&amp;Siguiente &gt;</value>
+  </data>
+  <data name="Control_Code" xml:space="preserve">
+    <value>Control {0}</value>
+  </data>
+  <data name="Finish" xml:space="preserve">
+    <value>Meta</value>
+  </data>
+  <data name="Finish_Short" xml:space="preserve">
+    <value>F</value>
+  </data>
+  <data name="MandCrossing_Long" xml:space="preserve">
+    <value>Punto de paso obligatorio</value>
+  </data>
+  <data name="MandCrossing_Medium" xml:space="preserve">
+    <value>Cruce</value>
+  </data>
+  <data name="MandCrossing_Short" xml:space="preserve">
+    <value>C</value>
+  </data>
+  <data name="Margins_All" xml:space="preserve">
+    <value>Todo: {0}</value>
+  </data>
+  <data name="Margins_LRTB" xml:space="preserve">
+    <value>Izquierda: {0}, Derecha: {1}, Arriba: {2}, Abajo: {3}</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Salida</value>
+  </data>
+  <data name="Start_Short" xml:space="preserve">
+    <value>I</value>
+  </data>
+  <data name="Version_Alpha" xml:space="preserve">
+    <value>Alfa {0}</value>
+  </data>
+  <data name="Version_Beta" xml:space="preserve">
+    <value>Beta {0}</value>
+  </data>
+  <data name="Version_RC" xml:space="preserve">
+    <value>RC {0}</value>
+  </data>
+  <data name="Plural" xml:space="preserve">
+    <value>plural</value>
+  </data>
+  <data name="Singular" xml:space="preserve">
+    <value>singular</value>
+  </data>
+  <data name="RequireStar" xml:space="preserve">
+    <value>Para modificar un texto necesita poner «*» para indicar donde está el objeto que va a ser modificado.</value>
+  </data>
+  <data name="AppSubtitle" xml:space="preserve">
+    <value>trazado de recorridos para orientación</value>
+  </data>
+  <data name="AddTextSpecialExplanation" xml:space="preserve">
+    <value>Introduce el texto que quieres poner en el mapa. Después de pulsar Aceptar, mueve el ratón hacia el lugar donde quieres ubicar el texto.</value>
+  </data>
+  <data name="AddTextSpecialTitle" xml:space="preserve">
+    <value>Añadir texto</value>
+  </data>
+  <data name="ChangeTextSpecialExplanation" xml:space="preserve">
+    <value>Introduce el nuevo texto</value>
+  </data>
+  <data name="ChangeTextTitle" xml:space="preserve">
+    <value>Cambiar texto</value>
+  </data>
+  <data name="MapFileChanged" xml:space="preserve">
+    <value>Otro programa ha cambiado el archivo del mapa «{0}». XPen va a cargar de nuevo el mapa.</value>
+  </data>
+  <data name="ChangeDescriptionLanguage" xml:space="preserve">
+    <value>El evento actual tiene descripciones de controles textuales en {0}. ¿Quieres cambiar el idioma de la descripción de controles a {1}?</value>
+  </data>
+  <data name="OpenLastEvent" xml:space="preserve">
+    <value>Abrir «{0}»</value>
+  </data>
+  <data name="ClosePPBeforeLoadingOCAD" xml:space="preserve">
+    <value>XPen debe cerrarse antes de leer los archivos OCAD creados.</value>
+  </data>
+  <data name="NoCoursesSelected" xml:space="preserve">
+    <value>No se han seleccionado recorridos para imprimir.</value>
+  </data>
+  <data name="MapExchange_Long" xml:space="preserve">
+    <value>Intercambio de mapas</value>
+  </data>
+  <data name="MapExchange_Medium" xml:space="preserve">
+    <value>Intercambio</value>
+  </data>
+  <data name="MapExchange_Short" xml:space="preserve">
+    <value>IM</value>
+  </data>
+  <data name="PartN" xml:space="preserve">
+    <value>Sección {0}</value>
+  </data>
+  <data name="AllParts" xml:space="preserve">
+    <value>Todas las secciones</value>
+  </data>
+  <data name="PartXOfY" xml:space="preserve">
+    <value>Sección {0} (de {1})</value>
+  </data>
+  <data name="CrashCancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="CrashEmail" xml:space="preserve">
+    <value>Contact Email</value>
+  </data>
+  <data name="CrashIntro" xml:space="preserve">
+    <value>Ha ocurrido un error. Para ayudarnos a corregir el problema indique su dirección de correo electrónico e información adicional, y envíenos un informe de error.</value>
+  </data>
+  <data name="CrashMessage" xml:space="preserve">
+    <value>Por favor, indíquenos lo que estaba haciendo en el programa para ayudarnos a corregir el problema</value>
+  </data>
+  <data name="CrashSave" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="CrashSend" xml:space="preserve">
+    <value>Enviar el informe</value>
+  </data>
+  <data name="PdfConverterNotFound" xml:space="preserve">
+    <value>No se ha encontrado PdfConverter.exe not</value>
+  </data>
+  <data name="PdfConversionFailed" xml:space="preserve">
+    <value>Pdfium PDF converter no ha podido leer el archivo PDF correctamente</value>
+  </data>
+  <data name="PdfResultNotReadable" xml:space="preserve">
+    <value>No se ha podido leer el resultado de la conversión a PDF del archivo «{0}».</value>
+  </data>
+  <data name="CannotCreatePdfs" xml:space="preserve">
+    <value>No se pueden crear PDF por el siguiente motivo:</value>
+  </data>
+  <data name="UserDefined" xml:space="preserve">
+    <value>Definido por el usuario</value>
+  </data>
+  <data name="PdfMapSize" xml:space="preserve">
+    <value>Tamaño de mapa a partir del PDF</value>
+  </data>
+  <data name="CancelledByUser" xml:space="preserve">
+    <value>Cancelado por el usuario</value>
+  </data>
+  <data name="CreatingFile" xml:space="preserve">
+    <value>Creando {0}...</value>
+  </data>
+  <data name="PrintingPage" xml:space="preserve">
+    <value>Imprimiendo la página {0} (de {1})</value>
+  </data>
+  <data name="MapFileDeleted" xml:space="preserve">
+    <value>Se ha borrado el archivo de mapa «{0}». Intente restaurarlo y pulse Aceptar.</value>
+  </data>
+  <data name="BadDotNetFramework" xml:space="preserve">
+    <value>Parece que el framework .NET del ordenador no está correctamente instalado. Visite http://microsoft.com/net e instale la última versión para sistema operativo Windows.</value>
+  </data>
+  <data name="Black" xml:space="preserve">
+    <value>Negro</value>
+  </data>
+  <data name="ChooseOtherColor" xml:space="preserve">
+    <value>Elegir color...</value>
+  </data>
+  <data name="CustomColor" xml:space="preserve">
+    <value>Color personalizado</value>
+  </data>
+  <data name="DarkBlue" xml:space="preserve">
+    <value>Azul oscuro</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>Verde</value>
+  </data>
+  <data name="LightBlue" xml:space="preserve">
+    <value>Azul claro</value>
+  </data>
+  <data name="Purple" xml:space="preserve">
+    <value>Morado</value>
+  </data>
+  <data name="Red" xml:space="preserve">
+    <value>Rojo</value>
+  </data>
+  <data name="Yellow" xml:space="preserve">
+    <value>Amarillo</value>
+  </data>
+  <data name="AddLineExplanation" xml:space="preserve">
+    <value>Elija la apariencia de la línea. Tras pulsar en Aceptar, arrastre el ratón para dibujar segmentos en el lugar deseado.</value>
+  </data>
+  <data name="AddLineTitle" xml:space="preserve">
+    <value>Añadir línea</value>
+  </data>
+  <data name="AddRectangleExplanation" xml:space="preserve">
+    <value>Elija la apariencia del rectángulo Tras pulsar en Aceptar, arrastre el ratón para dibujar el rectángulo en el lugar deseado.</value>
+  </data>
+  <data name="AddRectangleTitle" xml:space="preserve">
+    <value>Añadir rectángulo</value>
+  </data>
+  <data name="ChangeLineAppearanceExplanation" xml:space="preserve">
+    <value>Cambia el aspecto de la línea o del rectángulo</value>
+  </data>
+  <data name="ChangeLineAppearanceTitle" xml:space="preserve">
+    <value>Cambiar el aspecto de la línea</value>
+  </data>
+  <data name="GpxMustBeOcadMap" xml:space="preserve">
+    <value>El archivo de mapa debe ser un OCAD para usar archivos GPX.</value>
+  </data>
+  <data name="GpxMustHaveCoordSystem" xml:space="preserve">
+    <value>El archivo OCAD debe tener un sistema de coordenadas definido para usar archivos GPX.</value>
+  </data>
+  <data name="GpxMustHaveRealWorldCoord" xml:space="preserve">
+    <value>El archivo OCAD debe tener definidas coordenadas reales para usar archivos GPX.</value>
+  </data>
+  <data name="GpxReprojectFailure" xml:space="preserve">
+    <value>No se ha podido volver a proyectar el punto. O el sistema de coordenadas o las coordenadas reales del mapa OCAD están mal.</value>
+  </data>
+  <data name="GpxUnsupportedCoordSystem" xml:space="preserve">
+    <value>El archivo OCAD usa un sistema de coordenadas no admitido por XPen.</value>
+  </data>
+  <data name="AutomaticLength" xml:space="preserve">
+    <value>Automático</value>
+  </data>
+  <data name="BadLength" xml:space="preserve">
+    <value>La longitud de un recorrido debe ser un número entre 0.1 - 99.9, o estar en blanco para que se calcule automaticamente.</value>
+  </data>
+  <data name="DuplicateCourseTitle" xml:space="preserve">
+    <value>Duplicar el recorrido</value>
+  </data>
+  <data name="EnterLength" xml:space="preserve">
+    <value>Indique la longitud en km, o déjela en banco para calcularla automáticamente.</value>
+  </data>
+  <data name="PausePrinting" xml:space="preserve">
+    <value>Se ha impreso «{0}». Pulse Aceptar para comenzó a imprimir «{1}».</value>
+  </data>
+  <data name="OCAD" xml:space="preserve">
+    <value>OCAD</value>
+  </data>
+  <data name="OpenOrienteeringMapper" xml:space="preserve">
+    <value>OOM</value>
+  </data>
+  <data name="AllVariations" xml:space="preserve">
+    <value>Todas las variantes</value>
+  </data>
+  <data name="ForkSummary" xml:space="preserve">
+    <value>Adecuado para uso en relevos con {0} participantes por equipo.</value>
+  </data>
+  <data name="LoopSummary" xml:space="preserve">
+    <value>El control central del bucle se visitará {0} veces. Hay {1} formas posibles derecorrer los bucles.</value>
+  </data>
+  <data name="CantRearrangeSplitControl" xml:space="preserve">
+    <value>Los controles donde empiece una bifurcación o un bucle no pueden arrastrarse a otro lugar del recorrido.</value>
+  </data>
+  <data name="TooManyVariations" xml:space="preserve">
+    <value>Hai demasiadas variantes en este recorrido. La cantidad está limitada a {0}.</value>
+  </data>
+  <data name="CannotAddVariation" xml:space="preserve">
+    <value>Non se pudo añadir la variante.</value>
+  </data>
+  <data name="VariationAlreadyExists" xml:space="preserve">
+    <value>Ya existe una variante en este control.</value>
+  </data>
+  <data name="VariationMustSelectControl" xml:space="preserve">
+    <value>Debe elegir un control o tramo para añadir una variante.</value>
+  </data>
+  <data name="VariationNotFinish" xml:space="preserve">
+    <value>No se puede añadir una variante en un control de meta.</value>
+  </data>
+  <data name="VariationNotInAllControls" xml:space="preserve">
+    <value>No se puede añadir una variante en la vista de mapa maestro.</value>
+  </data>
+  <data name="VariationNotInScoreCourse" xml:space="preserve">
+    <value>No se puede añadir una variante a un recorrido en score.</value>
+  </data>
+  <data name="VariationNotLastControl" xml:space="preserve">
+    <value>No se puede añadir una variante al último control. Añada antes un control meta.</value>
+  </data>
+  <data name="BadLegNumber" xml:space="preserve">
+    <value>«{0}» no es un número de tramo válido para la rama «{1}»</value>
+  </data>
+  <data name="LegNotAssigned" xml:space="preserve">
+    <value>El tramo {0} debería asignarse a una de las ramas {1}</value>
+  </data>
+  <data name="LegUsedTwice" xml:space="preserve">
+    <value>El tramo {0} está asignado a las ramas «{1}» y «{2}»</value>
+  </data>
+  <data name="CannotReadMapOOM" xml:space="preserve">
+    <value>No se ha podido leer el mapa por el siguiente motivo: «{0}» Abrir y volver a guardar el mapa con la última versión de OpenOrienteering Mapper puede corregir problemas.</value>
+  </data>
+  <data name="MapIssue_Long" xml:space="preserve">
+    <value>Punto de inicio cronometrado</value>
+  </data>
+  <data name="MapIssue_Medium" xml:space="preserve">
+    <value>Punto de inicio cronometrado</value>
+  </data>
+  <data name="MapIssue_Short" xml:space="preserve">
+    <value>TS</value>
+  </data>
+  <data name="BaseMapHasVisibleTemplatesThatMayNotAppear" xml:space="preserve">
+    <value>El mapa OCAD subyacente tiene  archivos de plantilla visibles. En OCAD 8 y posteriores, estas plantillas pueden no aparecer debido a limitaciones en OCAD.</value>
+  </data>
+  <data name="ImagesMayAppearBadlyLayeredInOcad10Below" xml:space="preserve">
+    <value>Debido a limitaciones del formato de archivo OCAD (en OCAD 10 y posteriores), los objetos imagen aparecen bajo los recorridos y ocultan áreas en los archivos OCAD exportados. Compruebe los archivos OCAD para asegurarse de que las imágenes aparecen como se desea.</value>
+  </data>
+  <data name="CannotCreateImageFiles" xml:space="preserve">
+    <value>No se pueden crear archivos de imagen por el siguiente motivo:</value>
+  </data>
+  <data name="CreatePdf" xml:space="preserve">
+    <value>Crear PDF</value>
+  </data>
+  <data name="PdfFilter" xml:space="preserve">
+    <value>Archivo PDF|*.pdf</value>
+  </data>
+  <data name="LegAssignedOuterBranch" xml:space="preserve">
+    <value>El tramo {0} no alcanza la rama «{1}»: en una bifurcación que lo contiene se le ha asignado ir por otra ruta.</value>
+  </data>
+</root>

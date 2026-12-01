@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'PurplePen'">
+    <AssemblyName>XPen</AssemblyName>
+    <TargetName>XPen</TargetName>
+  </PropertyGroup>
+</Project>
