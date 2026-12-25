@@ -929,12 +929,12 @@ namespace PurplePen
                         using (Pen whitePen = new Pen(Color.White, outlinePx) { LineJoin = LineJoin.Round }) {
                             foreach (RichTextFragment frag in currentLayout.Fragments) {
                                 float emPx = TransformDistance(frag.EmHeight, xformWorldToPixel);
-                                if (emPx <= 0.1F) continue;
+                                if (emPx <= 0.1F || string.IsNullOrEmpty(frag.Text)) continue;
                                 PointF[] pts = { new PointF(topLeft.X + frag.Offset.X, topLeft.Y + frag.Offset.Y) };
                                 xformWorldToPixel.TransformPoints(pts);
-                                using (FontFamily ff = GdiplusFontLoader.CreateFontFamily(frag.FontName))
-                                using (GraphicsPath path = new GraphicsPath()) {
-                                    path.AddString(frag.Text, ff, (int)frag.Style, emPx, pts[0], format);
+                                using (Font f = GdiplusFontLoader.CreateFont(frag.FontName, emPx, frag.Style))
+                                using (GraphicsPath path = new GraphicsPath(FillMode.Winding)) {
+                                    path.AddString(frag.Text, f.FontFamily, (int)f.Style, f.Size, pts[0], format);
                                     try { g.DrawPath(whitePen, path); } catch { }
                                 }
                             }
@@ -943,13 +943,15 @@ namespace PurplePen
 
                     foreach (RichTextFragment frag in currentLayout.Fragments) {
                         float emPx = TransformDistance(frag.EmHeight, xformWorldToPixel);
-                        if (emPx <= 0.1F) continue;
+                        if (emPx <= 0.1F || string.IsNullOrEmpty(frag.Text)) continue;
                         PointF[] pts = { new PointF(topLeft.X + frag.Offset.X, topLeft.Y + frag.Offset.Y) };
                         xformWorldToPixel.TransformPoints(pts);
                         Color drawColor = ResolveColor(frag.Color, upperPurple, lowerPurple);
                         using (Font f = GdiplusFontLoader.CreateFont(frag.FontName, emPx, frag.Style))
-                        using (Brush br = new SolidBrush(drawColor)) {
-                            try { g.DrawString(frag.Text, f, br, pts[0], format); } catch { }
+                        using (Brush br = new SolidBrush(drawColor))
+                        using (GraphicsPath path = new GraphicsPath(FillMode.Winding)) {
+                            path.AddString(frag.Text, f.FontFamily, (int)f.Style, f.Size, pts[0], format);
+                            try { g.FillPath(br, path); } catch { }
                         }
                     }
                 }

@@ -519,9 +519,19 @@ namespace PurplePen.MapModel
         // Draw text with upper-left corner of text at the given locations.
         public void DrawText(string text, object fontKey, object brushKey, PointF upperLeft)
         {
-            // Occasonal GDI+ throws an exception if the font size is super small.
+            if (string.IsNullOrEmpty(text))
+                return;
+
+            // Use the same GraphicsPath path as DrawTextOutline so glyph fill and framing outline
+            // never separate due to GDI+ DrawString pixel-grid snapping at normal zoom levels.
+            Font gdiFont = GetFont(fontKey);
+            Debug.Assert(gdiFont.Unit == GraphicsUnit.World);
+
             try {
-                Graphics.DrawString(text, GetFont(fontKey), GetBrush(brushKey), upperLeft, stringFormat);
+                using (GraphicsPath grPath = new GraphicsPath(FillMode.Winding)) {
+                    AddTextToPath(grPath, gdiFont, text, upperLeft);
+                    Graphics.FillPath(GetBrush(brushKey), grPath);
+                }
             }
             catch (Exception) {
                 // Do nothing. Very occasionally, GDI+ given an overflow exception or ExternalException or OutOfMemory exception. 
@@ -532,19 +542,52 @@ namespace PurplePen.MapModel
         // Draw text outline with upper-left corner of text at the given locations.
         public void DrawTextOutline(string text, object fontKey, object penKey, PointF upperLeft)
         {
+            if (string.IsNullOrEmpty(text))
+                return;
+
             Font gdiFont = GetFont(fontKey);
-            GraphicsPath grPath = new GraphicsPath(FillMode.Winding);
             Debug.Assert(gdiFont.Unit == GraphicsUnit.World);
 
-            grPath.AddString(text, gdiFont.FontFamily, (int)gdiFont.Style, gdiFont.Size, upperLeft, stringFormat);
             try {
-                Graphics.DrawPath(GetPen(penKey), grPath);
+                using (GraphicsPath grPath = new GraphicsPath(FillMode.Winding)) {
+                    AddTextToPath(grPath, gdiFont, text, upperLeft);
+                    Graphics.DrawPath(GetPen(penKey), grPath);
+                }
             }
             catch (Exception) {
                 // Do nothing. Very occasionally, GDI+ given an overflow exception or ExternalException or OutOfMemory exception. 
                 // Just ignore it; there's nothing else to do. See bug #1997301.
             }
-            grPath.Dispose();
+        }
+
+        private void AddTextToPath(GraphicsPath grPath, Font gdiFont, string text, PointF upperLeft)
+        {
+            bool anyFallback;
+            List<CjkFontFallback.TextRun> runs = CjkFontFallback.SplitRuns(gdiFont, text, out anyFallback);
+            if (!anyFallback) {
+                grPath.AddString(text, gdiFont.FontFamily, (int)gdiFont.Style, gdiFont.Size, upperLeft, stringFormat);
+                return;
+            }
+
+            using (Font cjkFont = CjkFontFallback.CreateFallbackFont(gdiFont)) {
+                if (cjkFont == null) {
+                    grPath.AddString(text, gdiFont.FontFamily, (int)gdiFont.Style, gdiFont.Size, upperLeft, stringFormat);
+                    return;
+                }
+
+                float primaryAscent = CjkFontFallback.GetFontAscent(gdiFont);
+                float cjkAscent = CjkFontFallback.GetFontAscent(cjkFont);
+                float curX = upperLeft.X;
+                Graphics measureG = GDIPlus_TextFaceMetrics.GetHiresGraphics();
+
+                for (int i = 0; i < runs.Count; ++i) {
+                    CjkFontFallback.TextRun run = runs[i];
+                    Font useFont = run.UseFallback ? cjkFont : gdiFont;
+                    float y = run.UseFallback ? (upperLeft.Y + (primaryAscent - cjkAscent)) : upperLeft.Y;
+                    grPath.AddString(run.Text, useFont.FontFamily, (int)useFont.Style, useFont.Size, new PointF(curX, y), stringFormat);
+                    curX += measureG.MeasureString(run.Text, useFont, PointF.Empty, stringFormat).Width;
+                }
+            }
         }
 
         // Draw a bitmap
@@ -1081,21 +1124,54 @@ namespace PurplePen.MapModel
 
         public float  GetTextWidth(string text)
         {
-            // This isn't actually the best way to measure text width, since it doesn't take kerning into account.
-            // We should use MeasureCharacterRanges instead, but since we are switching to SkiaSharp very soon, I'm
-            // not going to potentially change behavior now.
+            if (string.IsNullOrEmpty(text))
+                return 0F;
 
-            float width = GetHiresGraphics().MeasureString(text, font, new PointF(0, 0), stringFormat).Width;
-            return width;
+            Graphics g = GetHiresGraphics();
+            bool anyFallback;
+            List<CjkFontFallback.TextRun> runs = CjkFontFallback.SplitRuns(font, text, out anyFallback);
+            if (!anyFallback)
+                return g.MeasureString(text, font, new PointF(0, 0), stringFormat).Width;
+
+            using (Font cjkFont = CjkFontFallback.CreateFallbackFont(font)) {
+                if (cjkFont == null)
+                    return g.MeasureString(text, font, new PointF(0, 0), stringFormat).Width;
+
+                float total = 0F;
+                for (int i = 0; i < runs.Count; ++i) {
+                    Font useFont = runs[i].UseFallback ? cjkFont : font;
+                    total += g.MeasureString(runs[i].Text, useFont, PointF.Empty, stringFormat).Width;
+                }
+                return total;
+            }
         }
 
         public SizeF  GetTextSize(string text)
         {
-            // This isn't actually the best way to measure text width, since it doesn't take kerning into account.
-            // We should use MeasureCharacterRanges instead, but since we are switching to SkiaSharp very soon, I'm
-            // not going to potentially change behavior now.
+            if (string.IsNullOrEmpty(text))
+                return SizeF.Empty;
 
-            return GetHiresGraphics().MeasureString(text, font, new PointF(0, 0), stringFormat);
+            Graphics g = GetHiresGraphics();
+            bool anyFallback;
+            List<CjkFontFallback.TextRun> runs = CjkFontFallback.SplitRuns(font, text, out anyFallback);
+            if (!anyFallback)
+                return g.MeasureString(text, font, new PointF(0, 0), stringFormat);
+
+            using (Font cjkFont = CjkFontFallback.CreateFallbackFont(font)) {
+                if (cjkFont == null)
+                    return g.MeasureString(text, font, new PointF(0, 0), stringFormat);
+
+                float totalWidth = 0F;
+                float maxHeight = 0F;
+                for (int i = 0; i < runs.Count; ++i) {
+                    Font useFont = runs[i].UseFallback ? cjkFont : font;
+                    SizeF sz = g.MeasureString(runs[i].Text, useFont, PointF.Empty, stringFormat);
+                    totalWidth += sz.Width;
+                    if (sz.Height > maxHeight)
+                        maxHeight = sz.Height;
+                }
+                return new SizeF(totalWidth, maxHeight);
+            }
         }
 
         private static ThreadLocal<Graphics> hiresGraphics = new ThreadLocal<Graphics>(() => {
@@ -1121,6 +1197,189 @@ namespace PurplePen.MapModel
             font.Dispose();
             font = null;
         }
+    }
+
+    // Shared CJK fallback helper so screen rendering, text measurement, and PDF export
+    // all select Microsoft YaHei (matching bold/italic when available) and lay out runs
+    // using each run's actual font advance width rather than inflated GDI+ font-link widths.
+    public static class CjkFontFallback
+    {
+        public struct TextRun
+        {
+            public readonly string Text;
+            public readonly bool UseFallback;
+
+            public TextRun(string text, bool useFallback)
+            {
+                this.Text = text;
+                this.UseFallback = useFallback;
+            }
+        }
+
+        private static string fallbackFamilyName;
+        private static bool fallbackChecked;
+        private static readonly object fallbackLock = new object();
+
+        public static string FallbackFamilyName()
+        {
+            lock (fallbackLock) {
+                if (fallbackChecked)
+                    return fallbackFamilyName;
+
+                fallbackChecked = true;
+                string[] names = { "Microsoft YaHei", "微软雅黑", "Microsoft YaHei UI", "DengXian", "等线", "SimHei", "黑体", "SimSun", "宋体" };
+                foreach (string name in names) {
+                    if (GdiplusFontLoader.FontFamilyIsInstalled(name)) {
+                        fallbackFamilyName = name;
+                        break;
+                    }
+                }
+                return fallbackFamilyName;
+            }
+        }
+
+        public static Font CreateFallbackFont(Font primaryFont)
+        {
+            return CreateFallbackFont(primaryFont.Size, primaryFont.Style);
+        }
+
+        public static Font CreateFallbackFont(float emHeight, FontStyle requestedStyle)
+        {
+            string family = FallbackFamilyName();
+            if (family == null)
+                return null;
+
+            FontStyle available = GetAvailableStyle(family, requestedStyle);
+            return GdiplusFontLoader.CreateFont(family, emHeight, available);
+        }
+
+        public static FontStyle GetAvailableStyle(string familyName, FontStyle requestedStyle)
+        {
+            try {
+                using (Font testFont = GdiplusFontLoader.CreateFont(familyName, 16F, requestedStyle)) {
+                    if (testFont.FontFamily.IsStyleAvailable(requestedStyle))
+                        return requestedStyle;
+                    if ((requestedStyle & FontStyle.Bold) != 0 && testFont.FontFamily.IsStyleAvailable(FontStyle.Bold))
+                        return FontStyle.Bold;
+                }
+            }
+            catch {
+            }
+            return FontStyle.Regular;
+        }
+
+        public static float GetFontAscent(Font font)
+        {
+            try {
+                FontFamily family = font.FontFamily;
+                FontStyle avail = font.Style;
+                if (!family.IsStyleAvailable(avail)) {
+                    if ((font.Style & FontStyle.Bold) != 0 && family.IsStyleAvailable(FontStyle.Bold))
+                        avail = FontStyle.Bold;
+                    else
+                        avail = FontStyle.Regular;
+                }
+                int emHeight = family.GetEmHeight(avail);
+                if (emHeight > 0)
+                    return font.Size * family.GetCellAscent(avail) / emHeight;
+            }
+            catch {
+            }
+            return font.Size * 0.85F;
+        }
+
+        public static bool HasNonAscii(string text)
+        {
+            for (int i = 0; i < text.Length; ++i) {
+                if (text[i] >= 0x80)
+                    return true;
+            }
+            return false;
+        }
+
+        public static List<TextRun> SplitRuns(Font primaryFont, string text, out bool anyFallback)
+        {
+            anyFallback = false;
+            if (string.IsNullOrEmpty(text) || !HasNonAscii(text))
+                return null;
+
+            bool[] missing = MissingGlyphs(primaryFont, text);
+            if (missing == null)
+                return null;
+
+            for (int i = 0; i < missing.Length; ++i) {
+                if (missing[i]) {
+                    anyFallback = true;
+                    break;
+                }
+            }
+            if (!anyFallback)
+                return null;
+
+            List<TextRun> runs = new List<TextRun>();
+            int runStart = 0;
+            bool runFallback = missing[0];
+            for (int i = 1; i < text.Length; ++i) {
+                if (missing[i] != runFallback) {
+                    runs.Add(new TextRun(text.Substring(runStart, i - runStart), runFallback));
+                    runStart = i;
+                    runFallback = missing[i];
+                }
+            }
+            runs.Add(new TextRun(text.Substring(runStart, text.Length - runStart), runFallback));
+            return runs;
+        }
+
+        // 0xFFFF marks a character the face does not contain (GGI_MARK_NONEXISTING_GLYPHS).
+        // Must not use GetHiresGraphics(): GetHdc clears its scale.
+        public static bool[] MissingGlyphs(Font primaryFont, string text)
+        {
+            if (string.IsNullOrEmpty(text))
+                return null;
+
+            try {
+                FontStyle probeStyle = primaryFont.Style;
+                if (!primaryFont.FontFamily.IsStyleAvailable(probeStyle))
+                    probeStyle = FontStyle.Regular;
+
+                using (Font probe = new Font(primaryFont.FontFamily, 16F, probeStyle, GraphicsUnit.Pixel))
+                using (Graphics gr = Graphics.FromHwnd(IntPtr.Zero)) {
+                    ushort[] indices = new ushort[text.Length];
+                    IntPtr hdc = gr.GetHdc();
+                    IntPtr hfont = probe.ToHfont();
+                    IntPtr oldFont = SelectObject(hdc, hfont);
+                    try {
+                        uint got = GetGlyphIndices(hdc, text, text.Length, indices, GGI_MARK_NONEXISTING_GLYPHS);
+                        if (got == 0xFFFFFFFF)
+                            return null;
+                    }
+                    finally {
+                        SelectObject(hdc, oldFont);
+                        DeleteObject(hfont);
+                        gr.ReleaseHdc(hdc);
+                    }
+
+                    bool[] missing = new bool[text.Length];
+                    for (int i = 0; i < indices.Length; ++i)
+                        missing[i] = indices[i] == 0xFFFF;
+                    return missing;
+                }
+            }
+            catch {
+                return null;
+            }
+        }
+
+        private const uint GGI_MARK_NONEXISTING_GLYPHS = 1;
+
+        [DllImport("gdi32.dll", CharSet = CharSet.Unicode)]
+        private static extern uint GetGlyphIndices(IntPtr hdc, string text, int count, [Out] ushort[] glyphs, uint flags);
+
+        [DllImport("gdi32.dll")]
+        private static extern IntPtr SelectObject(IntPtr hdc, IntPtr obj);
+
+        [DllImport("gdi32.dll")]
+        private static extern bool DeleteObject(IntPtr obj);
     }
 
     public class GDIPlus_Bitmap : IGraphicsBitmap

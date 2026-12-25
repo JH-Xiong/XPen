@@ -175,7 +175,7 @@ namespace PurplePen
         // Get the bounds of the highlight.
         public abstract RectangleF GetHighlightBounds();
 
-        public int GetBorderPixels()
+        public virtual int GetBorderPixels()
         {
             PointF[] handles = GetHandles();
             if (handles == null || handles.Length == 0)
@@ -1250,33 +1250,30 @@ namespace PurplePen
         {
             // Get height of the text.
             float pixelEmHight = TransformDistance(emHeight, xformWorldToPixel);
+            if (string.IsNullOrEmpty(text) || pixelEmHight <= 0.01F)
+                return;
 
             // Get top-left corner of text.
             PointF[] topLeftPixel = { topLeft };
             xformWorldToPixel.TransformPoints(topLeftPixel);
 
-            // Draw it.
-            using (FontFamily fontFam = GdiplusFontLoader.CreateFontFamily(SafeFontName)) {
-                StringFormat format = new StringFormat(StringFormat.GenericTypographic);
+            using (StringFormat format = new StringFormat(StringFormat.GenericTypographic)) {
                 format.Alignment = StringAlignment.Near;
                 format.LineAlignment = StringAlignment.Near;
-                format.FormatFlags |= StringFormatFlags.NoClip;
-
-                // Alternate way of drawing text.
-                //GraphicsPath path = new GraphicsPath();
-                //path.AddString(text, fontFam, (int)fontStyle, pixelEmHight, topLeftPixel[0], format);
-                //path.CloseAllFigures();
-                //g.FillPath(brush, path);
-                //path.Dispose();
+                format.FormatFlags |= StringFormatFlags.NoClip | StringFormatFlags.MeasureTrailingSpaces;
 
                 if (erasing) {
-                    // Erase a rectangle that encloses the text.
+                    // Erase a rectangle that encloses the text and any outline.
+                    float pad = 2.0F + ((outlineWidth > 0) ? TransformDistance(outlineWidth, xformWorldToPixel) : 0.0F);
                     using (Font font = GdiplusFontLoader.CreateFont(SafeFontName, pixelEmHight, fontStyle)) {
                         SizeF textSize = g.MeasureString(text, font, topLeftPixel[0], format);
-                        Size expandedSize = new Size((int)Math.Ceiling(textSize.Width) + 4, (int)Math.Ceiling(textSize.Height) + 4);
+                        Size expandedSize = new Size((int)Math.Ceiling(textSize.Width + pad * 2), (int)Math.Ceiling(textSize.Height + pad * 2));
                         try {
-                            g.FillRectangle(brush, topLeftPixel[0].X - 2, topLeftPixel[0].Y - 2, expandedSize.Width, expandedSize.Height);
-                            g.DrawString(text, font, brush, topLeftPixel[0], format);
+                            g.FillRectangle(brush, topLeftPixel[0].X - pad, topLeftPixel[0].Y - pad, expandedSize.Width, expandedSize.Height);
+                            using (GraphicsPath path = new GraphicsPath(System.Drawing.Drawing2D.FillMode.Winding)) {
+                                path.AddString(text, font.FontFamily, (int)font.Style, font.Size, topLeftPixel[0], format);
+                                g.FillPath(brush, path);
+                            }
                         }
                         catch (Exception) {
                             // Sometimes happens with very small items. Nothing to do but ignore it.
@@ -1287,37 +1284,48 @@ namespace PurplePen
                 }
                 else {
                     TextRenderingHint saveTextRenderingHint = g.TextRenderingHint;
+                    var saveSmoothingMode = g.SmoothingMode;
                     g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias;
-                    using (Font font = GdiplusFontLoader.CreateFont(SafeFontName, pixelEmHight, fontStyle)) {
-                        // Outline in white, makes the red text pop much better.
-                        GraphicsPath path = new GraphicsPath();
-                        path.AddString(text, fontFam, (int)fontStyle, pixelEmHight, topLeftPixel[0], format);
-                        path.CloseAllFigures();
-                        using (Pen pen = new Pen(Color.White, 2)) {
+                    g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                    try {
+                        // Use font.FontFamily from the style-specific CreateFont lookup (not CreateFontFamily,
+                        // which always returns Regular) and draw outline + fill from the exact same GraphicsPath
+                        // so the text fill and white outline stay aligned with each other and with the map layer.
+                        using (Font font = GdiplusFontLoader.CreateFont(SafeFontName, pixelEmHight, fontStyle))
+                        using (GraphicsPath path = new GraphicsPath(System.Drawing.Drawing2D.FillMode.Winding)) {
+                            path.AddString(text, font.FontFamily, (int)font.Style, font.Size, topLeftPixel[0], format);
+
+                            float penWidth = (outlineWidth > 0)
+                                ? Math.Max(2.0F, TransformDistance(outlineWidth * 2.0F, xformWorldToPixel))
+                                : 2.0F;
+                            using (Pen pen = new Pen(Color.White, penWidth) { LineJoin = System.Drawing.Drawing2D.LineJoin.Round }) {
+                                try {
+                                    g.DrawPath(pen, path);
+                                }
+                                catch (Exception) {
+                                    // Sometimes happens with very small items. Nothing to do but ignore it.
+                                }
+                            }
+
                             try {
-                                g.DrawPath(pen, path);
+                                g.FillPath(brush, path);
                             }
                             catch (Exception) {
                                 // Sometimes happens with very small items. Nothing to do but ignore it.
-                                // Do nothing. Very occasionally, GDI+ given an overflow exception or ExternalException or OutOfMemory exception. 
-                                // Just ignore it; there's nothing else to do. See bug #1997301.
                             }
                         }
-                        path.Dispose();
-
-                        try {
-                            // Draw red text.
-                            g.DrawString(text, font, brush, topLeftPixel[0], format);
-                        }
-                        catch (Exception) {
-                            // Sometimes happens with very small items. Nothing to do but ignore it.
-                            // Do nothing. Very occasionally, GDI+ given an overflow exception or ExternalException or OutOfMemory exception. 
-                            // Just ignore it; there's nothing else to do. See bug #1997301.
-                        }
                     }
-                    g.TextRenderingHint = saveTextRenderingHint;
+                    finally {
+                        g.TextRenderingHint = saveTextRenderingHint;
+                        g.SmoothingMode = saveSmoothingMode;
+                    }
                 }
             }
+        }
+
+        public override int GetBorderPixels()
+        {
+            return Math.Max(base.GetBorderPixels(), 2);
         }
 
         // Get the bounds of the highlight
@@ -2902,6 +2910,14 @@ namespace PurplePen
             topLeft = new PointF(centerPoint.X - size.Width / 2, centerPoint.Y + size.Height / 2);
         }
 
+        public override RectangleF GetHighlightBounds()
+        {
+            RectangleF bounds = base.GetHighlightBounds();
+            if (outlineWidth > 0)
+                bounds.Inflate(outlineWidth, outlineWidth);
+            return bounds;
+        }
+
         protected override string SymDefName {
             get { return "Control number"; }
         }
@@ -2940,6 +2956,14 @@ namespace PurplePen
             // Update the top left coord so the text is centered on centerPoint.
             this.centerPoint = centerPoint;
             topLeft = new PointF(centerPoint.X - size.Width / 2, centerPoint.Y + size.Height / 2);
+        }
+
+        public override RectangleF GetHighlightBounds()
+        {
+            RectangleF bounds = base.GetHighlightBounds();
+            if (outlineWidth > 0)
+                bounds.Inflate(outlineWidth, outlineWidth);
+            return bounds;
         }
 
         protected override string SymDefName {
@@ -3088,9 +3112,9 @@ namespace PurplePen
         public static float EmHeightToDigitHeightRatio(string fontName, FontStyle fontStyle)
         {
             float emHeight = 100;
-            using (FontFamily family = GdiplusFontLoader.CreateFontFamily(FontNameSafe(fontName))) {
-                GraphicsPath path = new GraphicsPath();
-                path.AddString("8", family, (int)fontStyle, emHeight, new PointF(0, 0), StringFormat.GenericTypographic);
+            using (Font f = GdiplusFontLoader.CreateFont(FontNameSafe(fontName), emHeight, fontStyle))
+            using (GraphicsPath path = new GraphicsPath(System.Drawing.Drawing2D.FillMode.Winding)) {
+                path.AddString("8", f.FontFamily, (int)f.Style, f.Size, new PointF(0, 0), StringFormat.GenericTypographic);
                 float digitHeight = path.GetBounds().Height;
                 return digitHeight > 0 ? (emHeight / digitHeight) : 1.35F;
             }
@@ -3228,12 +3252,12 @@ namespace PurplePen
                             using (Pen whitePen = new Pen(Color.White, outlinePx) { LineJoin = System.Drawing.Drawing2D.LineJoin.Round }) {
                                 foreach (RichTextFragment frag in layoutResult.Fragments) {
                                     float emPx = TransformDistance(frag.EmHeight, xformWorldToPixel);
-                                    if (emPx <= 0.1F) continue;
+                                    if (emPx <= 0.1F || string.IsNullOrEmpty(frag.Text)) continue;
                                     PointF[] pts = { new PointF(topLeft.X + frag.Offset.X, topLeft.Y + frag.Offset.Y) };
                                     xformWorldToPixel.TransformPoints(pts);
-                                    using (FontFamily ff = GdiplusFontLoader.CreateFontFamily(frag.FontName))
-                                    using (GraphicsPath path = new GraphicsPath()) {
-                                        path.AddString(frag.Text, ff, (int)frag.Style, emPx, pts[0], format);
+                                    using (Font f = GdiplusFontLoader.CreateFont(frag.FontName, emPx, frag.Style))
+                                    using (GraphicsPath path = new GraphicsPath(System.Drawing.Drawing2D.FillMode.Winding)) {
+                                        path.AddString(frag.Text, f.FontFamily, (int)f.Style, f.Size, pts[0], format);
                                         try { g.DrawPath(whitePen, path); } catch { }
                                     }
                                 }
@@ -3242,11 +3266,13 @@ namespace PurplePen
 
                         foreach (RichTextFragment frag in layoutResult.Fragments) {
                             float emPx = TransformDistance(frag.EmHeight, xformWorldToPixel);
-                            if (emPx <= 0.1F) continue;
+                            if (emPx <= 0.1F || string.IsNullOrEmpty(frag.Text)) continue;
                             PointF[] pts = { new PointF(topLeft.X + frag.Offset.X, topLeft.Y + frag.Offset.Y) };
                             xformWorldToPixel.TransformPoints(pts);
-                            using (Font f = GdiplusFontLoader.CreateFont(frag.FontName, emPx, frag.Style)) {
-                                try { g.DrawString(frag.Text, f, brush, pts[0], format); } catch { }
+                            using (Font f = GdiplusFontLoader.CreateFont(frag.FontName, emPx, frag.Style))
+                            using (GraphicsPath path = new GraphicsPath(System.Drawing.Drawing2D.FillMode.Winding)) {
+                                path.AddString(frag.Text, f.FontFamily, (int)f.Style, f.Size, pts[0], format);
+                                try { g.FillPath(brush, path); } catch { }
                             }
                         }
                     }

@@ -33,6 +33,7 @@
  */
 
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -52,6 +53,93 @@ namespace PurplePen
         public static readonly Color Map = Color.FromArgb(217, 217, 217);
         public static readonly Color Icon = Color.FromArgb(72, 64, 78);
         public static readonly Color IconDisabled = Color.FromArgb(168, 160, 174);
+
+        static string uiFontFamily;
+        static bool uiFontChecked;
+        static readonly Dictionary<string, Font> uiFontCache = new Dictionary<string, Font>();
+
+        public static string UiFontFamily
+        {
+            get
+            {
+                if (!uiFontChecked)
+                {
+                    uiFontChecked = true;
+                    // Prefer Microsoft YaHei UI for WinForms (compact vertical metrics matching controls).
+                    string[] candidates = { "Microsoft YaHei UI", "Microsoft YaHei", "微软雅黑" };
+                    foreach (string name in candidates)
+                    {
+                        if (PurplePen.MapModel.GdiplusFontLoader.FontFamilyIsInstalled(name))
+                        {
+                            uiFontFamily = name;
+                            break;
+                        }
+                    }
+                }
+                return uiFontFamily;
+            }
+        }
+
+        // Replace default Chinese Windows SimSun / Microsoft Sans Serif UI fonts with Microsoft YaHei UI
+        // after InitializeComponent so AutoScaleMode.Font layout dimensions are preserved.
+        public static void ApplyUiFont(Control root)
+        {
+            if (root == null || string.IsNullOrEmpty(UiFontFamily))
+                return;
+
+            Font replacement = GetReplacementUiFont(root.Font);
+            if (replacement != null)
+                root.Font = replacement;
+
+            ToolStrip toolStrip = root as ToolStrip;
+            if (toolStrip != null)
+                ApplyUiFontToToolStripItems(toolStrip.Items);
+
+            foreach (Control child in root.Controls)
+                ApplyUiFont(child);
+        }
+
+        static void ApplyUiFontToToolStripItems(ToolStripItemCollection items)
+        {
+            foreach (ToolStripItem item in items)
+            {
+                Font replacement = GetReplacementUiFont(item.Font);
+                if (replacement != null)
+                    item.Font = replacement;
+
+                ToolStripDropDownItem dropDown = item as ToolStripDropDownItem;
+                if (dropDown != null && dropDown.HasDropDownItems)
+                    ApplyUiFontToToolStripItems(dropDown.DropDownItems);
+            }
+        }
+
+        static Font GetReplacementUiFont(Font current)
+        {
+            if (current == null)
+                return null;
+
+            string fam = current.FontFamily.Name;
+            bool shouldReplace =
+                string.Equals(fam, "SimSun", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(fam, "宋体", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(fam, "NSimSun", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(fam, "新宋体", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(fam, "Microsoft Sans Serif", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(fam, "MS Sans Serif", StringComparison.OrdinalIgnoreCase);
+
+            if (!shouldReplace)
+                return null;
+
+            string targetFamily = UiFontFamily;
+            string key = targetFamily + "|" + current.SizeInPoints.ToString("R") + "|" + ((int)current.Style).ToString();
+            Font cached;
+            if (!uiFontCache.TryGetValue(key, out cached))
+            {
+                cached = new Font(targetFamily, current.SizeInPoints, current.Style, GraphicsUnit.Point);
+                uiFontCache[key] = cached;
+            }
+            return cached;
+        }
 
         internal enum MenuIconKind
         {

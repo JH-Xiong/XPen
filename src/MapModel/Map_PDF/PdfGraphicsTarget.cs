@@ -441,66 +441,59 @@ namespace PurplePen.MapModel
             XFont font = GetFont(fontKey);
             XBrush brush = GetBrush(brushKey);
 
-            List<StringGlyph> glyphs = GetGlyphs(text);
-
             SysDraw.FontStyle fs = default(SysDraw.FontStyle);
             if ((font.Style & XFontStyle.Bold) != 0)
                 fs |= SysDraw.FontStyle.Bold;
             if ((font.Style & XFontStyle.Italic) != 0)
                 fs |= SysDraw.FontStyle.Italic;
-            SysDraw.Font sdFont = GdiplusFontLoader.CreateFont(font.Name, (float)font.Size, fs);
 
-            List<RectangleF> rects = MeasureAllCharacterRanges(text, glyphs, sdFont, upperLeft);
-            sdFont.Dispose();
-            bool[] missing = MissingGlyphs(font.Name, fs, text);
+            using (SysDraw.Font sdFont = GdiplusFontLoader.CreateFont(font.Name, (float)font.Size, fs)) {
+                bool anyFallback;
+                List<CjkFontFallback.TextRun> runs = CjkFontFallback.SplitRuns(sdFont, text, out anyFallback);
+                float primaryAscent = CjkFontFallback.GetFontAscent(sdFont);
 
-            XFont cjkFont = null;
-            float primaryAscent = GetFontAscent(font.Name, fs, (float)font.Size);
-            for (int i = 0; i < glyphs.Count; ++i) {
-                XFont use = font;
-                bool isCjk = false;
-                if (GlyphRunMissing(missing, glyphs[i])) {
-                    if (cjkFont == null)
-                        cjkFont = GetCjkFont(font, fs);
-                    if (cjkFont != null) {
-                        use = cjkFont;
-                        isCjk = true;
+                if (!anyFallback) {
+                    List<StringGlyph> glyphs = GetGlyphs(text);
+                    List<RectangleF> rects = MeasureAllCharacterRanges(text, glyphs, sdFont, upperLeft);
+                    for (int i = 0; i < glyphs.Count; ++i) {
+                        gfx.DrawString(glyphs[i].Text, font, brush, new XPoint(rects[i].X, rects[i].Y + primaryAscent), baselineStringFormat);
                     }
+                    return;
                 }
 
-                float drawX = rects[i].X;
-                if (isCjk && !string.IsNullOrWhiteSpace(glyphs[i].Text) && rects[i].Width > 0) {
-                    double cjkWidth = gfx.MeasureString(glyphs[i].Text, use).Width;
-                    if (cjkWidth > 0)
-                        drawX += (float)((rects[i].Width - cjkWidth) * 0.5);
-                }
+                XFont cjkFont = GetCjkFont(font, fs);
+                using (SysDraw.Font sdCjkFont = CjkFontFallback.CreateFallbackFont(sdFont)) {
+                    if (cjkFont == null || sdCjkFont == null) {
+                        List<StringGlyph> glyphs = GetGlyphs(text);
+                        List<RectangleF> rects = MeasureAllCharacterRanges(text, glyphs, sdFont, upperLeft);
+                        for (int i = 0; i < glyphs.Count; ++i) {
+                            gfx.DrawString(glyphs[i].Text, font, brush, new XPoint(rects[i].X, rects[i].Y + primaryAscent), baselineStringFormat);
+                        }
+                        return;
+                    }
 
-                // Align fallback CJK glyphs to the exact same baseline as primary glyphs.
-                float baselineY = rects[i].Y + primaryAscent;
-                gfx.DrawString(glyphs[i].Text, use, brush, new XPoint(drawX, baselineY), baselineStringFormat);
+                    // Measure and draw each font run sequentially using the actual font that renders it,
+                    // so fallback CJK glyphs use their true Microsoft YaHei advance widths instead of
+                    // the inflated (+10%) GDI+ font-link cell widths from Roboto Condensed.
+                    SysDraw.Graphics measureG = GDIPlus_TextFaceMetrics.GetHiresGraphics();
+                    StringFormat sf = new StringFormat(StringFormat.GenericTypographic);
+                    sf.Alignment = StringAlignment.Near;
+                    sf.LineAlignment = StringAlignment.Near;
+                    sf.FormatFlags |= StringFormatFlags.NoClip | StringFormatFlags.MeasureTrailingSpaces;
+
+                    float curX = upperLeft.X;
+                    float baselineY = upperLeft.Y + primaryAscent;
+                    for (int i = 0; i < runs.Count; ++i) {
+                        CjkFontFallback.TextRun run = runs[i];
+                        XFont useXFont = run.UseFallback ? cjkFont : font;
+                        SysDraw.Font useSdFont = run.UseFallback ? sdCjkFont : sdFont;
+                        gfx.DrawString(run.Text, useXFont, brush, new XPoint(curX, baselineY), baselineStringFormat);
+                        curX += measureG.MeasureString(run.Text, useSdFont, PointF.Empty, sf).Width;
+                    }
+                    sf.Dispose();
+                }
             }
 #endif
-        }
-
-        private static float GetFontAscent(string familyName, SysDraw.FontStyle style, float emSize)
-        {
-            try {
-                using (SysDraw.FontFamily family = GdiplusFontLoader.CreateFontFamily(familyName)) {
-                    SysDraw.FontStyle avail = style;
-                    if (!family.IsStyleAvailable(avail)) {
-                        if ((style & SysDraw.FontStyle.Bold) != 0 && family.IsStyleAvailable(SysDraw.FontStyle.Bold))
-                            avail = SysDraw.FontStyle.Bold;
-                        else
-                            avail = SysDraw.FontStyle.Regular;
-                    }
-                    int emHeight = family.GetEmHeight(avail);
-                    if (emHeight > 0)
-                        return emSize * family.GetCellAscent(avail) / emHeight;
-                }
-            }
-            catch {
-            }
-            return emSize * 0.85F;
         }
 
         // Work around for MeasureCharacterRanges only handles 32 ranges at once.
@@ -572,52 +565,51 @@ namespace PurplePen.MapModel
                 fs |= SysDraw.FontStyle.Bold;
             if ((xFont.Style & XFontStyle.Italic) != 0)
                 fs |= SysDraw.FontStyle.Italic;
-            bool[] missing = MissingGlyphs(xFont.Name, fs, text);
 
-            bool anyMissing = false;
-            if (missing != null) {
-                for (int i = 0; i < missing.Length; ++i) {
-                    if (missing[i]) {
-                        anyMissing = true;
-                        break;
-                    }
+            using (SysDraw.Font measureFont = GdiplusFontLoader.CreateFont(xFont.Name, (float)xFont.Size, fs)) {
+                bool anyFallback;
+                List<CjkFontFallback.TextRun> runs = CjkFontFallback.SplitRuns(measureFont, text, out anyFallback);
+
+                if (!anyFallback) {
+                    XGraphicsPath grPath = new XGraphicsPath();
+                    grPath.FillMode = XFillMode.Winding;
+                    grPath.AddString(text, xFont.FontFamily, xFont.Style, xFont.Size, upperLeft, stringFormat);
+                    gfx.DrawPath(pen, grPath);
+                    return;
                 }
-            }
 
-            if (!anyMissing) {
-                XGraphicsPath grPath = new XGraphicsPath();
-                grPath.FillMode = XFillMode.Winding;
-                grPath.AddString(text, xFont.FontFamily, xFont.Style, xFont.Size, upperLeft, stringFormat);
-                gfx.DrawPath(pen, grPath);
-                return;
-            }
-
-            XFont cjkFont = GetCjkFont(xFont, fs);
-            List<StringGlyph> glyphs = GetGlyphs(text);
-            SysDraw.Font measureFont = GdiplusFontLoader.CreateFont(xFont.Name, (float)xFont.Size, fs);
-            List<RectangleF> rects = MeasureAllCharacterRanges(text, glyphs, measureFont, upperLeft);
-            measureFont.Dispose();
-
-            float primaryAscent = GetFontAscent(xFont.Name, fs, (float)xFont.Size);
-            float cjkAscent = cjkFont != null ? GetFontAscent(cjkFont.Name, fs, (float)cjkFont.Size) : primaryAscent;
-
-            for (int i = 0; i < glyphs.Count; ++i) {
-                bool isCjk = GlyphRunMissing(missing, glyphs[i]) && cjkFont != null;
-                XFont use = isCjk ? cjkFont : xFont;
-                PointF loc = rects[i].Location;
-                if (isCjk) {
-                    float drawX = loc.X;
-                    if (!string.IsNullOrWhiteSpace(glyphs[i].Text) && rects[i].Width > 0) {
-                        double cjkWidth = gfx.MeasureString(glyphs[i].Text, use).Width;
-                        if (cjkWidth > 0)
-                            drawX += (float)((rects[i].Width - cjkWidth) * 0.5);
+                XFont cjkFont = GetCjkFont(xFont, fs);
+                using (SysDraw.Font sdCjkFont = CjkFontFallback.CreateFallbackFont(measureFont)) {
+                    if (cjkFont == null || sdCjkFont == null) {
+                        XGraphicsPath grPath = new XGraphicsPath();
+                        grPath.FillMode = XFillMode.Winding;
+                        grPath.AddString(text, xFont.FontFamily, xFont.Style, xFont.Size, upperLeft, stringFormat);
+                        gfx.DrawPath(pen, grPath);
+                        return;
                     }
-                    loc = new PointF(drawX, loc.Y + (primaryAscent - cjkAscent));
+
+                    float primaryAscent = CjkFontFallback.GetFontAscent(measureFont);
+                    float cjkAscent = CjkFontFallback.GetFontAscent(sdCjkFont);
+                    SysDraw.Graphics measureG = GDIPlus_TextFaceMetrics.GetHiresGraphics();
+                    StringFormat sf = new StringFormat(StringFormat.GenericTypographic);
+                    sf.Alignment = StringAlignment.Near;
+                    sf.LineAlignment = StringAlignment.Near;
+                    sf.FormatFlags |= StringFormatFlags.NoClip | StringFormatFlags.MeasureTrailingSpaces;
+
+                    float curX = upperLeft.X;
+                    for (int i = 0; i < runs.Count; ++i) {
+                        CjkFontFallback.TextRun run = runs[i];
+                        XFont useXFont = run.UseFallback ? cjkFont : xFont;
+                        SysDraw.Font useSdFont = run.UseFallback ? sdCjkFont : measureFont;
+                        float y = run.UseFallback ? (upperLeft.Y + (primaryAscent - cjkAscent)) : upperLeft.Y;
+                        XGraphicsPath grPath = new XGraphicsPath();
+                        grPath.FillMode = XFillMode.Winding;
+                        grPath.AddString(run.Text, useXFont.FontFamily, useXFont.Style, useXFont.Size, new PointF(curX, y), stringFormat);
+                        gfx.DrawPath(pen, grPath);
+                        curX += measureG.MeasureString(run.Text, useSdFont, PointF.Empty, sf).Width;
+                    }
+                    sf.Dispose();
                 }
-                XGraphicsPath grPath = new XGraphicsPath();
-                grPath.FillMode = XFillMode.Winding;
-                grPath.AddString(glyphs[i].Text, use.FontFamily, use.Style, use.Size, loc, stringFormat);
-                gfx.DrawPath(pen, grPath);
             }
         }
 
@@ -625,7 +617,7 @@ namespace PurplePen.MapModel
         // but the PDF embed only contains the requested face, so Chinese comes out blank.
         private XFont GetCjkFont(XFont font, SysDraw.FontStyle fontStyle)
         {
-            string family = CjkFallbackFamily();
+            string family = CjkFontFallback.FallbackFamilyName();
             if (family == null)
                 return null;
 
@@ -634,106 +626,12 @@ namespace PurplePen.MapModel
             if (cjkFontMap.TryGetValue(key, out cached))
                 return cached;
 
-            SysDraw.FontStyle available = fontStyle;
-            using (SysDraw.FontFamily fam = GdiplusFontLoader.CreateFontFamily(family)) {
-                if (!fam.IsStyleAvailable(available)) {
-                    if ((fontStyle & SysDraw.FontStyle.Bold) != 0 && fam.IsStyleAvailable(SysDraw.FontStyle.Bold))
-                        available = SysDraw.FontStyle.Bold;
-                    else
-                        available = SysDraw.FontStyle.Regular;
-                }
-            }
-
+            SysDraw.FontStyle available = CjkFontFallback.GetAvailableStyle(family, fontStyle);
             SysDraw.Font gdiFont = GdiplusFontLoader.CreateFont(family, (float)font.Size, available);
             XFont created = new XFont(gdiFont, new XPdfFontOptions(PdfSharp.Pdf.PdfFontEncoding.Unicode, PdfSharp.Pdf.PdfFontEmbedding.Always));
             cjkFontMap.Add(key, created);
             return created;
         }
-
-        private static string cjkFallbackFamily;
-        private static bool cjkFallbackChecked;
-
-        private static string CjkFallbackFamily()
-        {
-            if (cjkFallbackChecked)
-                return cjkFallbackFamily;
-
-            cjkFallbackChecked = true;
-            string[] names = { "Microsoft YaHei", "微软雅黑", "Microsoft YaHei UI", "SimSun", "宋体", "SimHei", "黑体", "DengXian", "等线" };
-            foreach (string name in names) {
-                if (GdiplusFontLoader.FontFamilyIsInstalled(name)) {
-                    cjkFallbackFamily = name;
-                    break;
-                }
-            }
-            return cjkFallbackFamily;
-        }
-
-        private static bool GlyphRunMissing(bool[] missing, StringGlyph glyph)
-        {
-            if (missing == null)
-                return false;
-            int end = Math.Min(missing.Length, glyph.Index + glyph.Length);
-            for (int i = glyph.Index; i < end; ++i) {
-                if (missing[i])
-                    return true;
-            }
-            return false;
-        }
-
-        // 0xFFFF marks a character the face does not contain (GGI_MARK_NONEXISTING_GLYPHS).
-        // Must not use GetHiresGraphics(): GetHdc clears its scale, and every later
-        // MeasureCharacterRanges call then places text off the page.
-        private static bool[] MissingGlyphs(string familyName, SysDraw.FontStyle style, string text)
-        {
-            if (string.IsNullOrEmpty(text))
-                return null;
-
-            try {
-                using (SysDraw.FontFamily family = GdiplusFontLoader.CreateFontFamily(familyName)) {
-                    SysDraw.FontStyle probeStyle = style;
-                    if (!family.IsStyleAvailable(probeStyle))
-                        probeStyle = SysDraw.FontStyle.Regular;
-
-                    using (SysDraw.Font probe = new SysDraw.Font(family, 16f, probeStyle, SysDraw.GraphicsUnit.Pixel))
-                    using (SysDraw.Graphics gr = SysDraw.Graphics.FromHwnd(IntPtr.Zero)) {
-                        ushort[] indices = new ushort[text.Length];
-                        IntPtr hdc = gr.GetHdc();
-                        IntPtr hfont = probe.ToHfont();
-                        IntPtr oldFont = SelectObject(hdc, hfont);
-                        try {
-                            uint got = GetGlyphIndices(hdc, text, text.Length, indices, GGI_MARK_NONEXISTING_GLYPHS);
-                            if (got == 0xFFFFFFFF)
-                                return null;
-                        }
-                        finally {
-                            SelectObject(hdc, oldFont);
-                            DeleteObject(hfont);
-                            gr.ReleaseHdc(hdc);
-                        }
-
-                        bool[] missing = new bool[text.Length];
-                        for (int i = 0; i < indices.Length; ++i)
-                            missing[i] = indices[i] == 0xFFFF;
-                        return missing;
-                    }
-                }
-            }
-            catch {
-                return null;
-            }
-        }
-
-        private const uint GGI_MARK_NONEXISTING_GLYPHS = 1;
-
-        [DllImport("gdi32.dll", CharSet = CharSet.Unicode)]
-        private static extern uint GetGlyphIndices(IntPtr hdc, string text, int count, [Out] ushort[] glyphs, uint flags);
-
-        [DllImport("gdi32.dll")]
-        private static extern IntPtr SelectObject(IntPtr hdc, IntPtr obj);
-
-        [DllImport("gdi32.dll")]
-        private static extern bool DeleteObject(IntPtr obj);
 
         struct StringGlyph
         {

@@ -14,6 +14,12 @@ namespace PurplePen
     // have different DPIs. It should not be necessary on .NET 7.
     public class DpiFixedForm: Form
     {
+        protected override void OnLoad(EventArgs e)
+        {
+            XPenTheme.ApplyUiFont(this);
+            base.OnLoad(e);
+        }
+
 #if !NET7_0_OR_GREATER
 
         internal const uint WM_DPICHANGED = 0x02E0;
