@@ -8424,8 +8424,8 @@ for the symbols.
     <text lang="sv">pillar</text>
     <name lang="zh-HK">Pillar</name>
     <text lang="zh-HK">pillar</text>
-    <name lang="zh-TW">Pillar</name>
-    <text lang="zh-TW">pillar</text>
+    <name lang="zh-TW">柱</name>
+    <text lang="zh-TW">柱</text>
 		<name lang="zh-Hans">柱</name>
 		<text lang="zh-Hans" plural="true">柱</text>
 		<text lang="zh-Hans">柱</text>
@@ -8482,7 +8482,7 @@ for the symbols.
     <name lang="de">Toilet</name>
     <text lang="de" gender="neutrum">toilet</text>
     <text lang="de" plural="true" gender="neutrum">toilets</text>
-    <name lang="en">Toilet</name>
+    <name lang="en">Toilet or urinal</name>
     <text lang="en">toilet</text>
     <text lang="en" plural="true">toilets</text>
     <name lang="en-AU">Toilet</name>
@@ -8529,8 +8529,8 @@ for the symbols.
     <text lang="sv">toilet</text>
     <name lang="zh-HK">Toilet</name>
     <text lang="zh-HK">toilet</text>
-    <name lang="zh-TW">Toilet</name>
-    <text lang="zh-TW">toilet</text>
+    <name lang="zh-TW">廁所或小便池</name>
+    <text lang="zh-TW">廁所</text>
 
 		<name lang="zh-Hans">厕所或小便池</name>
 		<text lang="zh-Hans" plural="true">厕所</text>
@@ -8674,11 +8674,11 @@ for the symbols.
     <text lang="ro">shower</text>
     <name lang="sv">Shower</name>
     <text lang="sv" plural="true">showers</text>
-    <text lang="sv">specialförem嬥t</text>
+    <text lang="sv">dusch</text>
     <name lang="zh-HK">Shower</name>
     <text lang="zh-HK">shower</text>
-    <name lang="zh-TW">Shower</name>
-    <text lang="zh-TW">shower</text>
+    <name lang="zh-TW">淋浴</name>
+    <text lang="zh-TW">淋浴</text>
 
 		<name lang="zh-Hans">淋浴</name>
 		<text lang="zh-Hans" plural="true">淋浴</text>
@@ -8794,8 +8794,8 @@ for the symbols.
     <text lang="sv">sink</text>
     <name lang="zh-HK">Sink</name>
     <text lang="zh-HK">sink</text>
-    <name lang="zh-TW">Sink</name>
-    <text lang="zh-TW">sink</text>
+    <name lang="zh-TW">水槽</name>
+    <text lang="zh-TW">水槽</text>
 	
 		<name lang="zh-Hans">水槽</name>
 		<text lang="zh-Hans" plural="true">水槽</text>
@@ -8945,8 +8945,8 @@ for the symbols.
     <text lang="sv">table</text>
     <name lang="zh-HK">Table</name>
     <text lang="zh-HK">table</text>
-    <name lang="zh-TW">Table</name>
-    <text lang="zh-TW">table</text>
+    <name lang="zh-TW">桌子或長凳</name>
+    <text lang="zh-TW">桌子或長凳</text>
 
 		<name lang="zh-Hans">桌子或长凳</name>
 		<text lang="zh-Hans" plural="true">桌子或长凳</text>
@@ -9011,7 +9011,7 @@ for the symbols.
     <name lang="de">Cupboard</name>
     <text lang="de" gender="neutrum">cupboard</text>
     <text lang="de" plural="true" gender="neutrum">cupboards</text>
-    <name lang="en">Cupboard</name>
+    <name lang="en">Cupboard / shelf</name>
     <text lang="en">cupboard</text>
     <text lang="en" plural="true">cupboards</text>
     <name lang="en-AU">Cupboard</name>
@@ -9058,8 +9058,8 @@ for the symbols.
     <text lang="sv">cupboard</text>
     <name lang="zh-HK">Cupboard</name>
     <text lang="zh-HK">cupboard</text>
-    <name lang="zh-TW">Cupboard</name>
-    <text lang="zh-TW">cupboard</text>
+    <name lang="zh-TW">櫥櫃</name>
+    <text lang="zh-TW">櫥櫃</text>
 	
 		<name lang="zh-Hans">橱柜</name>
 		<text lang="zh-Hans" plural="true">橱柜</text>
@@ -9120,7 +9120,7 @@ for the symbols.
     <name lang="de">Couch</name>
     <text lang="de" gender="neutrum">couch</text>
     <text lang="de" plural="true" gender="neutrum">couches</text>
-    <name lang="en">Couch</name>
+    <name lang="en">Couch / sofa</name>
     <text lang="en">couch</text>
     <text lang="en" plural="true">couches</text>
     <name lang="en-AU">Couch</name>
@@ -9167,8 +9167,8 @@ for the symbols.
     <text lang="sv">couch</text>
     <name lang="zh-HK">Couch</name>
     <text lang="zh-HK">couch</text>
-    <name lang="zh-TW">Couch</name>
-    <text lang="zh-TW">couch</text>
+    <name lang="zh-TW">沙發</name>
+    <text lang="zh-TW">沙發</text>
 
 		<name lang="zh-Hans">沙发</name>
 		<text lang="zh-Hans" plural="true">沙发</text>
@@ -9237,6 +9237,51 @@ for the symbols.
 	  <point x="-39.9" y="-38.7" />
 	  <point x="-39.9" y="-22.2" />
 	</filled-polygon>
+  </symbol>
+
+  <!-- ISInOM 2027: 7.144 Door -->
+  <symbol kind="D" id="6.10">
+    <name lang="en">Door</name>
+    <text lang="en">door</text>
+    <text lang="en" plural="true">doors</text>
+    <name lang="nb-NO">Dør</name>
+    <text lang="nb-NO">dør</text>
+    <text lang="nb-NO" plural="true">dører</text>
+    <name lang="nn-NO">Dør</name>
+    <text lang="nn-NO">dør</text>
+    <text lang="nn-NO" plural="true">dører</text>
+    <name lang="sv">Dörr</name>
+    <text lang="sv">dörr</text>
+    <text lang="sv" plural="true">dörrar</text>
+    <name lang="de">Tür</name>
+    <text lang="de" gender="feminin">Tür</text>
+    <text lang="de" plural="true" gender="feminin">Türen</text>
+    <name lang="fr">Porte</name>
+    <text lang="fr" gender="féminin">porte</text>
+    <text lang="fr" plural="true" gender="féminin">portes</text>
+    <name lang="zh-HK">門</name>
+    <text lang="zh-HK">門</text>
+    <name lang="zh-TW">門</name>
+    <text lang="zh-TW">門</text>
+    <name lang="zh-Hans">门</name>
+    <text lang="zh-Hans">门</text>
+    <text lang="zh-Hans" plural="true">门</text>
+    <lines thickness="11" ends="round" corners="sharp">
+      <point x="18" y="-60" />
+      <point x="46" y="-60" />
+      <point x="46" y="72" />
+      <point x="-46" y="72" />
+    </lines>
+    <polygon thickness="11" corners="sharp">
+      <point x="-46" y="72" />
+      <point x="18" y="52" />
+      <point x="18" y="-76" />
+      <point x="-46" y="-58" />
+    </polygon>
+    <lines thickness="11" ends="round">
+      <point x="-2" y="-10" />
+      <point x="8" y="-12" />
+    </lines>
   </symbol>
 
   <!-- Kind "E". Symbols that go only in column E:

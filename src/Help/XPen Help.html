@@ -1102,8 +1102,8 @@
                 <p>一键复制/粘贴说明表样式，或跨多条线路按锚点（四角对齐）、纸面宽度与列数批量统一排版。</p>
               </div>
               <div class="mini-card">
-                <h4>ISInOM 室内定向支持</h4>
-                <p>新增 ISInOM 制图规范、1703 有圆心检查点图标与切换，以及 <code>1:800</code> 常用室内比例尺。</p>
+                <h4>ISInOM 2027 室内定向支持</h4>
+                <p>全面对齐 ISInOM 2027（2027-01-01 生效）：含 1703 有圆心检查点、<code>701</code>/<code>707</code> 精确线宽与间隔、<code>1:700</code> 基准比例尺及 8 项室内说明表符号（含 <code>7.144</code> 门）。</p>
               </div>
               <div class="mini-card">
                 <h4>PDF 中文回退与大位图缓存</h4>
@@ -1161,7 +1161,7 @@
                   <tr><td><strong>制图规范</strong></td><td>ISOM2000 制图规范</td><td>传统森林图旧标准（含 ISSOM 2007 冲刺尺寸）。</td></tr>
                   <tr><td><strong>制图规范</strong></td><td>ISOM2017 制图规范</td><td>现行森林定向国际标准，圆圈直径与线宽按标准比例缩放。</td></tr>
                   <tr><td><strong>制图规范</strong></td><td>ISSprOM 2019 制图规范</td><td>城市公园与校园短距离定向国际标准。</td></tr>
-                  <tr><td><strong>制图规范（XPen 新增）</strong></td><td><strong>ISInOM 制图规范</strong></td><td>室内定向专用规范；启用后「添加」与「项目」菜单将显示 <strong>有圆心检查点 (1703)</strong>。</td></tr>
+                  <tr><td><strong>制图规范（XPen 新增）</strong></td><td><strong>ISInOM 2027 制图规范</strong></td><td>室内定向专用规范（2027-01-01 生效）；启用后「添加」与「项目」菜单将显示 <strong>有圆心检查点 (1703)</strong>，并按规范采用 <code>701</code> 起点 0.30 mm、<code>707</code> 标记路线 0.75 mm 虚线间隔。</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1252,13 +1252,14 @@
               <li><strong>目标线路列表：</strong>可勾选全部、仅勾选其他线路或手动勾选需要套用的目标说明表（列表会标注 <code>[当前]</code> 与 <code>[共享]</code> 状态以及各自当前宽度、列数和比例尺），确认后一次性完成所有排版且支持单步撤销。</li>
             </ul>
 
-            <h3 id="zh-CN--isinom-1703" data-section="isinom-1703">室内定向（ISInOM）与有圆心检查点 (1703)</h3>
-            <p>针对多层建筑室内定向（ISInOM）场景，XPen 补充了专用的点位与比例尺支持：</p>
+            <h3 id="zh-CN--isinom-1703" data-section="isinom-1703">室内定向（ISInOM 2027）与有圆心检查点 (1703)</h3>
+            <p>针对多层建筑室内定向（ISInOM 2027，自 2027 年 1 月 1 日起生效）场景，XPen 已完整对齐规范中的线路打印符号与说明表符号：</p>
             <ol>
-              <li>点击 <span class="menu-path">赛事 → 国际定联标准</span>，勾选 <strong>ISInOM 制图规范</strong>（新建赛事向导中也可直接选择 <code>ISInOM</code>）。</li>
-              <li>启用后，<span class="menu-path">添加</span> 菜单下会显示 <strong>有圆心检查点 (1703)</strong>，用于放置符合室内定向规范的带实心圆心检查点；在团队赛模式下，按住 <kbd>Shift</kbd> 同样可放置有圆心自由点。</li>
-              <li>对于已放置的普通检查点，选中后可通过 <span class="menu-path">项目 → 有圆心检查点 (1703)</span> 随时在常规圆圈与有圆心点圈之间切换。</li>
-              <li>在新建赛事向导与线路比例尺下拉列表中，内置了 <code>1:800</code> 等高倍率室内图常用比例尺。</li>
+              <li>点击 <span class="menu-path">赛事 → 国际定联标准</span>，勾选 <strong>ISInOM 2027 制图规范</strong>（新建赛事向导中也可直接选择 <code>ISInOM 2027</code>）。</li>
+              <li>启用后，<span class="menu-path">添加</span> 菜单下会显示 <strong>有圆心检查点 (1703)</strong>（Ø 6.0 mm 圈 + Ø 0.6 mm 实心圆心，为 ISInOM 2027 推荐检查点符号）；在团队赛模式下，按住 <kbd>Shift</kbd> 同样可放置有圆心自由点。选中已有检查点后可通过 <span class="menu-path">项目 → 有圆心检查点 (1703)</span> 随时切换。</li>
+              <li>按 ISInOM 2027 规范自动调整线路打印参数：<strong>起点 (701)</strong> 边长 7.0 mm、线宽 <code>0.30 mm</code>；<strong>标记路线 (707)</strong> 虚线长 2.0 mm、间隔 <code>0.75 mm</code>；<strong>禁区边界 (708)</strong> 线宽 <code>1.0 mm</code>；<strong>禁区斜线 (709)</strong> 间距 <code>0.8 mm</code>；<strong>临时构建/关闭区域 (714)</strong> 50% 紫填充 + <code>0.1 mm</code> 描边。</li>
+              <li>在新建赛事向导与线路比例尺下拉列表中，已内置 ISInOM 2027 官方基准比例尺 <code>1:700</code>（并保留 <code>1:800</code> 兼容旧赛事）。</li>
+              <li>检查点说明表内置全部 8 项室内定向专用符号：柱 (<code>7.119</code>)、厕所或小便池 (<code>7.132</code>)、淋浴 (<code>7.133</code>)、水槽 (<code>7.134</code>)、桌子或长凳 (<code>7.141</code>)、橱柜 (<code>7.142</code>)、沙发 (<code>7.143</code>) 以及 <strong>门 (<code>7.144</code>)</strong>。</li>
             </ol>
 
             <h3 id="zh-CN--pdf-and-performance" data-section="pdf-and-performance">PDF 中文自动回退、基线对齐与大位图渲染优化</h3>
@@ -1465,12 +1466,13 @@
 
           <section class="card" id="zh-CN--about-credits" data-section="about-credits">
             <h2 class="sec-title"><span class="sec-num">10</span> 关于 XPen、版本规则与更新检测</h2>
-            <p><strong>XPen</strong>（当前正式版本：<code>v1.0.0</code>）是一款自由、免费的定向越野赛事线路设计软件，面向中文与全球定向赛事组织者及线路设计者持续优化打磨。</p>
+            <p><strong>XPen</strong>（当前正式版本：<code>v1.1.0</code>）是一款自由、免费的定向越野赛事线路设计软件，面向中文与全球定向赛事组织者及线路设计者持续优化打磨。</p>
             <p><strong>版本号与更新检测：</strong>XPen 自 <code>v1.0.0</code> 起采用标准语义化版本号（<code>vMajor.Minor.Patch</code>）。启动时会在后台静默检查 GitHub Releases 中的最新<strong>正式版本</strong>（自动跳过预发布版本与草稿），也可随时通过 <span class="menu-path">帮助 → 检查更新...</span> 手动检查；检测到新版本后可查看更新说明、直接下载并启动安装程序、前往下载页或选择跳过该版本。</p>
             <p>XPen 基于 Peter Golde 发起的开源项目 <strong>Purple Pen</strong>（采用 BSD 开源许可协议）进行衍生开发，并集成使用了 PdfSharp、PdfiumViewer、SharpZipLib、Newtonsoft.Json、DotSpatial.Projections 等开源组件以及 Google Roboto 开源字体家族。</p>
             <div class="callout ok">
               <span class="callout-title">手册版本与同步维护记录</span>
               <ul>
+                <li><strong>2026-12-25（v1.1.0）：</strong>全面对齐官方 <strong>ISInOM 2027</strong> 规范（2027-01-01 生效）：补齐检查点说明表缺失的 <strong>门 (<code>7.144</code>)</strong> 符号并完善 7 项既有室内符号的繁体中文与英文名称（修复 <code>6.5</code> 瑞典语乱码）；修正 <strong>起点 (<code>701</code>)</strong> 线宽为 <code>0.30 mm</code>、<strong>标记路线 (<code>707</code>)</strong> 虚线间隔为 <code>0.75 mm</code>；新增官方基准比例尺 <code>1:700</code>（保留 <code>1:800</code>）；菜单与新建赛事向导规范标签更新为 <code>ISInOM 2027</code>。</li>
                 <li><strong>2026-12-01：</strong>启用正式版 SemVer 语义化版本号（<code>v1.0.0</code>）与 GitHub Releases 正式版自动/手动更新检测（新增 <span class="menu-path">帮助 → 检查更新...</span>）；新增类 PowerPoint 地图文字直接编辑说明（透明画布原位编辑、正上方浮动格式工具栏、<code>pt</code> 默认字号、局部字体/字号/加粗/斜体/颜色及严格符合 IOF 制图规范的 CMYK 颜色预设、白色描边、四角调整自然换行、<code>Enter</code> 换行/点空白保存/<kbd>Esc</kbd> 撤销与 <code>XPen 2026</code> 旧版文本框自动迁移），并补充 PDF 中英数字混排精确基线对齐说明。</li>
                 <li><strong>2026-11-30：</strong>全新重写《XPen 使用手册》（离线单文件 HTML 版），采用官方 XPen 图标并支持简体中文、繁體中文、English 三语即时切换；完整收录团队赛自由点、智能整理检查点、统一说明表排版与样式复制、ISInOM 1703 有圆心检查点、PDF 中文回退及位图金字塔缓存等 XPen 专属功能，并保留全部对话框上下文帮助锚点路由。</li>
               </ul>
@@ -1516,8 +1518,8 @@
                 <p>一鍵複製／貼上說明表樣式，或跨多條賽程依錨點（四角對齊）、紙面寬度與欄數批次統一排版。</p>
               </div>
               <div class="mini-card">
-                <h4>ISInOM 室內定向支援</h4>
-                <p>新增 ISInOM 製圖規範、1703 有圓心檢查點圖示與切換，以及 <code>1:800</code> 常用室內比例尺。</p>
+                <h4>ISInOM 2027 室內定向支援</h4>
+                <p>全面對齊 ISInOM 2027（2027-01-01 生效）：含 1703 有圓心檢查點、<code>701</code>/<code>707</code> 精確線寬與間隔、<code>1:700</code> 基準比例尺及 8 項室內說明表符號（含 <code>7.144</code> 門）。</p>
               </div>
               <div class="mini-card">
                 <h4>PDF 中文回退與大點陣圖快取</h4>
@@ -1575,7 +1577,7 @@
                   <tr><td><strong>製圖規範</strong></td><td>ISOM 2000地圖繪製規範</td><td>傳統森林圖舊標準（含 ISSOM 2007 衝刺尺寸）。</td></tr>
                   <tr><td><strong>製圖規範</strong></td><td>ISOM 2017地圖繪製規範</td><td>現行森林定向國際標準，圓圈直徑與線寬依標準比例縮放。</td></tr>
                   <tr><td><strong>製圖規範</strong></td><td>ISSprOM 2019繪圖標準</td><td>城市公園與校園短距離定向國際標準。</td></tr>
-                  <tr><td><strong>製圖規範（XPen 新增）</strong></td><td><strong>ISInOM</strong></td><td>室內定向專用規範；啟用後「新增」與「項目」選單將顯示 <strong>有圓心檢查點 (1703)</strong>。</td></tr>
+                  <tr><td><strong>製圖規範（XPen 新增）</strong></td><td><strong>ISInOM 2027</strong></td><td>室內定向專用規範（2027-01-01 生效）；啟用後「新增」與「項目」選單將顯示 <strong>有圓心檢查點 (1703)</strong>，並採用 <code>701</code> 起點 0.30 mm、<code>707</code> 標記路線 0.75 mm 虛線間隔。</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1666,13 +1668,14 @@
               <li><strong>目標清單：</strong>可一鍵全選、僅選其他賽程或手動勾選目標說明表，確認後一次套用且支援單步復原。</li>
             </ul>
 
-            <h3 id="zh-TW--isinom-1703" data-section="isinom-1703">室內定向（ISInOM）與有圓心檢查點 (1703)</h3>
-            <p>針對多樓層建築室內定向（ISInOM）場景，XPen 補充了專屬點型與比例尺支援：</p>
+            <h3 id="zh-TW--isinom-1703" data-section="isinom-1703">室內定向（ISInOM 2027）與有圓心檢查點 (1703)</h3>
+            <p>針對多樓層建築室內定向（ISInOM 2027，自 2027 年 1 月 1 日生效）場景，XPen 已完整對齊規範中的賽程列印符號與說明表符號：</p>
             <ol>
-              <li>點擊 <span class="menu-path">賽事 → 國際定聯標準</span>，勾選 <strong>ISInOM</strong>（新增賽事精靈亦可直接選擇 <code>ISInOM</code>）。</li>
-              <li>啟用後，<span class="menu-path">新增</span> 選單下會顯示 <strong>有圆心检查点 (1703)</strong>，可放置附實心圓心的室內定向檢查點；團隊賽下按住 <kbd>Shift</kbd> 同樣可新增有圓心自由點。</li>
-              <li>選取既有的檢查點後，可透過 <span class="menu-path">項目 → 有圆心检查点 (1703)</span> 隨時在一般圓圈與有圓心點圈之間切換。</li>
-              <li>新增賽事精靈與賽程比例尺下拉選單內建 <code>1:800</code> 等高倍率室內圖常用比例尺。</li>
+              <li>點擊 <span class="menu-path">賽事 → 國際定聯標準</span>，勾選 <strong>ISInOM 2027</strong>（新增賽事精靈亦可直接選擇 <code>ISInOM 2027</code>）。</li>
+              <li>啟用後，<span class="menu-path">新增</span> 選單下會顯示 <strong>有圓心檢查點 (1703)</strong>（Ø 6.0 mm 圓圈 + Ø 0.6 mm 實心圓心）；團隊賽下按住 <kbd>Shift</kbd> 同樣可新增有圓心自由點。選取既有檢查點後可透過 <span class="menu-path">項目 → 有圓心檢查點 (1703)</span> 隨時切換。</li>
+              <li>依 ISInOM 2027 自動套用賽程繪製參數：<strong>起點 (701)</strong> 邊長 7.0 mm、線寬 <code>0.30 mm</code>；<strong>標記路線 (707)</strong> 虛線長 2.0 mm、間隔 <code>0.75 mm</code>；<strong>禁區邊界 (708)</strong> <code>1.0 mm</code>；<strong>禁區斜線 (709)</strong> 間距 <code>0.8 mm</code>；<strong>臨時管制區 (714)</strong> 50% 紫填色 + <code>0.1 mm</code> 框線。</li>
+              <li>新增賽事精靈與賽程比例尺下拉選單內建官方基準比例尺 <code>1:700</code>（並保留 <code>1:800</code> 相容舊賽事）。</li>
+              <li>檢查點說明表內建全部 8 項室內定向專用符號：柱 (<code>7.119</code>)、廁所或小便池 (<code>7.132</code>)、淋浴 (<code>7.133</code>)、水槽 (<code>7.134</code>)、桌子或長凳 (<code>7.141</code>)、櫥櫃 (<code>7.142</code>)、沙發 (<code>7.143</code>) 以及 <strong>門 (<code>7.144</code>)</strong>。</li>
             </ol>
 
             <h3 id="zh-TW--pdf-and-performance" data-section="pdf-and-performance">PDF 中文字體回退、基線對齊與大點陣圖最佳化</h3>
@@ -1826,12 +1829,13 @@
 
           <section class="card" id="zh-TW--about-credits" data-section="about-credits">
             <h2 class="sec-title"><span class="sec-num">10</span> 關於 XPen、版本規則與更新檢查</h2>
-            <p><strong>XPen</strong>（目前正式版本：<code>v1.0.0</code>）是一款自由、免費的定向越野賽事賽程設計軟體。</p>
+            <p><strong>XPen</strong>（目前正式版本：<code>v1.1.0</code>）是一款自由、免費的定向越野賽事賽程設計軟體。</p>
             <p><strong>版本號與更新檢查：</strong>XPen 自 <code>v1.0.0</code> 起採用標準語義化版本號（<code>vMajor.Minor.Patch</code>）。啟動時會在背景靜默檢查 GitHub Releases 的最新<strong>正式版本</strong>（僅限正式發佈版，不包含預發佈版與草稿），亦可隨時透過 <span class="menu-path">說明 → 檢查更新...</span> 手動檢查，並支援檢視發佈說明、下載安裝、前往下載頁或略過該版本。</p>
             <p>XPen 基於 Peter Golde 發起的開源專案 <strong>Purple Pen</strong>（BSD 授權）進行衍生開發，並整合 PdfSharp、PdfiumViewer、SharpZipLib、Newtonsoft.Json、DotSpatial.Projections 等開源元件與 Google Roboto 字體家族。</p>
             <div class="callout ok">
               <span class="callout-title">手冊版本與同步維護紀錄</span>
               <ul>
+                <li><strong>2026-12-25（v1.1.0）：</strong>全面對齊官方 <strong>ISInOM 2027</strong> 規範（2027-01-01 生效）：補齊檢查點說明表缺少的 <strong>門 (<code>7.144</code>)</strong> 符號並補全既有 7 項室內符號的繁體中文與英文名稱（修正 <code>6.5</code> 瑞典語亂碼）；修正 <strong>起點 (<code>701</code>)</strong> 線寬為 <code>0.30 mm</code>、<strong>標記路線 (<code>707</code>)</strong> 虛線間隔為 <code>0.75 mm</code>；新增官方基準比例尺 <code>1:700</code>（保留 <code>1:800</code>）；選單與新增賽事精靈標籤更新為 <code>ISInOM 2027</code>。</li>
                 <li><strong>2026-12-01：</strong>啟用正式版 SemVer 版本號（<code>v1.0.0</code>）與 GitHub Releases 正式版自動/手動更新檢查（新增 <span class="menu-path">說明 → 檢查更新...</span>）；新增類 PowerPoint 地圖文字直接編輯說明（透明畫布原位編輯、正上方浮動格式工具列、<code>pt</code> 預設字號、局部字體/字號/粗斜體/顏色與符合 IOF 規範的 CMYK 預設色標、白邊設定、四角調整自然換行、<code>Enter</code> 換行/點空白儲存/<kbd>Esc</kbd> 還原與 <code>XPen 2026</code> 舊版文字方塊自動遷移），並補充 PDF 中英數字混排精確基線對齊說明。</li>
                 <li><strong>2026-11-30：</strong>全新重寫《XPen 使用手冊》（離線單檔 HTML 版），更換為官方 XPen 圖示並提供簡體中文、繁體中文、English 三語即時切換；完整涵蓋團隊賽自由點、智慧整理檢查點、統一說明表排版與樣式複製、ISInOM 1703 有圓心檢查點、PDF 中文回退與大點陣圖金字塔快取等特色功能，並保留全部對話框說明錨點路由。</li>
               </ul>
@@ -1877,8 +1881,8 @@
                 <p>Copy/paste description sheet styles or batch-unify paper width (mm), columns, and corner-anchored placement across mixed-scale courses.</p>
               </div>
               <div class="mini-card">
-                <h4>ISInOM Indoor Orienteering</h4>
-                <p>Added ISInOM map standard, Control with Center Dot (<code>1703</code>) creation &amp; toggle, and built-in <code>1:800</code> print scale support.</p>
+                <h4>ISInOM 2027 Indoor Orienteering</h4>
+                <p>Aligned with ISInOM 2027 (effective Jan 1, 2027): Control with Center Dot (<code>1703</code>), exact <code>701</code>/<code>707</code> dimensions, <code>1:700</code> base scale, and all 8 indoor description symbols (incl. <code>7.144</code> Door).</p>
               </div>
               <div class="mini-card">
                 <h4>PDF CJK Fallback &amp; Bitmap Cache</h4>
@@ -1936,7 +1940,7 @@
                   <tr><td><strong>Map Standard</strong></td><td>ISOM 2000</td><td>Legacy forest map standard (including ISSOM 2007 sprint dimensions).</td></tr>
                   <tr><td><strong>Map Standard</strong></td><td>ISOM 2017</td><td>Current international forest orienteering standard.</td></tr>
                   <tr><td><strong>Map Standard</strong></td><td>ISSprOM 2019</td><td>Sprint orienteering map standard.</td></tr>
-                  <tr><td><strong>Map Standard (XPen)</strong></td><td><strong>ISInOM</strong></td><td>Indoor orienteering map standard; enables <strong>Control with Center Dot (1703)</strong> under Add and Item menus.</td></tr>
+                  <tr><td><strong>Map Standard (XPen)</strong></td><td><strong>ISInOM 2027</strong></td><td>Indoor orienteering map standard (effective Jan 1, 2027); enables <strong>Control with Center Dot (1703)</strong> and applies <code>701</code> 0.30 mm stroke and <code>707</code> 0.75 mm dash gap.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -2015,12 +2019,13 @@
               <li><strong>Target Selection:</strong> Select All, Other Courses, or individual courses (automatically splitting shared All-Controls description items cleanly when needed) with full single-step Undo.</li>
             </ul>
 
-            <h3 id="en--isinom-1703" data-section="isinom-1703">Indoor Orienteering (ISInOM) &amp; Center Dot Control (1703)</h3>
+            <h3 id="en--isinom-1703" data-section="isinom-1703">Indoor Orienteering (ISInOM 2027) &amp; Center Dot Control (1703)</h3>
             <ol>
-              <li>Enable <strong>ISInOM</strong> in <span class="menu-path">Event → IOF Standards</span> (or during the New Event wizard).</li>
-              <li>Use <span class="menu-path">Add → Control with Center Dot (1703)</span> to place center-dot controls (also supports <kbd>Shift</kbd>-click for free center-dot controls on Team courses).</li>
-              <li>Toggle an existing selected control via <span class="menu-path">Item → Control with Center Dot (1703)</span>.</li>
-              <li>Includes <code>1:800</code> in the standard print-scale dropdown for high-detail indoor maps.</li>
+              <li>Enable <strong>ISInOM 2027</strong> in <span class="menu-path">Event → IOF Standards</span> (or during the New Event wizard).</li>
+              <li>Use <span class="menu-path">Add → Control with Center Dot (1703)</span> (Ø 6.0 mm circle + Ø 0.6 mm center dot, preferred indoor control symbol; supports <kbd>Shift</kbd>-click for free controls on Team courses). Toggle existing controls via <span class="menu-path">Item → Control with Center Dot (1703)</span>.</li>
+              <li>Applies ISInOM 2027 course-print dimensions: <strong>Start (701)</strong> 7.0 mm / <code>0.30 mm</code> stroke, <strong>Marked Route (707)</strong> 2.0 mm dash / <code>0.75 mm</code> gap, <strong>OOB Boundary (708)</strong> <code>1.0 mm</code>, <strong>OOB Area (709)</strong> <code>0.8 mm</code> cross-hatch, and <strong>Temp. Construction (714)</strong> 50% purple fill + <code>0.1 mm</code> outline.</li>
+              <li>Includes the official ISInOM 2027 base scale <code>1:700</code> (while retaining <code>1:800</code> for legacy events) in print-scale dropdowns.</li>
+              <li>Includes all 8 specific indoor control description symbols: Pillar (<code>7.119</code>), Toilet or urinal (<code>7.132</code>), Shower (<code>7.133</code>), Sink (<code>7.134</code>), Table or bench (<code>7.141</code>), Cupboard / shelf (<code>7.142</code>), Couch / sofa (<code>7.143</code>), and <strong>Door (<code>7.144</code>)</strong>.</li>
             </ol>
 
             <h3 id="en--pdf-and-performance" data-section="pdf-and-performance">PDF CJK Font Fallback, Baseline Alignment &amp; Bitmap Pyramid Cache</h3>
@@ -2167,12 +2172,13 @@
 
           <section class="card" id="en--about-credits" data-section="about-credits">
             <h2 class="sec-title"><span class="sec-num">10</span> About XPen, Versioning &amp; Update Checks</h2>
-            <p><strong>XPen</strong> (current release: <code>v1.0.0</code>) is free orienteering course-setting software derived from Peter Golde's open-source <strong>Purple Pen</strong> project (BSD license).</p>
+            <p><strong>XPen</strong> (current release: <code>v1.1.0</code>) is free orienteering course-setting software derived from Peter Golde's open-source <strong>Purple Pen</strong> project (BSD license).</p>
             <p><strong>Versioning &amp; Update Checks:</strong> Starting with <code>v1.0.0</code>, XPen uses Semantic Versioning (<code>vMajor.Minor.Patch</code>). XPen silently checks GitHub Releases on startup for newer <strong>stable</strong> releases only (ignoring prereleases and drafts), or can be checked manually anytime via <span class="menu-path">Help → Check for Updates...</span> with release notes, installer download, release page link, and Skip Version support.</p>
             <p>XPen incorporates open-source libraries including PdfSharp, PdfiumViewer, SharpZipLib, Newtonsoft.Json, DotSpatial.Projections, and the Google Roboto font family.</p>
             <div class="callout ok">
               <span class="callout-title">Manual Revision History</span>
               <ul>
+                <li><strong>2026-12-25 (v1.1.0):</strong> Aligned with the official <strong>ISInOM 2027</strong> specification (effective Jan 1, 2027): added the missing <strong>Door (<code>7.144</code>)</strong> control description symbol, updated English/Traditional Chinese names for existing indoor symbols (fixing Swedish mojibake on <code>6.5</code>), updated <strong>Start (<code>701</code>)</strong> stroke width to <code>0.30 mm</code> and <strong>Marked Route (<code>707</code>)</strong> dash gap to <code>0.75 mm</code>, added base scale <code>1:700</code> (keeping <code>1:800</code>), and updated UI labels to <code>ISInOM 2027</code>.</li>
                 <li><strong>2026-12-01:</strong> Adopted SemVer (<code>v1.0.0</code>) and stable-only GitHub Releases update checking (<span class="menu-path">Help → Check for Updates...</span>); documented PowerPoint-style in-place map text editing (transparent WYSIWYG editing, above-box floating format bar, default <code>pt</code> sizes, per-run formatting &amp; partial IOF-compliant CMYK colors, white outline, 4-corner natural word wrapping, <code>Enter</code>/click-away/<kbd>Esc</kbd> semantics, and automatic <code>XPen 2026</code> legacy text migration) and mixed-script PDF baseline alignment.</li>
                 <li><strong>2026-11-30:</strong> Completely rewrote the XPen User Manual as a self-contained offline HTML5 guide featuring the official XPen logo, trilingual support (Simplified Chinese, Traditional Chinese, English), full coverage of XPen's new capabilities, and complete dialog HelpTopic routing.</li>
               </ul>
@@ -2181,7 +2187,7 @@
         </div>
 
         <footer class="doc-footer">
-          <span id="footerLeft">XPen 使用手册（离线版）· 适用版本 v1.0.0</span>
+          <span id="footerLeft">XPen 使用手册（离线版）· 适用版本 v1.1.0</span>
           <span id="footerRight">提示：按 / 可随时全文搜索，按 Ctrl+P 可打印或存为 PDF</span>
         </footer>
       </div>
@@ -2260,7 +2266,7 @@
           searchTry: "尝试更换关键词，如「自由点」「整理」「1703」「PDF」",
           searchFoundPrefix: "找到 ",
           searchFoundSuffix: " 处相关章节",
-          footerLeft: "XPen 使用手册（离线版）· 适用版本 0.1.0 试验版",
+          footerLeft: "XPen 使用手册（离线版）· 适用版本 v1.1.0",
           footerRight: "提示：按 / 可随时全文搜索本手册，按 Ctrl+P 可打印或存为 PDF"
         },
         "zh-TW": {
@@ -2277,7 +2283,7 @@
           searchTry: "請嘗試更換關鍵詞，例如「自由點」「整理」「1703」「PDF」",
           searchFoundPrefix: "找到 ",
           searchFoundSuffix: " 處相關章節",
-          footerLeft: "XPen 使用手冊（離線版）· 適用版本 0.1.0 試驗版",
+          footerLeft: "XPen 使用手冊（離線版）· 適用版本 v1.1.0",
           footerRight: "提示：按 / 可隨時全文搜尋本手冊，按 Ctrl+P 可列印或存成 PDF"
         },
         "en": {
@@ -2294,7 +2300,7 @@
           searchTry: "Try keywords like \"free control\", \"reorganize\", \"1703\", \"PDF\"",
           searchFoundPrefix: "Found ",
           searchFoundSuffix: " matching sections",
-          footerLeft: "XPen User Manual (Offline) · Version 0.1.0 Experimental",
+          footerLeft: "XPen User Manual (Offline) · Version v1.1.0",
           footerRight: "Tip: Press / to search anywhere, Ctrl+P to print or save as PDF"
         }
       };

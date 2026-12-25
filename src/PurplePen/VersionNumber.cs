@@ -43,9 +43,9 @@ namespace PurplePen
     // Use pp-work/set-release-version.ps1 to synchronize VersionNumber.cs, XPen.iss, and VERSION.txt.
     static class VersionNumber
     {
-        public const string SemVer = "1.0.0";
+        public const string SemVer = "1.1.0";
         public const string Tag = "v" + SemVer;
-        public const string Current = "1.0.0.0";
+        public const string Current = "1.1.0.0";
         public const string Display = "v" + SemVer;
 
         // Set to "owner/repo" once the GitHub repository is created (e.g., "yourname/XPen"),

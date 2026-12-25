@@ -1629,7 +1629,8 @@ namespace PurplePen
             SymPath path = new SymPath(pts, kinds);
 
             Glyph glyph = new Glyph();
-            glyph.AddLine(lower_symColor, path, NormalCourseAppearance.lineThickness * courseObjRatio * appearance.lineWidth, LineJoinMode.Miter, LineCapMode.Flat);
+            float startLineWidth = (appearance.mapStandard == "InOM" ? 0.30F : NormalCourseAppearance.lineThickness) * courseObjRatio * appearance.lineWidth;
+            glyph.AddLine(lower_symColor, path, startLineWidth, LineJoinMode.Miter, LineCapMode.Flat);
             glyph.ConstructionComplete();
 
             PointSymDef symdef = new PointSymDef("Start", "701", glyph, true);
@@ -1651,7 +1652,8 @@ namespace PurplePen
             PointF[] coords = (appearance.mapStandard == "2017") ? coords2017 : coords2000;
 
             // Transform the thickness to pixel coords.
-            float thickness = TransformDistance(NormalCourseAppearance.lineThickness * courseObjRatio * appearance.lineWidth, xformWorldToPixel);
+            float startLineWidth = (appearance.mapStandard == "InOM" ? 0.30F : NormalCourseAppearance.lineThickness) * courseObjRatio * appearance.lineWidth;
+            float thickness = TransformDistance(startLineWidth, xformWorldToPixel);
 
             // Get coordinates of the triangle and transform to pixel coords.
             PointF[] pts = OffsetCoords(ScaleCoords(RotateCoords((PointF[])coords.Clone(), orientation)), location.X, location.Y);
@@ -2388,7 +2390,7 @@ namespace PurplePen
 
             LineSymDef.DashInfo dashes = new LineSymDef.DashInfo();
             dashes.dashLength = dashes.firstDashLength = dashes.lastDashLength = 2.0F * courseObjRatio;
-            dashes.gapLength = 0.5F * courseObjRatio;
+            dashes.gapLength = (appearance.mapStandard == "InOM" ? 0.75F : 0.5F) * courseObjRatio;
             dashes.minGaps = 1;
             symdef.SetDashInfo(dashes);
 

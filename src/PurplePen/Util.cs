@@ -186,10 +186,10 @@ namespace PurplePen
         }
 
         // Get a list of print scales from a map scale.
-        // Current algorithm: use 800, 4000, 5000, 7500, 10000, 15000, plus the map scale itself.
+        // Current algorithm: use 700 (ISInOM 2027), 800, 4000, 5000, 7500, 10000, 15000, plus the map scale itself.
         public static float[] PrintScaleList(float mapScale)
         {
-            List<float> result = new List<float>(new float[] { 800, 4000, 5000, 7500, 10000, 15000 });
+            List<float> result = new List<float>(new float[] { 700, 800, 4000, 5000, 7500, 10000, 15000 });
             if (!result.Contains(mapScale))
                 result.Add(mapScale);
             result.Sort();
